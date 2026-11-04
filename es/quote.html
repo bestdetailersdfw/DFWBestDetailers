@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solicita una cotización o reserva un detallado en DFW | DFW Best Details</title>
+  <meta name="description" content="Elige tu servicio, dinos tu nombre, teléfono y dirección, y ve exactamente qué incluye el servicio. Detallado de autos a domicilio en Dallas-Fort Worth." />
+  <meta name="keywords" content="detallado de autos a domicilio DFW, detallado de autos Fort Worth, detallado móvil DFW, cotización detallado de autos DFW" />
+  <meta property="og:title" content="Solicita una cotización o reserva un detallado en DFW | DFW Best Details" />
+  <meta property="og:description" content="Elige tu servicio, dinos tu nombre, teléfono y dirección, y ve exactamente qué incluye el servicio." />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://dfwbestdetails.com/es/quote.html" />
+  <link rel="alternate" hreflang="en" href="https://dfwbestdetails.com/quote.html" />
+  <link rel="alternate" hreflang="es" href="https://dfwbestdetails.com/es/quote.html" />
+  <link rel="alternate" hreflang="x-default" href="https://dfwbestdetails.com/quote.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="../assets/logo-light.png" alt="DFW Best Details — Detallado profesional de autos a domicilio" class="brand-logo" />
+      </a>
+      <input class="nav-toggle-input" type="checkbox" id="nav-toggle" />
+      <nav class="main-nav">
+        <a href="services.html">Servicios</a>
+        <a href="locations.html">Ubicaciones</a>
+        <a href="about.html">Nosotros</a>
+        <a href="contact.html">Contacto</a>
+        <a class="btn btn-navy nav-cta" href="quote.html">Solicitar cotización</a>
+      </nav>
+      <div class="header-actions">
+        <nav class="lang-toggle" aria-label="Idioma">
+          <span class="lang-current">ES</span>
+          <span aria-hidden="true">|</span>
+          <a href="../quote.html">EN</a>
+        </nav>
+        <a class="phone-link" href="tel:+12142070346"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>214-207-0346</a>
+        <a class="call-btn" href="tel:+12142070346" aria-label="Llamar a DFW Best Details"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></a>
+        <a class="btn btn-navy" href="quote.html">Solicitar cotización</a>
+        <label class="nav-toggle-btn" for="nav-toggle" aria-label="Menú"><span></span><span></span><span></span></label>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Solicitar una cotización</p>
+        <h1>Solicita una cotización o reserva tu detallado</h1>
+        <p class="hero-sub">Elige tu servicio, dinos dónde ir y ve exactamente qué incluye.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-phone btn-large" href="tel:+12142070346">214-207-0346</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-content">
+      <div class="container">
+        <div id="booking-flow">
+          <h2 class="picker-label">1. Elige tu servicio</h2>
+          <div class="service-picker" id="service-picker" role="group" aria-label="Elige un servicio">
+            <button type="button" class="service-option" data-service="interior">
+              <span class="service-option-name">Detallado interior</span>
+              <span class="service-option-price">Desde $159</span>
+            </button>
+            <button type="button" class="service-option" data-service="exterior">
+              <span class="service-option-name">Detallado exterior</span>
+              <span class="service-option-price">Desde $125</span>
+            </button>
+            <button type="button" class="service-option" data-service="full">
+              <span class="service-option-name">Detallado completo</span>
+              <span class="service-option-price">Desde $225</span>
+            </button>
+          </div>
+          <p class="form-note picker-note">El recubrimiento cerámico y los planes de mantenimiento se pueden agregar después de reservar — verás las ofertas en el paso de confirmación.</p>
+
+          <div class="quote-layout">
+            <form class="quote-form quote-form-col" id="quote-form" novalidate>
+              <h2>2. Tu información</h2>
+              <div class="form-field">
+                <span class="field-label">Quiero…</span>
+                <div class="toggle-row">
+                  <label class="toggle-option">
+                    <input type="radio" name="request_type" value="quote" checked />
+                    <span>Obtener una cotización</span>
+                  </label>
+                  <label class="toggle-option">
+                    <input type="radio" name="request_type" value="booking" />
+                    <span>Reservar un detallado</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="name">Tu nombre *</label>
+                <input id="name" name="name" type="text" autocomplete="name" required placeholder="Nombre completo" />
+              </div>
+
+              <div class="form-field">
+                <label for="phone">Teléfono *</label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="El mejor número para contactarte" />
+              </div>
+
+              <div class="form-field">
+                <label for="address">Dirección *</label>
+                <input id="address" name="address" type="text" autocomplete="street-address" required placeholder="Una línea es suficiente — no necesitas código postal ni ciudad" />
+              </div>
+
+              <input type="hidden" id="service" name="service" value="" />
+
+              <div class="form-field honeypot" aria-hidden="true">
+                <label for="company">Empresa</label>
+                <input id="company" name="company" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <button class="btn btn-primary btn-large" type="submit" id="quote-submit">Enviar mi solicitud &rarr;</button>
+              <p class="form-note">¿Prefieres hablar? Llama al <a href="tel:+12142070346">214-207-0346</a>.</p>
+              <p class="form-status form-status-error" id="form-error" hidden>Algo salió mal al enviar tu solicitud. Llámanos al <a href="tel:+12142070346">214-207-0346</a> y nos encargamos.</p>
+              <p class="form-status form-status-error" id="form-noservice" hidden>Primero elige un servicio.</p>
+            </form>
+
+            <aside class="service-details" id="service-details">
+              <div id="service-details-empty">
+                <h2>¿Qué incluye?</h2>
+                <p>Selecciona un servicio arriba y aquí aparecerán los detalles.</p>
+              </div>
+              <div id="service-details-content" hidden>
+                <p class="eyebrow" id="detail-eyebrow">Servicio</p>
+                <h2 id="detail-name"></h2>
+                <p class="price" id="detail-price"></p>
+                <p id="detail-desc"></p>
+                <h3>Qué incluye</h3>
+                <ul class="content-list" id="detail-includes"></ul>
+                <p class="trust-line">✓ Totalmente asegurados &nbsp; ✓ Agua y electricidad incluidas &nbsp; ✓ Vamos hasta ti</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <div id="success-panel" hidden>
+          <h2 id="success-heading">¡Gracias! Recibimos tu solicitud.</h2>
+          <p>Nos pondremos en contacto pronto para confirmar tu cotización o reserva. ¿Prefieres hablar ahora? Llama al <a href="tel:+12142070346">214-207-0346</a>.</p>
+          <h3>Mientras estás aquí, ¿quieres agregar más?</h3>
+          <div class="upsell-grid">
+            <article class="upsell-card">
+              <h3>Paquete especial de recubrimiento cerámico</h3>
+              <p class="price">Desde $599</p>
+              <p>Protección de pintura por varios años con un brillo profundo, aplicada por nuestros profesionales en tu ubicación.</p>
+              <button type="button" class="btn btn-primary upsell-btn" data-upsell="ceramic">Agregar recubrimiento cerámico</button>
+            </article>
+            <article class="upsell-card">
+              <h3>Club de Mantenimiento</h3>
+              <p>Mantenimiento regular para que tu vehículo nunca esté sucio. Pregúntanos por el plan cuando confirmemos tu reserva.</p>
+              <button type="button" class="btn btn-primary upsell-btn" data-upsell="maintenance">Unirme al Club de Mantenimiento</button>
+            </article>
+          </div>
+          <p class="form-status form-status-error" id="upsell-error" hidden>No pudimos agregarlo en este momento — menciónalo cuando te llamemos, o llama al <a href="tel:+12142070346">214-207-0346</a>.</p>
+          <p><button type="button" class="btn btn-outline-card" id="another-request">Enviar otra solicitud</button></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container">
+        <h2>¿Listo para un auto impecable?</h2>
+        <p>Reserva tu detallado móvil hoy y experimenta el más alto estándar de cuidado de autos en DFW.</p>
+        <a class="btn btn-primary btn-large" href="quote.html">Solicitar cotización</a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="footer-logo-tile">
+            <img src="../assets/logo-light.png" alt="DFW Best Details" class="footer-logo" />
+          </span>
+          <p>Detallado profesional de autos a domicilio en el área metropolitana de Dallas-Fort Worth.</p>
+        </div>
+        <nav class="footer-col">
+          <h3>Servicios</h3>
+          <a href="maintenance-wash.html">Lavado de mantenimiento</a>
+          <a href="interior-detail.html">Detallado interior</a>
+          <a href="exterior-detail.html">Detallado exterior</a>
+          <a href="full-detail.html">Detallado completo</a>
+          <a href="ceramic-coating.html">Recubrimiento cerámico</a>
+        </nav>
+        <nav class="footer-col">
+          <h3>Ubicaciones</h3>
+          <a href="locations.html">Fort Worth</a>
+          <a href="locations.html">Dallas</a>
+          <a href="locations.html">Arlington</a>
+          <a href="locations.html">Plano</a>
+        </nav>
+        <nav class="footer-col">
+          <h3>Empresa</h3>
+          <a href="about.html">Nosotros</a>
+          <a href="index.html#how-it-works">Cómo funciona</a>
+          <a href="faq.html">Preguntas frecuentes</a>
+        </nav>
+        <nav class="footer-col">
+          <h3>Contacto</h3>
+          <a href="tel:+12142070346">214-207-0346</a>
+          <a href="quote.html">Solicitar cotización</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 DFW Best Details. Todos los derechos reservados.</p>
+        <p>Política de privacidad &middot; Términos y condiciones</p>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var SERVICES = {
+        interior: {
+          name: 'Detallado interior',
+          price: 'Desde $159',
+          desc: 'Una renovación completa de la cabina — cada superficie limpia y terminada para que el interior se sienta como nuevo.',
+          includes: ['Asientos, alfombras y tapetes', 'Tablero, paneles de las puertas y consola', 'Lugares difíciles de alcanzar donde se acumula el polvo', 'Superficies limpias y terminadas']
+        },
+        exterior: {
+          name: 'Detallado exterior',
+          price: 'Desde $125',
+          desc: 'Un lavado a mano cuidadoso y un acabado que devuelve el brillo y protege tu pintura.',
+          includes: ['Lavado a mano cuidadoso', 'Ruedas, llantas, vidrios y molduras', 'Acabado que devuelve el brillo y protege la pintura']
+        },
+        full: {
+          name: 'Detallado completo',
+          price: 'Desde $225',
+          desc: 'Interior y exterior, de arriba a abajo — la renovación total de tu vehículo en una sola visita.',
+          includes: ['Todo lo de un detallado interior', 'Todo lo de un detallado exterior', 'Hecho en una sola visita']
+        }
+      };
+
+      var UPSELLS = {
+        ceramic: { service: 'Recubrimiento cerámico', label: 'Paquete especial de recubrimiento cerámico' },
+        maintenance: { service: 'Club de Mantenimiento', label: 'Club de Mantenimiento' }
+      };
+
+      var picker = document.getElementById('service-picker');
+      var serviceInput = document.getElementById('service');
+      var emptyPanel = document.getElementById('service-details-empty');
+      var contentPanel = document.getElementById('service-details-content');
+      var noService = document.getElementById('form-noservice');
+      var bookingFlow = document.getElementById('booking-flow');
+      var successPanel = document.getElementById('success-panel');
+      var upsellError = document.getElementById('upsell-error');
+      var lastSubmission = null;
+
+      function selectService(key) {
+        var data = SERVICES[key];
+        if (!data) return;
+        serviceInput.value = data.name;
+        picker.querySelectorAll('.service-option').forEach(function (btn) {
+          btn.classList.toggle('selected', btn.getAttribute('data-service') === key);
+        });
+        document.getElementById('detail-name').textContent = data.name;
+        document.getElementById('detail-price').textContent = data.price;
+        document.getElementById('detail-desc').textContent = data.desc;
+        var list = document.getElementById('detail-includes');
+        list.innerHTML = '';
+        data.includes.forEach(function (item) {
+          var li = document.createElement('li');
+          li.textContent = item;
+          list.appendChild(li);
+        });
+        emptyPanel.hidden = true;
+        contentPanel.hidden = false;
+        noService.hidden = true;
+        var url = new URL(window.location.href);
+        url.searchParams.set('service', key);
+        window.history.replaceState(null, '', url.toString());
+      }
+
+      picker.addEventListener('click', function (event) {
+        var btn = event.target.closest('.service-option');
+        if (btn) selectService(btn.getAttribute('data-service'));
+      });
+
+      var params = new URLSearchParams(window.location.search);
+      var initial = params.get('service');
+      if (initial && SERVICES[initial]) selectService(initial);
+
+      var form = document.getElementById('quote-form');
+      var submit = document.getElementById('quote-submit');
+      var error = document.getElementById('form-error');
+      form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        error.hidden = true;
+        if (!serviceInput.value) {
+          noService.hidden = false;
+          picker.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        noService.hidden = true;
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+        var data = {};
+        new FormData(form).forEach(function (value, key) { data[key] = value; });
+        data.language = 'es';
+        submit.disabled = true;
+        submit.textContent = 'Enviando…';
+        try {
+          var response = await fetch('/api/quote', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+          });
+          if (!response.ok) throw new Error('Request failed');
+          lastSubmission = { name: data.name, phone: data.phone, address: data.address };
+          document.getElementById('success-heading').textContent = '¡Gracias, ' + data.name.split(' ')[0] + '! Recibimos tu solicitud.';
+          bookingFlow.hidden = true;
+          successPanel.hidden = false;
+          successPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          form.reset();
+        } catch (e) {
+          error.hidden = false;
+        } finally {
+          submit.disabled = false;
+          submit.textContent = 'Enviar mi solicitud →';
+        }
+      });
+
+      successPanel.addEventListener('click', async function (event) {
+        var btn = event.target.closest('.upsell-btn');
+        if (!btn || btn.disabled || !lastSubmission) return;
+        upsellError.hidden = true;
+        var upsell = UPSELLS[btn.getAttribute('data-upsell')];
+        btn.disabled = true;
+        btn.textContent = 'Agregando…';
+        try {
+          var response = await fetch('/api/quote', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: lastSubmission.name,
+              phone: lastSubmission.phone,
+              address: lastSubmission.address,
+              service: upsell.service,
+              request_type: 'upsell',
+              language: 'es',
+              message: 'Agregado desde el paso de confirmación después de una solicitud de reserva (' + upsell.label + ').'
+            })
+          });
+          if (!response.ok) throw new Error('Upsell failed');
+          btn.textContent = 'Agregado ✓';
+        } catch (e) {
+          btn.disabled = false;
+          btn.textContent = 'Agregar ' + upsell.service.toLowerCase();
+          upsellError.hidden = false;
+        }
+      });
+
+      document.getElementById('another-request').addEventListener('click', function () {
+        successPanel.hidden = true;
+        bookingFlow.hidden = false;
+        serviceInput.value = '';
+        picker.querySelectorAll('.service-option').forEach(function (btn) { btn.classList.remove('selected'); });
+        emptyPanel.hidden = false;
+        contentPanel.hidden = true;
+        document.querySelectorAll('.upsell-btn').forEach(function (btn) { btn.disabled = false; });
+        document.querySelectorAll('.upsell-btn[data-upsell="ceramic"]').forEach(function (btn) { btn.textContent = 'Agregar recubrimiento cerámico'; });
+        document.querySelectorAll('.upsell-btn[data-upsell="maintenance"]').forEach(function (btn) { btn.textContent = 'Unirme al Club de Mantenimiento'; });
+        lastSubmission = null;
+        bookingFlow.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    })();
+  </script>
+</body>
+</html>

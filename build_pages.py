@@ -3,12 +3,15 @@
 Original copy only, DFW / Fort Worth / mobile keyword lane, original light style.
 No prices, durations, or claims beyond what the business itself states.
 """
+import json
 import os
+import re
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 PHONE = "214-207-0346"
 PHONE_TEL = "tel:+12142070346"
 FORM = "quote.html"
+CANON = "https://dfwbestdetails.com"
 
 HEADER = """<!DOCTYPE html>
 <html lang="en">
@@ -20,7 +23,11 @@ HEADER = """<!DOCTYPE html>
   <meta property="og:title" content="{title}" />
   <meta property="og:description" content="{meta}" />
   <meta property="og:type" content="website" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="canonical" href="{canonical}" />
+  <link rel="alternate" hreflang="en" href="{en_url}" />
+  <link rel="alternate" hreflang="es" href="{es_url}" />
+  <link rel="alternate" hreflang="x-default" href="{en_url}" />
+{schema}  <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
@@ -31,15 +38,24 @@ HEADER = """<!DOCTYPE html>
       <a class="brand" href="index.html">
         <img src="assets/logo-light.png" alt="DFW Best Details — Professional Mobile Car Detailing" class="brand-logo" />
       </a>
+      <input class="nav-toggle-input" type="checkbox" id="nav-toggle" />
       <nav class="main-nav">
         <a href="services.html">Services</a>
         <a href="locations.html">Locations</a>
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
+        <a class="btn btn-navy nav-cta" href="{form}">Request Quote</a>
       </nav>
       <div class="header-actions">
-        <a class="phone-link" href="{tel}">{phone}</a>
+        <nav class="lang-toggle" aria-label="Language">
+          <a href="{es_link}">ES</a>
+          <span aria-hidden="true">|</span>
+          <span class="lang-current">EN</span>
+        </nav>
+        <a class="phone-link" href="{tel}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>{phone}</a>
+        <a class="call-btn" href="{tel}" aria-label="Call DFW Best Details"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></a>
         <a class="btn btn-navy" href="{form}">Request Quote</a>
+        <label class="nav-toggle-btn" for="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></label>
       </div>
     </div>
   </header>
@@ -66,10 +82,10 @@ FOOTER = """
         </div>
         <nav class="footer-col">
           <h3>Services</h3>
-          <a href="maintenance-wash.html">Maintenance Wash</a>
           <a href="interior-detail.html">Interior Detail</a>
-          <a href="exterior-detail.html">Exterior Detail</a>
           <a href="full-detail.html">Full Detail</a>
+          <a href="exterior-detail.html">Exterior Detail</a>
+          <a href="maintenance-wash.html">Maintenance Wash</a>
           <a href="ceramic-coating.html">Ceramic Coating</a>
         </nav>
         <nav class="footer-col">
@@ -124,6 +140,26 @@ CONTENT = """
     </section>
 """
 
+# locations.html renders the Areas We Serve card grid, not the standard hero + sections.
+AREAS = """
+    <section class="areas">
+      <div class="container">
+        <h1>Areas We Serve</h1>
+        <p class="areas-sub">We provide our premium mobile detailing services across the entire Dallas-Fort Worth metroplex.</p>
+        <div class="areas-grid">
+          <div class="area-card">Dallas, TX</div>
+          <div class="area-card">Fort Worth, TX</div>
+          <div class="area-card">Plano, TX</div>
+          <div class="area-card">Frisco, TX</div>
+          <div class="area-card">McKinney, TX</div>
+          <div class="area-card">Arlington, TX</div>
+        </div>
+        <p class="areas-note">Don&rsquo;t see your city? Contact us to see if we service your area.</p>
+        <a class="btn btn-navy" href="contact.html">Contact Us</a>
+      </div>
+    </section>
+"""
+
 PAGES = [
     {
         "slug": "services.html",
@@ -134,7 +170,7 @@ PAGES = [
         "intro": "From routine maintenance washes to multi-year ceramic coatings, we have a package for every vehicle's needs — all done at your home or office.",
         "sections": [
             ("What we do", "<p>DFW Best Details is a fully mobile detailing team. Our van comes to you anywhere in the Dallas-Fort Worth metroplex with everything needed, including water and power. Every service is quoted for your specific vehicle.</p>"),
-            ("Services", "<ul class=\"content-list\"><li><a href=\"maintenance-wash.html\">Maintenance Wash</a> — routine upkeep between full details.</li><li><a href=\"interior-detail.html\">Interior Detail</a> — a thorough cabin refresh. From $149.</li><li><a href=\"exterior-detail.html\">Exterior Detail</a> — a careful hand wash and finish.</li><li><a href=\"full-detail.html\">Full Detail</a> — inside and out in a single visit. From $249.</li><li><a href=\"ceramic-coating.html\">Ceramic Coating</a> — multi-year paint protection. From $599.</li><li><a href=\"add-ons.html\">Add-Ons</a> — extras to tailor your detail.</li></ul>"),
+            ("Services", "<ul class=\"content-list\"><li><a href=\"maintenance-wash.html\">Maintenance Wash</a> — routine upkeep between full details.</li><li><a href=\"interior-detail.html\">Interior Detail</a> — a thorough cabin refresh. From $159. <a href=\"quote.html?service=interior\">Get Quote &rarr;</a></li><li><a href=\"exterior-detail.html\">Exterior Detail</a> — a careful hand wash and finish. From $125. <a href=\"quote.html?service=exterior\">Get Quote &rarr;</a></li><li><a href=\"full-detail.html\">Full Detail</a> — inside and out in a single visit. From $225. <a href=\"quote.html?service=full\">Get Quote &rarr;</a></li><li><a href=\"ceramic-coating.html\">Ceramic Coating</a> — multi-year paint protection. From $599.</li><li><a href=\"add-ons.html\">Add-Ons</a> — extras to tailor your detail.</li></ul>"),
         ],
     },
     {
@@ -159,7 +195,7 @@ PAGES = [
         "eyebrow": "Interior Detail",
         "h1": "Mobile Interior Detailing in Fort Worth & DFW",
         "intro": "A thorough cabin refresh — every surface cleaned and finished so the inside of your vehicle feels brand new, at your home or office.",
-        "price": "From $149",
+        "price": "From $159",
         "sections": [
             ("What an interior detail covers", "<p>An interior detail is a deep clean of the cabin you actually live in: seats, carpets, mats, dashboard, door panels, console, and the hard-to-reach areas where dust and crumbs collect. Surfaces are cleaned and finished so the interior looks and feels refreshed.</p>"),
             ("Done at your location", "<p>Our fully-equipped van arrives at your home or office with everything needed, including water and power. We are fully insured.</p>"),
@@ -174,6 +210,7 @@ PAGES = [
         "eyebrow": "Exterior Detail",
         "h1": "Mobile Exterior Detailing in DFW & Fort Worth",
         "intro": "A careful hand wash and finish that restores shine and protects your paint — brought to your driveway or office, not a tunnel wash.",
+        "price": "From $125",
         "sections": [
             ("What an exterior detail covers", "<p>An exterior detail starts with a careful hand wash that lifts dirt without grinding it into the paint, then works through the wheels, tires, glass, and trim before finishing with protection that brings back the shine.</p>"),
             ("Done at your location", "<p>Our fully-equipped van arrives at your home or office with everything needed, including water and power. We are fully insured.</p>"),
@@ -188,7 +225,7 @@ PAGES = [
         "eyebrow": "Full Detail",
         "h1": "Full Mobile Car Detail in Fort Worth & DFW",
         "intro": "Inside and out, top to bottom — the complete reset for your vehicle in a single visit, at your home or office.",
-        "price": "From $249",
+        "price": "From $225",
         "sections": [
             ("What a full detail covers", "<p>A full detail combines a thorough interior clean with a careful exterior wash and finish. It is the single-visit reset for a vehicle that needs everything done at once — the cabin refreshed and the paint washed and protected.</p>"),
             ("Done at your location", "<p>Our fully-equipped van arrives at your home or office with everything needed, including water and power. We are fully insured.</p>"),
@@ -224,8 +261,8 @@ PAGES = [
     },
     {
         "slug": "locations.html",
-        "title": "Mobile Car Detailing in Fort Worth, Dallas, Arlington & Plano | DFW Best Details",
-        "meta": "Mobile car detailing across Dallas-Fort Worth, including Fort Worth, Dallas, Arlington, and Plano. We come to your home or office.",
+        "title": "Mobile Car Detailing in Dallas, Fort Worth, Plano, Frisco, McKinney & Arlington | DFW Best Details",
+        "meta": "Mobile car detailing across Dallas-Fort Worth, including Dallas, Fort Worth, Plano, Frisco, McKinney, and Arlington. We come to your home or office.",
         "eyebrow": "Service Area",
         "h1": "Mobile Detailing Across Dallas-Fort Worth",
         "intro": "We are a fully mobile service — there is no shop to drive to. Our van comes to your home or office anywhere in the DFW metroplex.",
@@ -279,13 +316,32 @@ PAGES = [
 ]
 
 for page in PAGES:
+    if page["slug"] == "locations.html":
+        slug = page["slug"]
+        html = HEADER.format(title=page["title"], meta=page["meta"], form=FORM, tel=PHONE_TEL, phone=PHONE, canonical=CANON + "/" + slug, en_url=CANON + "/" + slug, es_url=CANON + "/es/" + slug, es_link="es/" + slug, schema="")
+        html += AREAS
+        html += FOOTER.format(form=FORM, tel=PHONE_TEL, phone=PHONE)
+        with open(os.path.join(BASE, page["slug"]), "w") as f:
+            f.write(html)
+        print("wrote", page["slug"])
+        continue
     hero = PAGE_HERO.format(eyebrow=page["eyebrow"], h1=page["h1"], intro=page["intro"], form=FORM, form_link=page.get("quote_link", FORM), tel=PHONE_TEL, phone=PHONE, price_html=('<p class="price">' + page["price"] + '</p>') if page.get("price") else "")
     sections = ""
     for heading, body in page["sections"]:
         body = body.format(tel=PHONE_TEL, phone=PHONE, form=FORM)
         sections += f"        <h2>{heading}</h2>\n        {body}\n"
     content = CONTENT.format(sections=sections)
-    html = HEADER.format(title=page["title"], meta=page["meta"], form=FORM, tel=PHONE_TEL, phone=PHONE)
+    schema = ""
+    if page["slug"] == "faq.html":
+        qa = []
+        for heading, body in page["sections"]:
+            qa.append({"@type": "Question", "name": heading, "acceptedAnswer": {"@type": "Answer", "text": re.sub("<[^>]+>", "", body).strip()}})
+        schema = '  <script type="application/ld+json">\n' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": qa}, indent=2) + '\n  </script>\n'
+    elif page.get("price"):
+        price_num = page["price"].replace("From $", "").strip()
+        schema = '  <script type="application/ld+json">\n' + json.dumps({"@context": "https://schema.org", "@type": "Service", "name": page["eyebrow"], "description": page["meta"], "provider": {"@type": "AutomotiveBusiness", "name": "DFW Best Details", "telephone": "+1-214-207-0346", "url": CANON + "/"}, "areaServed": ["Dallas-Fort Worth", "Fort Worth", "Dallas", "Arlington", "Plano"], "offers": {"@type": "Offer", "price": price_num, "priceCurrency": "USD", "description": "Starting price; final quote depends on the vehicle."}}, indent=2) + '\n  </script>\n'
+    slug = page["slug"]
+    html = HEADER.format(title=page["title"], meta=page["meta"], form=FORM, tel=PHONE_TEL, phone=PHONE, canonical=CANON + "/" + slug, en_url=CANON + "/" + slug, es_url=CANON + "/es/" + slug, es_link="es/" + slug, schema=schema)
     html += hero + content
     html += FOOTER.format(form=FORM, tel=PHONE_TEL, phone=PHONE)
     with open(os.path.join(BASE, page["slug"]), "w") as f:

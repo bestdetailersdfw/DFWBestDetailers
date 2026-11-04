@@ -102,6 +102,9 @@ module.exports = async (req, res) => {
     ['Preferred time', record.preferred_time || '—'],
     ['Message', record.message || '—'],
   ];
+  if (String(body.language || '').toLowerCase() === 'es') {
+    rows.splice(1, 0, ['Language', 'Spanish (submission in Spanish)']);
+  }
   const htmlRows = rows.map(function (row) {
     return '<tr><td><strong>' + escapeHtml(row[0]) + '</strong></td><td>' + escapeHtml(row[1]) + '</td></tr>';
   }).join('');
