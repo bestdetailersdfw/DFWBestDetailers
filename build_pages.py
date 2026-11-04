@@ -139,7 +139,7 @@ PAGES = [
     },
     {
         "slug": "maintenance-wash.html",
-        "quote_link": "quote.html?service=maintenance",
+        "quote_link": "quote.html",
         "title": "Mobile Car Wash & Maintenance Detailing in DFW | DFW Best Details",
         "meta": "Routine mobile maintenance washes in Dallas-Fort Worth. Keep your vehicle clean between full details, at your driveway or office.",
         "eyebrow": "Maintenance Wash",
@@ -197,7 +197,7 @@ PAGES = [
     },
     {
         "slug": "ceramic-coating.html",
-        "quote_link": "quote.html?service=ceramic",
+        "quote_link": "quote.html",
         "title": "Mobile Ceramic Coating in DFW & Fort Worth | DFW Best Details",
         "meta": "Mobile ceramic coating in Dallas-Fort Worth: multi-year paint protection with a deep gloss finish, applied at your home or office.",
         "eyebrow": "Ceramic Coating",

@@ -746,3 +746,52 @@ h2 {
     position: static;
   }
 }
+
+/* Success panel + upsells */
+.picker-note {
+  margin-bottom: 2rem;
+}
+
+#success-panel {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  max-width: 900px;
+  padding: 2rem;
+}
+
+.upsell-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr 1fr;
+  margin: 1.5rem 0;
+}
+
+.upsell-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+}
+
+.upsell-card h3 {
+  margin-bottom: 0.5rem;
+}
+
+.upsell-btn {
+  margin-top: 1rem;
+  width: 100%;
+}
+
+.upsell-btn:disabled {
+  opacity: 0.65;
+}
+
+@media (max-width: 640px) {
+  .upsell-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #success-panel {
+    padding: 1.25rem;
+  }
+}

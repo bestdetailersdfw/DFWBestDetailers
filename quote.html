@@ -45,91 +45,106 @@
 
     <section class="page-content">
       <div class="container">
-        <h2 class="picker-label">1. Choose your service</h2>
-        <div class="service-picker" id="service-picker" role="group" aria-label="Choose a service">
-          <button type="button" class="service-option" data-service="maintenance">
-            <span class="service-option-name">Maintenance Wash</span>
-            <span class="service-option-price">Custom quote</span>
-          </button>
-          <button type="button" class="service-option" data-service="interior">
-            <span class="service-option-name">Interior Detail</span>
-            <span class="service-option-price">From $149</span>
-          </button>
-          <button type="button" class="service-option" data-service="exterior">
-            <span class="service-option-name">Exterior Detail</span>
-            <span class="service-option-price">Custom quote</span>
-          </button>
-          <button type="button" class="service-option" data-service="full">
-            <span class="service-option-name">Full Detail</span>
-            <span class="service-option-price">From $249</span>
-          </button>
-          <button type="button" class="service-option" data-service="ceramic">
-            <span class="service-option-name">Ceramic Coating</span>
-            <span class="service-option-price">From $599</span>
-          </button>
+        <div id="booking-flow">
+          <h2 class="picker-label">1. Choose your service</h2>
+          <div class="service-picker" id="service-picker" role="group" aria-label="Choose a service">
+            <button type="button" class="service-option" data-service="interior">
+              <span class="service-option-name">Interior Detail</span>
+              <span class="service-option-price">From $149</span>
+            </button>
+            <button type="button" class="service-option" data-service="exterior">
+              <span class="service-option-name">Exterior Detail</span>
+              <span class="service-option-price">Custom quote</span>
+            </button>
+            <button type="button" class="service-option" data-service="full">
+              <span class="service-option-name">Full Detail</span>
+              <span class="service-option-price">From $249</span>
+            </button>
+          </div>
+          <p class="form-note picker-note">Ceramic coating and maintenance plans can be added after you book — see the offers on the confirmation step.</p>
+
+          <div class="quote-layout">
+            <form class="quote-form quote-form-col" id="quote-form" novalidate>
+              <h2>2. Your information</h2>
+              <div class="form-field">
+                <span class="field-label">I want to…</span>
+                <div class="toggle-row">
+                  <label class="toggle-option">
+                    <input type="radio" name="request_type" value="quote" checked />
+                    <span>Get a quote</span>
+                  </label>
+                  <label class="toggle-option">
+                    <input type="radio" name="request_type" value="booking" />
+                    <span>Book a detail</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="name">Your name *</label>
+                <input id="name" name="name" type="text" autocomplete="name" required placeholder="Full name" />
+              </div>
+
+              <div class="form-field">
+                <label for="phone">Phone *</label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="Best number to reach you" />
+              </div>
+
+              <div class="form-field">
+                <label for="address">Address *</label>
+                <input id="address" name="address" type="text" autocomplete="street-address" required placeholder="One line is enough — no ZIP or city needed" />
+              </div>
+
+              <input type="hidden" id="service" name="service" value="" />
+
+              <div class="form-field honeypot" aria-hidden="true">
+                <label for="company">Company</label>
+                <input id="company" name="company" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <button class="btn btn-primary btn-large" type="submit" id="quote-submit">Send my request &rarr;</button>
+              <p class="form-note">Prefer to talk? Call <a href="tel:+12142070346">214-207-0346</a>.</p>
+              <p class="form-status form-status-error" id="form-error" hidden>Something went wrong sending your request. Please call us at <a href="tel:+12142070346">214-207-0346</a> and we will take care of it.</p>
+              <p class="form-status form-status-error" id="form-noservice" hidden>Please choose a service first.</p>
+            </form>
+
+            <aside class="service-details" id="service-details">
+              <div id="service-details-empty">
+                <h2>What is included?</h2>
+                <p>Select a service above and the details will appear here.</p>
+              </div>
+              <div id="service-details-content" hidden>
+                <p class="eyebrow" id="detail-eyebrow">Service</p>
+                <h2 id="detail-name"></h2>
+                <p class="price" id="detail-price"></p>
+                <p id="detail-desc"></p>
+                <h3>What is included</h3>
+                <ul class="content-list" id="detail-includes"></ul>
+                <p class="trust-line">✓ Fully insured &nbsp; ✓ Water &amp; power included &nbsp; ✓ We come to you</p>
+              </div>
+            </aside>
+          </div>
         </div>
 
-        <div class="quote-layout">
-          <form class="quote-form quote-form-col" id="quote-form" novalidate>
-            <h2>2. Your information</h2>
-            <div class="form-field">
-              <span class="field-label">I want to…</span>
-              <div class="toggle-row">
-                <label class="toggle-option">
-                  <input type="radio" name="request_type" value="quote" checked />
-                  <span>Get a quote</span>
-                </label>
-                <label class="toggle-option">
-                  <input type="radio" name="request_type" value="booking" />
-                  <span>Book a detail</span>
-                </label>
-              </div>
-            </div>
-
-            <div class="form-field">
-              <label for="name">Your name *</label>
-              <input id="name" name="name" type="text" autocomplete="name" required placeholder="Full name" />
-            </div>
-
-            <div class="form-field">
-              <label for="phone">Phone *</label>
-              <input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="Best number to reach you" />
-            </div>
-
-            <div class="form-field">
-              <label for="address">Address *</label>
-              <input id="address" name="address" type="text" autocomplete="street-address" required placeholder="One line is enough — no ZIP or city needed" />
-            </div>
-
-            <input type="hidden" id="service" name="service" value="" />
-
-            <div class="form-field honeypot" aria-hidden="true">
-              <label for="company">Company</label>
-              <input id="company" name="company" type="text" tabindex="-1" autocomplete="off" />
-            </div>
-
-            <button class="btn btn-primary btn-large" type="submit" id="quote-submit">Send my request &rarr;</button>
-            <p class="form-note">Prefer to talk? Call <a href="tel:+12142070346">214-207-0346</a>.</p>
-            <p class="form-status form-status-success" id="form-success" hidden>Thanks! Your request was received — we will be in touch soon.</p>
-            <p class="form-status form-status-error" id="form-error" hidden>Something went wrong sending your request. Please call us at <a href="tel:+12142070346">214-207-0346</a> and we will take care of it.</p>
-            <p class="form-status form-status-error" id="form-noservice" hidden>Please choose a service first.</p>
-          </form>
-
-          <aside class="service-details" id="service-details">
-            <div id="service-details-empty">
-              <h2>What is included?</h2>
-              <p>Select a service above and the details will appear here.</p>
-            </div>
-            <div id="service-details-content" hidden>
-              <p class="eyebrow" id="detail-eyebrow">Service</p>
-              <h2 id="detail-name"></h2>
-              <p class="price" id="detail-price"></p>
-              <p id="detail-desc"></p>
-              <h3>What is included</h3>
-              <ul class="content-list" id="detail-includes"></ul>
-              <p class="trust-line">✓ Fully insured &nbsp; ✓ Water &amp; power included &nbsp; ✓ We come to you</p>
-            </div>
-          </aside>
+        <div id="success-panel" hidden>
+          <h2 id="success-heading">Thanks! Your request was received.</h2>
+          <p>We will be in touch soon to confirm your quote or booking. Prefer to talk now? Call <a href="tel:+12142070346">214-207-0346</a>.</p>
+          <h3>While you are here — want to add more?</h3>
+          <div class="upsell-grid">
+            <article class="upsell-card">
+              <h3>Ceramic Coating Special Package</h3>
+              <p class="price">From $599</p>
+              <p>Multi-year paint protection with a deep gloss finish, applied by our professionals at your location.</p>
+              <button type="button" class="btn btn-primary upsell-btn" data-upsell="ceramic">Add ceramic coating</button>
+            </article>
+            <article class="upsell-card">
+              <h3>Maintenance Club</h3>
+              <p>Regular upkeep so your vehicle never stays dirty. Ask us about the plan when we confirm your booking.</p>
+              <button type="button" class="btn btn-primary upsell-btn" data-upsell="maintenance">Join the Maintenance Club</button>
+            </article>
+          </div>
+          <p class="form-status form-status-error" id="upsell-error" hidden>Could not add that just now — please mention it when we call, or call <a href="tel:+12142070346">214-207-0346</a>.</p>
+          <p><button type="button" class="btn btn-outline-card" id="another-request">Send another request</button></p>
         </div>
       </div>
     </section>
@@ -187,12 +202,6 @@
   <script>
     (function () {
       var SERVICES = {
-        maintenance: {
-          name: 'Maintenance Wash',
-          price: 'Custom quote',
-          desc: 'Routine upkeep that keeps your vehicle clean between full details, done at your driveway or office.',
-          includes: ['A wash that keeps your vehicle clean between full details', 'Done at your driveway or office']
-        },
         interior: {
           name: 'Interior Detail',
           price: 'From $149',
@@ -210,13 +219,12 @@
           price: 'From $249',
           desc: 'Inside and out, top to bottom — the complete reset for your vehicle in a single visit.',
           includes: ['Everything in an interior detail', 'Everything in an exterior detail', 'Done in a single visit']
-        },
-        ceramic: {
-          name: 'Ceramic Coating',
-          price: 'From $599',
-          desc: 'Multi-year paint protection with a deep gloss finish, applied by our professionals at your location.',
-          includes: ['Professional-grade coating applied at your location', 'Deep gloss finish', 'Protection measured in years']
         }
+      };
+
+      var UPSELLS = {
+        ceramic: { service: 'Ceramic Coating', label: 'Ceramic Coating Special Package' },
+        maintenance: { service: 'Maintenance Club', label: 'Maintenance Club' }
       };
 
       var picker = document.getElementById('service-picker');
@@ -224,6 +232,10 @@
       var emptyPanel = document.getElementById('service-details-empty');
       var contentPanel = document.getElementById('service-details-content');
       var noService = document.getElementById('form-noservice');
+      var bookingFlow = document.getElementById('booking-flow');
+      var successPanel = document.getElementById('success-panel');
+      var upsellError = document.getElementById('upsell-error');
+      var lastSubmission = null;
 
       function selectService(key) {
         var data = SERVICES[key];
@@ -261,11 +273,9 @@
 
       var form = document.getElementById('quote-form');
       var submit = document.getElementById('quote-submit');
-      var success = document.getElementById('form-success');
       var error = document.getElementById('form-error');
       form.addEventListener('submit', async function (event) {
         event.preventDefault();
-        success.hidden = true;
         error.hidden = true;
         if (!serviceInput.value) {
           noService.hidden = false;
@@ -288,14 +298,61 @@
             body: JSON.stringify(data)
           });
           if (!response.ok) throw new Error('Request failed');
+          lastSubmission = { name: data.name, phone: data.phone, address: data.address };
+          document.getElementById('success-heading').textContent = 'Thanks, ' + data.name.split(' ')[0] + '! Your request was received.';
+          bookingFlow.hidden = true;
+          successPanel.hidden = false;
+          successPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
           form.reset();
-          success.hidden = false;
         } catch (e) {
           error.hidden = false;
         } finally {
           submit.disabled = false;
           submit.textContent = 'Send my request →';
         }
+      });
+
+      successPanel.addEventListener('click', async function (event) {
+        var btn = event.target.closest('.upsell-btn');
+        if (!btn || btn.disabled || !lastSubmission) return;
+        upsellError.hidden = true;
+        var upsell = UPSELLS[btn.getAttribute('data-upsell')];
+        btn.disabled = true;
+        btn.textContent = 'Adding…';
+        try {
+          var response = await fetch('/api/quote', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: lastSubmission.name,
+              phone: lastSubmission.phone,
+              address: lastSubmission.address,
+              service: upsell.service,
+              request_type: 'upsell',
+              message: 'Added from the confirmation step after a booking request (' + upsell.label + ').'
+            })
+          });
+          if (!response.ok) throw new Error('Upsell failed');
+          btn.textContent = 'Added ✓';
+        } catch (e) {
+          btn.disabled = false;
+          btn.textContent = 'Add ' + upsell.service.toLowerCase();
+          upsellError.hidden = false;
+        }
+      });
+
+      document.getElementById('another-request').addEventListener('click', function () {
+        successPanel.hidden = true;
+        bookingFlow.hidden = false;
+        serviceInput.value = '';
+        picker.querySelectorAll('.service-option').forEach(function (btn) { btn.classList.remove('selected'); });
+        emptyPanel.hidden = false;
+        contentPanel.hidden = true;
+        document.querySelectorAll('.upsell-btn').forEach(function (btn) { btn.disabled = false; });
+        document.querySelectorAll('.upsell-btn[data-upsell="ceramic"]').forEach(function (btn) { btn.textContent = 'Add ceramic coating'; });
+        document.querySelectorAll('.upsell-btn[data-upsell="maintenance"]').forEach(function (btn) { btn.textContent = 'Join the Maintenance Club'; });
+        lastSubmission = null;
+        bookingFlow.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     })();
   </script>
