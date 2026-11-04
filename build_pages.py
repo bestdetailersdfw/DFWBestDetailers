@@ -8,7 +8,7 @@ import os
 BASE = os.path.dirname(os.path.abspath(__file__))
 PHONE = "214-207-0346"
 PHONE_TEL = "tel:+12142070346"
-FORM = "https://lc.dfwbestdetails.com/form"
+FORM = "quote.html"
 
 HEADER = """<!DOCTYPE html>
 <html lang="en">
@@ -109,7 +109,7 @@ PAGE_HERO = """
         <p class="hero-sub">{intro}</p>
         {price_html}
         <div class="hero-ctas">
-          <a class="btn btn-primary btn-large" href="{form}">Request Quote &rarr;</a>
+          <a class="btn btn-primary btn-large" href="{form_link}">Request Quote &rarr;</a>
           <a class="btn btn-phone btn-large" href="{tel}">{phone}</a>
         </div>
       </div>
@@ -139,6 +139,7 @@ PAGES = [
     },
     {
         "slug": "maintenance-wash.html",
+        "quote_link": "quote.html?service=maintenance",
         "title": "Mobile Car Wash & Maintenance Detailing in DFW | DFW Best Details",
         "meta": "Routine mobile maintenance washes in Dallas-Fort Worth. Keep your vehicle clean between full details, at your driveway or office.",
         "eyebrow": "Maintenance Wash",
@@ -152,6 +153,7 @@ PAGES = [
     },
     {
         "slug": "interior-detail.html",
+        "quote_link": "quote.html?service=interior",
         "title": "Mobile Interior Car Detailing in Fort Worth & DFW | DFW Best Details",
         "meta": "Mobile interior car detailing in Fort Worth and across DFW. A thorough cabin refresh at your home or office, from a fully insured mobile team.",
         "eyebrow": "Interior Detail",
@@ -166,6 +168,7 @@ PAGES = [
     },
     {
         "slug": "exterior-detail.html",
+        "quote_link": "quote.html?service=exterior",
         "title": "Mobile Exterior Car Detailing in DFW & Fort Worth | DFW Best Details",
         "meta": "Mobile exterior car detailing in DFW and Fort Worth. A careful hand wash and finish that restores shine, at your driveway or office.",
         "eyebrow": "Exterior Detail",
@@ -179,6 +182,7 @@ PAGES = [
     },
     {
         "slug": "full-detail.html",
+        "quote_link": "quote.html?service=full",
         "title": "Full Mobile Car Detail in Fort Worth & DFW | DFW Best Details",
         "meta": "A full mobile car detail in Fort Worth and across DFW: inside and out, top to bottom, in a single visit at your home or office.",
         "eyebrow": "Full Detail",
@@ -193,6 +197,7 @@ PAGES = [
     },
     {
         "slug": "ceramic-coating.html",
+        "quote_link": "quote.html?service=ceramic",
         "title": "Mobile Ceramic Coating in DFW & Fort Worth | DFW Best Details",
         "meta": "Mobile ceramic coating in Dallas-Fort Worth: multi-year paint protection with a deep gloss finish, applied at your home or office.",
         "eyebrow": "Ceramic Coating",
@@ -274,7 +279,7 @@ PAGES = [
 ]
 
 for page in PAGES:
-    hero = PAGE_HERO.format(eyebrow=page["eyebrow"], h1=page["h1"], intro=page["intro"], form=FORM, tel=PHONE_TEL, phone=PHONE, price_html=('<p class="price">' + page["price"] + '</p>') if page.get("price") else "")
+    hero = PAGE_HERO.format(eyebrow=page["eyebrow"], h1=page["h1"], intro=page["intro"], form=FORM, form_link=page.get("quote_link", FORM), tel=PHONE_TEL, phone=PHONE, price_html=('<p class="price">' + page["price"] + '</p>') if page.get("price") else "")
     sections = ""
     for heading, body in page["sections"]:
         body = body.format(tel=PHONE_TEL, phone=PHONE, form=FORM)

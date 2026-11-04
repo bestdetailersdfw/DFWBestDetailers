@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Request a Quote or Book a Detail in DFW | DFW Best Details</title>
+  <meta name="description" content="Choose your service, tell us your name, phone and address, and see exactly what the service includes. Mobile car detailing in Dallas-Fort Worth." />
+  <meta property="og:title" content="Request a Quote or Book a Detail in DFW | DFW Best Details" />
+  <meta property="og:description" content="Choose your service, tell us your name, phone and address, and see exactly what the service includes." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo-light.png" alt="DFW Best Details — Professional Mobile Car Detailing" class="brand-logo" />
+      </a>
+      <nav class="main-nav">
+        <a href="services.html">Services</a>
+        <a href="locations.html">Locations</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a class="phone-link" href="tel:+12142070346">214-207-0346</a>
+        <a class="btn btn-navy" href="quote.html">Request Quote</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Request a Quote</p>
+        <h1>Request a Quote or Book Your Detail</h1>
+        <p class="hero-sub">Pick your service, tell us where to come, and see exactly what it includes.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-phone btn-large" href="tel:+12142070346">214-207-0346</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-content">
+      <div class="container">
+        <h2 class="picker-label">1. Choose your service</h2>
+        <div class="service-picker" id="service-picker" role="group" aria-label="Choose a service">
+          <button type="button" class="service-option" data-service="maintenance">
+            <span class="service-option-name">Maintenance Wash</span>
+            <span class="service-option-price">Custom quote</span>
+          </button>
+          <button type="button" class="service-option" data-service="interior">
+            <span class="service-option-name">Interior Detail</span>
+            <span class="service-option-price">From $149</span>
+          </button>
+          <button type="button" class="service-option" data-service="exterior">
+            <span class="service-option-name">Exterior Detail</span>
+            <span class="service-option-price">Custom quote</span>
+          </button>
+          <button type="button" class="service-option" data-service="full">
+            <span class="service-option-name">Full Detail</span>
+            <span class="service-option-price">From $249</span>
+          </button>
+          <button type="button" class="service-option" data-service="ceramic">
+            <span class="service-option-name">Ceramic Coating</span>
+            <span class="service-option-price">From $599</span>
+          </button>
+        </div>
+
+        <div class="quote-layout">
+          <form class="quote-form quote-form-col" id="quote-form" novalidate>
+            <h2>2. Your information</h2>
+            <div class="form-field">
+              <span class="field-label">I want to…</span>
+              <div class="toggle-row">
+                <label class="toggle-option">
+                  <input type="radio" name="request_type" value="quote" checked />
+                  <span>Get a quote</span>
+                </label>
+                <label class="toggle-option">
+                  <input type="radio" name="request_type" value="booking" />
+                  <span>Book a detail</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="name">Your name *</label>
+              <input id="name" name="name" type="text" autocomplete="name" required placeholder="Full name" />
+            </div>
+
+            <div class="form-field">
+              <label for="phone">Phone *</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="Best number to reach you" />
+            </div>
+
+            <div class="form-field">
+              <label for="address">Address *</label>
+              <input id="address" name="address" type="text" autocomplete="street-address" required placeholder="One line is enough — no ZIP or city needed" />
+            </div>
+
+            <input type="hidden" id="service" name="service" value="" />
+
+            <div class="form-field honeypot" aria-hidden="true">
+              <label for="company">Company</label>
+              <input id="company" name="company" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <button class="btn btn-primary btn-large" type="submit" id="quote-submit">Send my request &rarr;</button>
+            <p class="form-note">Prefer to talk? Call <a href="tel:+12142070346">214-207-0346</a>.</p>
+            <p class="form-status form-status-success" id="form-success" hidden>Thanks! Your request was received — we will be in touch soon.</p>
+            <p class="form-status form-status-error" id="form-error" hidden>Something went wrong sending your request. Please call us at <a href="tel:+12142070346">214-207-0346</a> and we will take care of it.</p>
+            <p class="form-status form-status-error" id="form-noservice" hidden>Please choose a service first.</p>
+          </form>
+
+          <aside class="service-details" id="service-details">
+            <div id="service-details-empty">
+              <h2>What is included?</h2>
+              <p>Select a service above and the details will appear here.</p>
+            </div>
+            <div id="service-details-content" hidden>
+              <p class="eyebrow" id="detail-eyebrow">Service</p>
+              <h2 id="detail-name"></h2>
+              <p class="price" id="detail-price"></p>
+              <p id="detail-desc"></p>
+              <h3>What is included</h3>
+              <ul class="content-list" id="detail-includes"></ul>
+              <p class="trust-line">✓ Fully insured &nbsp; ✓ Water &amp; power included &nbsp; ✓ We come to you</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container">
+        <h2>Ready for a spotless car?</h2>
+        <p>Book your mobile detail today and experience the highest standard of car care in DFW.</p>
+        <a class="btn btn-primary btn-large" href="quote.html">Request Quote</a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="footer-logo-tile">
+            <img src="assets/logo-light.png" alt="DFW Best Details" class="footer-logo" />
+          </span>
+          <p>Professional mobile car detailing across the Dallas-Fort Worth metroplex.</p>
+        </div>
+        <nav class="footer-col">
+          <h3>Services</h3>
+          <a href="maintenance-wash.html">Maintenance Wash</a>
+          <a href="interior-detail.html">Interior Detail</a>
+          <a href="exterior-detail.html">Exterior Detail</a>
+          <a href="full-detail.html">Full Detail</a>
+          <a href="ceramic-coating.html">Ceramic Coating</a>
+        </nav>
+        <nav class="footer-col">
+          <h3>Locations</h3>
+          <a href="locations.html">Fort Worth</a>
+          <a href="locations.html">Dallas</a>
+          <a href="locations.html">Arlington</a>
+          <a href="locations.html">Plano</a>
+        </nav>
+        <nav class="footer-col">
+          <h3>Company</h3>
+          <a href="about.html">About</a>
+          <a href="index.html#how-it-works">How It Works</a>
+          <a href="faq.html">FAQ</a>
+        </nav>
+        <nav class="footer-col">
+          <h3>Contact</h3>
+          <a href="tel:+12142070346">214-207-0346</a>
+          <a href="quote.html">Request Quote</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 DFW Best Details. All rights reserved.</p>
+        <p>Privacy Policy &middot; Terms &amp; Conditions</p>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var SERVICES = {
+        maintenance: {
+          name: 'Maintenance Wash',
+          price: 'Custom quote',
+          desc: 'Routine upkeep that keeps your vehicle clean between full details, done at your driveway or office.',
+          includes: ['A wash that keeps your vehicle clean between full details', 'Done at your driveway or office']
+        },
+        interior: {
+          name: 'Interior Detail',
+          price: 'From $149',
+          desc: 'A thorough cabin refresh — every surface cleaned and finished so the inside feels brand new.',
+          includes: ['Seats, carpets and mats', 'Dashboard, door panels and console', 'Hard-to-reach areas where dust collects', 'Surfaces cleaned and finished']
+        },
+        exterior: {
+          name: 'Exterior Detail',
+          price: 'Custom quote',
+          desc: 'A careful hand wash and finish that restores shine and protects your paint.',
+          includes: ['Careful hand wash', 'Wheels, tires, glass and trim', 'Finish that restores shine and protects paint']
+        },
+        full: {
+          name: 'Full Detail',
+          price: 'From $249',
+          desc: 'Inside and out, top to bottom — the complete reset for your vehicle in a single visit.',
+          includes: ['Everything in an interior detail', 'Everything in an exterior detail', 'Done in a single visit']
+        },
+        ceramic: {
+          name: 'Ceramic Coating',
+          price: 'From $599',
+          desc: 'Multi-year paint protection with a deep gloss finish, applied by our professionals at your location.',
+          includes: ['Professional-grade coating applied at your location', 'Deep gloss finish', 'Protection measured in years']
+        }
+      };
+
+      var picker = document.getElementById('service-picker');
+      var serviceInput = document.getElementById('service');
+      var emptyPanel = document.getElementById('service-details-empty');
+      var contentPanel = document.getElementById('service-details-content');
+      var noService = document.getElementById('form-noservice');
+
+      function selectService(key) {
+        var data = SERVICES[key];
+        if (!data) return;
+        serviceInput.value = data.name;
+        picker.querySelectorAll('.service-option').forEach(function (btn) {
+          btn.classList.toggle('selected', btn.getAttribute('data-service') === key);
+        });
+        document.getElementById('detail-name').textContent = data.name;
+        document.getElementById('detail-price').textContent = data.price;
+        document.getElementById('detail-desc').textContent = data.desc;
+        var list = document.getElementById('detail-includes');
+        list.innerHTML = '';
+        data.includes.forEach(function (item) {
+          var li = document.createElement('li');
+          li.textContent = item;
+          list.appendChild(li);
+        });
+        emptyPanel.hidden = true;
+        contentPanel.hidden = false;
+        noService.hidden = true;
+        var url = new URL(window.location.href);
+        url.searchParams.set('service', key);
+        window.history.replaceState(null, '', url.toString());
+      }
+
+      picker.addEventListener('click', function (event) {
+        var btn = event.target.closest('.service-option');
+        if (btn) selectService(btn.getAttribute('data-service'));
+      });
+
+      var params = new URLSearchParams(window.location.search);
+      var initial = params.get('service');
+      if (initial && SERVICES[initial]) selectService(initial);
+
+      var form = document.getElementById('quote-form');
+      var submit = document.getElementById('quote-submit');
+      var success = document.getElementById('form-success');
+      var error = document.getElementById('form-error');
+      form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        success.hidden = true;
+        error.hidden = true;
+        if (!serviceInput.value) {
+          noService.hidden = false;
+          picker.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        noService.hidden = true;
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+        var data = {};
+        new FormData(form).forEach(function (value, key) { data[key] = value; });
+        submit.disabled = true;
+        submit.textContent = 'Sending…';
+        try {
+          var response = await fetch('/api/quote', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+          });
+          if (!response.ok) throw new Error('Request failed');
+          form.reset();
+          success.hidden = false;
+        } catch (e) {
+          error.hidden = false;
+        } finally {
+          submit.disabled = false;
+          submit.textContent = 'Send my request →';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
