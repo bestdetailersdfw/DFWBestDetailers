@@ -1,0 +1,28 @@
+import test from 'node:test'; import assert from 'node:assert';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import handler, { parse, NAMES } from '../api/quote.js';
+execFileSync('node', ['build.mjs']);
+const files = readdirSync('dist', { recursive: true }).filter(f => f.endsWith('.html'));
+test('every internal link and asset exists', () => {
+  for (const f of files) for (const [, l] of readFileSync('dist/' + f, 'utf8').matchAll(/(?:href|src|action)="(\/[^"#?]*)/g)) {
+    if (l.startsWith('/_vercel')) continue;
+    assert.ok(l === '/' || existsSync('dist' + l) || existsSync('dist' + l + '.html'), `${f} -> ${l}`);
+  }
+});
+test('every old address still works', () => {
+  const S = ['maintenance-wash', 'interior-detail', 'exterior-detail', 'full-detail', 'ceramic-coating', 'bio-cleaning'].map(x => 'services/' + x), B = ['tesla', 'ram', 'mercedes', 'ferrari', 'lamborghini', 'bmw', 'porsche', 'audi'].map(x => 'brands/' + x);
+  for (const p of ['services', 'add-ons', 'locations', 'about', 'contact', 'faq', 'pricing', 'quote', ...S, ...B]) for (const l of ['', 'es/']) assert.ok(existsSync(`dist/${l}${p}.html`), l + p);
+});
+test('titles and descriptions are unique', () => { const s = new Set(); for (const f of files) { const h = readFileSync('dist/' + f, 'utf8'), k = h.match(/<title>(.*?)<\/title>/)[1] + '|' + f.startsWith('es'); assert.ok(!s.has(k), k); s.add(k); assert.equal((h.match(/<h1/g) || []).length, 1, f); } });
+const base = { kind: 'quote', name: 'Test', phone: '972-555-0100', service: 'full', vehicle: 'suv', city: 'Plano', key: 'k1' };
+test('validation', () => {
+  assert.equal(parse(base).service, 'Full Detail'); assert.equal(parse({ ...base, phone: '123' }), null); assert.equal(parse({ ...base, service: 'constructor' }), null); assert.equal(parse({ ...base, service: 'gift-full' }), null);
+  const g = parse({ ...base, kind: 'gift_card', service: 'gift-ceramic', recipient: 'Ana', city: '' }); assert.match(g.message, /For: Ana/); assert.match(NAMES['gift-deep-interior'], /199/);
+});
+const run = async (body, ok) => { let calls = [], out = {}; globalThis.fetch = async (u, o) => { calls.push([u, JSON.parse(o.body)]); return { ok: ok(u), status: ok(u) ? 201 : 500 }; }; Object.assign(process.env, { SUPABASE_URL: 'https://db', SUPABASE_SERVICE_ROLE_KEY: 'x', RESEND_API_KEY: 'y', LEAD_EMAILS: 'a@x.com,b@x.com' }); const res = { setHeader() {}, status(c) { out.code = c; return this; }, json(j) { out.body = j; } }; console.error = () => {}; await handler({ method: 'POST', body, headers: { 'x-forwarded-for': String(Math.random()) } }, res); return { ...out, calls }; };
+test('saves then emails both owners', async () => { const r = await run(base, () => true); assert.equal(r.code, 200); assert.equal(r.calls.length, 2); assert.deepEqual(r.calls[1][1].to, ['a@x.com', 'b@x.com']); });
+test('still succeeds if only one route works, and says so in the email', async () => { const r = await run(base, u => u.includes('resend')); assert.equal(r.code, 200); assert.match(r.calls[1][1].html, /NO, keep this email/); });
+test('tells the visitor when nothing worked', async () => { assert.equal((await run(base, () => false)).code, 502); });
+test('spam trap sends nothing', async () => { assert.equal((await run({ ...base, company: 'x' }, () => true)).calls.length, 0); });
+test('html in names is escaped', async () => { const r = await run({ ...base, name: '<img src=x>' }, () => true); assert.ok(!r.calls[1][1].html.includes('<img')); });

@@ -1,137 +1,49 @@
-// Vercel serverless function: receives quote/booking requests from quote.html,
-// stores them in Supabase (quote_requests) and emails the business.
-// Required environment variables (set in Vercel, never in the browser):
-//   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, RESEND_API_KEY
-// Optional: RESEND_FROM (default: quotes@dfwbestdetails.com — must be a
-// verified sender domain in Resend before delivery works).
-// Notification recipients (set by the business owner):
-const RECIPIENTS = ['ayerena401@gmail.com', 'bestdetailersdfw@gmail.com'];
+// Receives quote, gift card and contact requests. Saves to Supabase, then emails the owners.
+// Env (Vercel): SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, RESEND_API_KEY, LEAD_EMAILS, optional RESEND_FROM.
+export const NAMES = { full: 'Full Detail', interior: 'Interior Detail', exterior: 'Exterior Detail', ceramic: 'Ceramic Coating', maintenance: 'Maintenance Wash', bio: 'Bio Cleaning', unsure: 'Not sure yet', 'gift-deep-interior': 'Gift card: Deep Interior Detail (from $199)', 'gift-full': 'Gift card: Full Detail (from $250)', 'gift-ceramic': 'Gift card: Ceramic Coating (from $945)' };
+const VEH = ['car', 'suv', 'truck', 'van', 'other'];
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const line = (v, n) => String(v ?? '').replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, n);
+const hits = new Map();
+const limited = ip => { const now = Date.now(), a = (hits.get(ip) || []).filter(x => now - x < 600000); a.push(now); hits.set(ip, a); if (hits.size > 5000) hits.clear(); return a.length > 6; };
 
-function escapeHtml(value) {
-  return String(value == null ? '' : value)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+export function parse(b) {
+  const kind = ['quote', 'gift_card', 'contact'].includes(b.kind) ? b.kind : null;
+  const name = line(b.name, 100), phone = line(b.phone, 25), digits = phone.replace(/\D/g, '');
+  if (!kind || !name || digits.length < 10 || digits.length > 15) return null;
+  const gift = kind === 'gift_card', service = kind === 'contact' ? 'Contact message' : Object.hasOwn(NAMES, b.service) && b.service.startsWith('gift-') === gift ? NAMES[b.service] : null;
+  if (!service) return null;
+  const recipient = line(b.recipient, 60), message = line(b.message, 500), city = line(b.city, 60), happened = line(b.happened, 150), email = line(b.email, 120);
+  if ((gift && !recipient) || (kind === 'contact' && !message) || (kind === 'quote' && !city)) return null;
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return null;
+  return {
+    name, phone, email: email || null, service, request_type: kind,
+    vehicle: kind === 'quote' ? [VEH.includes(b.vehicle) ? b.vehicle : null, line(b.model, 80)].filter(Boolean).join(', ') || null : null,
+    address: city || null, preferred_date: /^\d{4}-\d{2}-\d{2}$/.test(b.date) ? b.date : null,
+    message: [gift && `For: ${recipient}`, happened && `Spill: ${happened}`, message].filter(Boolean).join(' | ') || null,
+    status: 'new', language: b.language === 'es' ? 'es' : 'en', idempotency_key: line(b.key, 80) || null,
+  };
 }
 
-module.exports = async (req, res) => {
-  if (req.method !== 'POST') {
-    res.setHeader('Allow', 'POST');
-    return res.status(405).json({ error: 'Method not allowed' });
-  }
-
-  let body = req.body;
-  if (typeof body === 'string') {
-    try {
-      body = JSON.parse(body);
-    } catch (e) {
-      return res.status(400).json({ error: 'Invalid request' });
-    }
-  }
-  body = body || {};
-
-  // Honeypot: bots that fill the hidden field get a fake success.
-  if (body.company) {
-    return res.status(200).json({ ok: true });
-  }
-
-  const name = String(body.name || '').trim();
-  const phone = String(body.phone || '').trim();
-  const service = String(body.service || '').trim();
-  const email = String(body.email || '').trim();
-  if (!name || !phone || !service) {
-    return res.status(400).json({ error: 'Name, phone, and service are required.' });
-  }
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return res.status(400).json({ error: 'Please provide a valid email address.' });
-  }
-
-  const record = {
-    name,
-    phone,
-    email: email || null,
-    service,
-    request_type: String(body.request_type || 'quote'),
-    vehicle: String(body.vehicle || '').trim() || null,
-    address: String(body.address || '').trim() || null,
-    preferred_date: String(body.preferred_date || '').trim() || null,
-    preferred_time: String(body.preferred_time || '').trim() || null,
-    message: String(body.message || '').trim() || null,
-    status: 'new',
-  };
-
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  const resendKey = process.env.RESEND_API_KEY;
-  if (!supabaseUrl || !supabaseKey || !resendKey) {
-    return res.status(500).json({ error: 'Form delivery is not configured yet.' });
-  }
-
-  const errors = [];
-
-  // 1. Store in Supabase.
+export default async function handler(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
+  if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ error: 'method' }); }
+  let b; try { b = typeof req.body === 'string' ? JSON.parse(req.body) : req.body; } catch { /* handled below */ }
+  if (!b || typeof b !== 'object') return res.status(400).json({ error: 'invalid' });
+  if (b.company) return res.status(200).json({ ok: true }); // spam trap
+  const rec = parse(b); if (!rec) return res.status(400).json({ error: 'invalid' });
+  if (limited(String(req.headers['x-forwarded-for'] || '').split(',')[0])) return res.status(429).json({ error: 'busy' });
+  const { SUPABASE_URL: url, SUPABASE_SERVICE_ROLE_KEY: sk, RESEND_API_KEY: rk, LEAD_EMAILS, RESEND_FROM } = process.env;
+  let saved = false, sent = false;
   try {
-    const response = await fetch(supabaseUrl.replace(/\/$/, '') + '/rest/v1/quote_requests', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        apikey: supabaseKey,
-        Authorization: 'Bearer ' + supabaseKey,
-        Prefer: 'return=minimal',
-      },
-      body: JSON.stringify(record),
-    });
-    if (!response.ok) {
-      errors.push('database: ' + response.status);
-    }
-  } catch (e) {
-    errors.push('database: ' + e.message);
-  }
-
-  // 2. Email both recipients via Resend.
-  const rows = [
-    ['Request', record.request_type === 'booking' ? 'Book a detail' : 'Get a custom quote'],
-    ['Name', record.name],
-    ['Phone', record.phone],
-    ['Email', record.email || '—'],
-    ['Service', record.service],
-    ['Vehicle', record.vehicle || '—'],
-    ['Where', record.address || '—'],
-    ['Preferred date', record.preferred_date || '—'],
-    ['Preferred time', record.preferred_time || '—'],
-    ['Message', record.message || '—'],
-  ];
-  if (String(body.language || '').toLowerCase() === 'es') {
-    rows.splice(1, 0, ['Language', 'Spanish (submission in Spanish)']);
-  }
-  const htmlRows = rows.map(function (row) {
-    return '<tr><td><strong>' + escapeHtml(row[0]) + '</strong></td><td>' + escapeHtml(row[1]) + '</td></tr>';
-  }).join('');
+    const r = await fetch(`${url}/rest/v1/booking_requests`, { method: 'POST', signal: AbortSignal.timeout(8000), headers: { 'Content-Type': 'application/json', apikey: sk, Authorization: `Bearer ${sk}`, Prefer: 'return=minimal' }, body: JSON.stringify(rec) });
+    if (r.status === 409) return res.status(200).json({ ok: true }); // same form sent twice
+    saved = r.ok; if (!r.ok) console.error('LEAD_SAVE_FAILED', r.status);
+  } catch (e) { console.error('LEAD_SAVE_FAILED', e.name); }
   try {
-    const response = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: 'Bearer ' + resendKey,
-      },
-      body: JSON.stringify({
-        from: process.env.RESEND_FROM || 'DFW Best Details <quotes@dfwbestdetails.com>',
-        to: RECIPIENTS,
-        subject: 'New ' + (record.request_type === 'booking' ? 'booking' : 'quote') + ' request — ' + record.service + ' — ' + record.name,
-        html: '<h2>New website request</h2><table cellpadding="6">' + htmlRows + '</table>',
-        text: rows.map(function (row) { return row[0] + ': ' + row[1]; }).join('\n'),
-      }),
-    });
-    if (!response.ok) {
-      errors.push('email: ' + response.status);
-    }
-  } catch (e) {
-    errors.push('email: ' + e.message);
-  }
-
-  if (errors.length === 2) {
-    return res.status(500).json({ error: 'Could not save or send this request. Please call instead.' });
-  }
-  return res.status(200).json({ ok: true, warnings: errors });
-};
+    const rows = [['Type', rec.request_type.replace('_', ' ')], ['Service', rec.service], ['Name', rec.name], ['Phone', rec.phone], ['Email', rec.email], ['Vehicle', rec.vehicle], ['City or ZIP', rec.address], ['Date', rec.preferred_date], ['Notes', rec.message], ['Language', rec.language === 'es' ? 'Spanish' : 'English'], ['Saved to database', saved ? 'Yes' : 'NO, keep this email']].filter(r => r[1]);
+    const r = await fetch('https://api.resend.com/emails', { method: 'POST', signal: AbortSignal.timeout(8000), headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${rk}` }, body: JSON.stringify({ from: RESEND_FROM || 'DFW Best Details <quotes@dfwbestdetails.com>', to: String(LEAD_EMAILS || '').split(',').map(s => s.trim()).filter(Boolean), subject: `New lead: ${rec.service}, ${rec.name}`, html: `<h2>New website lead</h2><table cellpadding="6">${rows.map(([a, v]) => `<tr><td><b>${esc(a)}</b></td><td>${esc(v)}</td></tr>`).join('')}</table>` }) });
+    sent = r.ok; if (!r.ok) console.error('LEAD_EMAIL_FAILED', r.status);
+  } catch (e) { console.error('LEAD_EMAIL_FAILED', e.name); }
+  return saved || sent ? res.status(200).json({ ok: true }) : res.status(502).json({ error: 'delivery' });
+}
