@@ -2,7 +2,9 @@
 
 Static site plus one form endpoint, hosted on Vercel. No dependencies.
 
-- `data/content.mjs`: all prices, services, cities, gift cards and FAQs, in English and Spanish
+- `data/prices.mjs`: every price
+- `data/content.mjs`: services, main cities, gift cards and FAQs, in English and Spanish
+- `data/cities.txt`: one hand-written line per extra city
 - `build.mjs`: builds every page into `dist/` (`npm run build`)
 - `site/`: styles, script, images and fonts
 - `api/quote.js`: saves each request to Supabase (`booking_requests`) and emails the owners

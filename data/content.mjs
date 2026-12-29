@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 // All business facts live here. Every text is [English, Spanish].
 export const BIZ = {
   name: 'DFW Best Details',
@@ -24,42 +25,12 @@ const EXTERIOR = [
   ['Hand wax', 'Cera aplicada a mano'],
 ];
 
-// Price range by vehicle size: [normal condition, heavy condition].
-export const SIZES = [
-  { key: 'sedan', name: ['Sedan', 'Sedán'], interior: [199, 250], full: [249, 300] },
-  { key: 'small-suv', name: ['Small SUV', 'SUV chica'], interior: [224, 275], full: [279, 330] },
-  { key: 'large-suv', name: ['Large SUV', 'SUV grande'], interior: [249, 300], full: [299, 350] },
-  { key: 'pickup', name: ['Pickup', 'Camioneta pickup'], interior: [249, 300], full: [299, 350] },
-  { key: 'minivan', name: ['Minivan', 'Minivan'], interior: [299, 350], full: [349, 400] },
-];
-// Add-ons: key, name, low, high. "for" lists the services each group fits.
-export const ADDONS = [
-  { name: ['Inside', 'Interior'], for: ['interior', 'full'], items: [
-    ['pet-hair', ['Pet hair removal', 'Pelo de mascota'], 40, 80],
-    ['shampoo-seats', ['Seat shampoo', 'Champú de asientos'], 50, 50],
-    ['shampoo-carpets', ['Carpet shampoo', 'Champú de alfombras'], 50, 50],
-    ['heavy-stains', ['Heavy stains', 'Manchas difíciles'], 50, 125],
-    ['headliner', ['Headliner cleaning', 'Limpieza del techo interior'], 40, 90],
-    ['child-seat', ['Child seat, each', 'Silla infantil, cada una'], 25, 40],
-    ['trash', ['Heavy trash removal', 'Retiro de mucha basura'], 35, 100],
-    ['sand-mud', ['Heavy sand or mud', 'Mucha arena o lodo'], 50, 150],
-  ] },
-  { name: ['Odor', 'Olores'], for: ['interior', 'full'], items: [
-    ['smoke', ['Smoke odor treatment', 'Tratamiento de olor a humo'], 100, 175],
-    ['ozone', ['Ozone treatment', 'Tratamiento con ozono'], 50, 50],
-    ['mold', ['Mold treatment', 'Tratamiento de moho'], 50, 250],
-  ] },
-  { name: ['Outside', 'Exterior'], for: ['exterior', 'full'], items: [
-    ['clay', ['Clay bar treatment', 'Tratamiento con clay bar'], 50, 50],
-    ['bugs-tar', ['Heavy bugs, tar or sap', 'Insectos, brea o savia'], 50, 100],
-    ['engine', ['Engine bay cleaning', 'Limpieza del motor'], 50, 100],
-    ['headlights', ['Headlight restoration', 'Restauración de faros'], 50, 100],
-  ] },
-];
+import { SIZES, ADDONS, PRICE } from './prices.mjs';
+export { SIZES, ADDONS };
 
 export const SERVICES = [
   {
-    slug: 'full-detail', key: 'full', price: 249,
+    slug: 'full-detail', key: 'full', price: PRICE.full,
     name: ['Full Detail', 'Detallado completo'],
     short: ['Inside and out in one visit. The right choice if it has been a while.', 'Por dentro y por fuera en una sola visita. Ideal si ya pasó tiempo.'],
     title: ['Full Mobile Car Detail in Dallas-Fort Worth', 'Detallado completo a domicilio en Dallas-Fort Worth'],
@@ -71,7 +42,7 @@ export const SERVICES = [
     ],
   },
   {
-    slug: 'interior-detail', key: 'interior', price: 199,
+    slug: 'interior-detail', key: 'interior', price: PRICE.interior,
     name: ['Interior Deep Detail', 'Detallado interior profundo'],
     short: ['Seats, carpets, dash, vents and glass, cleaned by hand.', 'Asientos, alfombras, tablero, rejillas y vidrios, limpios a mano.'],
     title: ['Mobile Interior Car Detailing in Dallas-Fort Worth', 'Detallado interior de autos a domicilio en Dallas-Fort Worth'],
@@ -83,7 +54,7 @@ export const SERVICES = [
     ],
   },
   {
-    slug: 'exterior-detail', key: 'exterior', price: 125,
+    slug: 'exterior-detail', key: 'exterior', price: PRICE.exterior,
     name: ['Exterior Detail', 'Detallado exterior'],
     short: ['Hand wash, wheels, door jambs and hand wax.', 'Lavado a mano, rines, marcos de puertas y cera a mano.'],
     title: ['Mobile Exterior Car Detailing in Dallas-Fort Worth', 'Detallado exterior de autos a domicilio en Dallas-Fort Worth'],
@@ -96,7 +67,7 @@ export const SERVICES = [
     ],
   },
   {
-    slug: 'ceramic-coating', key: 'ceramic', price: 599,
+    slug: 'ceramic-coating', key: 'ceramic', price: PRICE.ceramic,
     name: ['Ceramic Coating', 'Recubrimiento cerámico'],
     short: ['Multi-year paint protection with a deep gloss.', 'Protección de pintura por varios años con brillo profundo.'],
     title: ['Mobile Ceramic Coating in Dallas-Fort Worth', 'Recubrimiento cerámico a domicilio en Dallas-Fort Worth'],
@@ -112,7 +83,7 @@ export const SERVICES = [
     ],
   },
   {
-    slug: 'maintenance-wash', key: 'maintenance', price: null,
+    slug: 'maintenance-wash', key: 'maintenance', price: PRICE.maintenance,
     name: ['Maintenance Wash', 'Lavado de mantenimiento'],
     short: ['Regular upkeep between full details.', 'Mantenimiento regular entre detallados completos.'],
     title: ['Mobile Maintenance Car Wash in Dallas-Fort Worth', 'Lavado de mantenimiento a domicilio en Dallas-Fort Worth'],
@@ -128,7 +99,7 @@ export const SERVICES = [
     ],
   },
   {
-    slug: 'bio-cleaning', key: 'bio', price: 100,
+    slug: 'bio-cleaning', key: 'bio', price: PRICE.bio,
     name: ['Bio Cleaning', 'Limpieza biológica'],
     short: ['Vomit, food and drink spills, and the smell they leave.', 'Vómito, derrames de comida o bebida y el olor que dejan.'],
     title: ['Car Vomit and Spill Cleanup in Dallas-Fort Worth', 'Limpieza de vómito y derrames en autos en Dallas-Fort Worth'],
@@ -142,7 +113,7 @@ export const SERVICES = [
     ]]],
     faqs: [
       [['Will an interior detail fix it?', '¿Lo arregla un detallado interior?'], ['Not on its own. This service targets one mess and what soaked in beneath it, where the smell comes from.', 'No por sí solo. Este servicio se enfoca en un derrame y en lo que penetró debajo, de donde viene el olor.']],
-      [['How much is it?', '¿Cuánto cuesta?'], ['Usually $100 to $250. A fresh spill and an old one are different jobs, so we ask when it happened.', 'Normalmente de $100 a $250. Un derrame reciente y uno viejo son trabajos distintos, por eso preguntamos cuándo pasó.']],
+      [['How much is it?', '¿Cuánto cuesta?'], ['From $150. A fresh spill and an old one are different jobs, so we ask when it happened.', 'Desde $150. Un derrame reciente y uno viejo son trabajos distintos, por eso preguntamos cuándo pasó.']],
     ],
   },
 ];
@@ -157,31 +128,38 @@ export const GIFTS = [
 ];
 
 export const CITIES = [
-  { slug: 'dallas-tx', name: 'Dallas', areas: 'Downtown, Uptown, Oak Lawn, Lakewood, Lake Highlands, Preston Hollow, Oak Cliff, Far North Dallas',
+  { slug: 'dallas-tx', main: true, lat: 32.777, lng: -96.797, county: 'Dallas County', pick: 'full', name: 'Dallas', areas: 'Downtown, Uptown, Oak Lawn, Lakewood, Lake Highlands, Preston Hollow, Oak Cliff, Far North Dallas',
     p: [['In Dallas the car often lives in a garage at work and on the street or in a shared lot at home. Tell us where it will be parked and we will work out the best place to do the job.', 'En Dallas el auto suele estar en un estacionamiento en el trabajo y en la calle o en un lote compartido en casa. Dinos dónde estará y vemos el mejor lugar para hacer el trabajo.'],
         ['Parked under the big oaks around Lakewood and Preston Hollow? Pollen and sap are easier to remove early, so do not let them bake on.', '¿Lo estacionas bajo los robles de Lakewood o Preston Hollow? El polen y la savia se quitan mejor pronto, antes de que se peguen con el sol.']],
     q: [['Can you detail my car at an apartment or office?', '¿Pueden detallar mi auto en un apartamento u oficina?'], ['Often, yes. Check that your building allows it and tell us about the parking when you ask for your quote.', 'Con frecuencia, sí. Confirma que tu edificio lo permita y cuéntanos del estacionamiento al pedir tu cotización.']] },
-  { slug: 'fort-worth-tx', name: 'Fort Worth', areas: 'Downtown, West 7th, TCU and Westcliff, Arlington Heights, Ridglea, Alliance, Tanglewood, Wedgwood',
+  { slug: 'fort-worth-tx', main: true, lat: 32.755, lng: -97.331, county: 'Tarrant County', pick: 'full', name: 'Fort Worth', areas: 'Downtown, West 7th, TCU and Westcliff, Arlington Heights, Ridglea, Alliance, Tanglewood, Wedgwood',
     p: [['Fort Worth drives a lot of trucks and SUVs, and they work hard. We clean the cab, the floor mats and the door jambs where dust from job sites and back roads settles.', 'En Fort Worth hay muchas camionetas y SUV que trabajan duro. Limpiamos la cabina, los tapetes y los marcos de puertas, donde se junta el polvo de obras y caminos.'],
         ['Commuting on I-35W or the Chisholm Trail Parkway leaves bugs and road film on the front end. A hand wash and wax makes the next round easier to clean.', 'Manejar por la I-35W o Chisholm Trail Parkway deja insectos y suciedad en el frente. Un lavado a mano con cera facilita la siguiente limpieza.']],
     q: [['Do you detail trucks?', '¿Detallan camionetas?'], ['Yes. Choose truck when you ask for your quote and mention a crew cab or a dirty bed so the price is right the first time.', 'Sí. Elige camioneta al pedir tu cotización y menciona si es doble cabina o si la caja está sucia, para darte el precio correcto desde el inicio.']] },
-  { slug: 'plano-tx', name: 'Plano', areas: 'Legacy West, Downtown Plano, Willow Bend, Deerfield, Kings Ridge, West Plano, East Plano',
+  { slug: 'plano-tx', main: true, lat: 33.02, lng: -96.699, county: 'Collin County', pick: 'interior', name: 'Plano', areas: 'Legacy West, Downtown Plano, Willow Bend, Deerfield, Kings Ridge, West Plano, East Plano',
     p: [['Many Plano customers would rather have the car done during the workday. If your office around Legacy allows it, we can detail it while you are at your desk.', 'Muchas personas en Plano prefieren que el auto se haga en horario de trabajo. Si tu oficina en la zona de Legacy lo permite, lo detallamos mientras trabajas.'],
         ['Family SUV full of snacks, sports gear and school runs? Add seat or carpet shampoo to your detail for $50 each.', '¿SUV familiar llena de snacks, equipo deportivo y viajes a la escuela? Agrega champú de asientos o alfombras por $50 cada uno.']],
     q: [['Do I need to be there?', '¿Tengo que estar presente?'], ['We walk around the car with you before and after, so plan to meet us at the start and the finish.', 'Revisamos el auto contigo antes y después, así que planea recibirnos al inicio y al final.']] },
-  { slug: 'frisco-tx', name: 'Frisco', areas: 'The Star, Frisco Square, Starwood, Phillips Creek Ranch, Newman Village, Richwoods, Stonebriar',
+  { slug: 'frisco-tx', main: true, lat: 33.151, lng: -96.824, county: 'Collin and Denton counties', pick: 'ceramic', name: 'Frisco', areas: 'The Star, Frisco Square, Starwood, Phillips Creek Ranch, Newman Village, Richwoods, Stonebriar',
     p: [['Frisco is still building, and construction dust finds its way onto every car nearby. A maintenance wash between full details keeps it from building up.', 'Frisco sigue creciendo, y el polvo de las obras llega a todos los autos. Un lavado de mantenimiento entre detallados evita que se acumule.'],
         ['New car? Coating the paint early protects the finish while it is in its best shape. We look the car over and price it before we start.', '¿Auto nuevo? Proteger la pintura desde el principio cuida el acabado en su mejor momento. Revisamos el auto y damos el precio antes de empezar.']],
     q: [['Is ceramic coating worth it on a new car?', '¿Vale la pena el cerámico en un auto nuevo?'], ['It makes the most sense if you plan to keep the car and care about the finish. If you trade in often, a regular exterior detail with hand wax may be enough.', 'Tiene más sentido si piensas conservar el auto y te importa el acabado. Si lo cambias seguido, un detallado exterior con cera puede ser suficiente.']] },
-  { slug: 'mckinney-tx', name: 'McKinney', areas: 'Historic Downtown, Stonebridge Ranch, Craig Ranch, Adriatica, Tucker Hill, Eldorado, Trinity Falls',
+  { slug: 'mckinney-tx', main: true, lat: 33.198, lng: -96.615, county: 'Collin County', pick: 'exterior', name: 'McKinney', areas: 'Historic Downtown, Stonebridge Ranch, Craig Ranch, Adriatica, Tucker Hill, Eldorado, Trinity Falls',
     p: [['From Stonebridge Ranch to Trinity Falls, most homes here have a driveway, which is all we need to get to work.', 'De Stonebridge Ranch a Trinity Falls, la mayoría de las casas tienen entrada para autos, y eso es todo lo que necesitamos.'],
         ['If you commute down US-75, the front bumper and windshield take the worst of it. Exterior details include the wheels, the door jambs and a hand wax.', 'Si bajas por la US-75, el frente y el parabrisas se llevan lo peor. El detallado exterior incluye rines, marcos de puertas y cera a mano.']],
     q: [['Can you do two cars in one visit?', '¿Pueden hacer dos autos en una visita?'], ['Ask us. Put both vehicles in the notes and we will quote them together and plan the time.', 'Pregúntanos. Anota ambos vehículos y los cotizamos juntos y planeamos el tiempo.']] },
-  { slug: 'arlington-tx', name: 'Arlington', areas: 'Entertainment District, Downtown and UTA, Viridian, Interlochen, Dalworthington Gardens area, Southeast Arlington',
+  { slug: 'arlington-tx', main: true, lat: 32.736, lng: -97.108, county: 'Tarrant County', pick: 'interior', name: 'Arlington', areas: 'Entertainment District, Downtown and UTA, Viridian, Interlochen, Dalworthington Gardens area, Southeast Arlington',
     p: [['Game days, theme parks and long lines in the Texas sun are hard on an interior. We clear out the crumbs, the sunscreen smears and the spilled drinks.', 'Los días de juego, los parques y las filas bajo el sol de Texas maltratan el interior. Quitamos migajas, manchas de bloqueador y bebidas derramadas.'],
         ['Someone got sick on the way home? That is our Bio Cleaning service. Call right away, because the sooner we clean it, the less soaks in.', '¿Alguien se sintió mal de regreso a casa? Para eso está la limpieza biológica. Llama de inmediato: entre más pronto, menos penetra.']],
     q: [['Can you get a spill out of my seats?', '¿Pueden quitar un derrame de mis asientos?'], ['Tell us what spilled and when. Fresh spills give us the best chance, and we will be honest about what will and will not come out.', 'Dinos qué se derramó y cuándo. Los derrames recientes son los más fáciles, y seremos honestos sobre lo que sale y lo que no.']] },
 ];
+
+// Every other city has its own hand-written line in cities.txt.
+for (const line of readFileSync(new URL('./cities.txt', import.meta.url), 'utf8').trim().split('\n')) {
+  const [name, lat, lng, county, pick, areas, a1, b1, a2, b2, q1, q2, x1, x2] = line.split('|');
+  CITIES.push({ slug: name.toLowerCase().replace(/ /g, '-') + '-tx', name, lat: +lat, lng: +lng, county, pick, areas, p: [[a1, b1], [a2, b2]], q: [[q1, q2], [x1, x2]] });
+}
+export const nearby = c => CITIES.filter(x => x !== c).map(x => [Math.hypot(x.lat - c.lat, (x.lng - c.lng) * 0.84), x]).sort((a, b) => a[0] - b[0]).slice(0, 6).map(x => x[1]);
 
 export const FAQS = [
   [['Where do you detail my car?', '¿Dónde detallan mi auto?'], ['At your home or office, anywhere in the Dallas-Fort Worth area. Our van arrives with everything we need.', 'En tu casa u oficina, en cualquier parte del área de Dallas-Fort Worth. Nuestra camioneta llega con todo lo necesario.']],
@@ -190,7 +168,7 @@ export const FAQS = [
   [['How long does it take?', '¿Cuánto tarda?'], ['About 45 minutes for an Exterior Detail, 2 hours for an Interior Deep Detail, 2.5 hours for a Full Detail and 6 hours for a Ceramic Coating.', 'Unos 45 minutos el exterior, 2 horas el interior, 2.5 horas el completo y 6 horas el recubrimiento cerámico.']],
   [['Why is there a price range?', '¿Por qué hay un rango de precio?'], ['The first number is for a car in normal condition. Heavier dirt takes more time and moves the price toward the second number. You approve the exact price before we start.', 'El primer número es para un auto en condición normal. Si está más sucio, toma más tiempo y el precio se acerca al segundo. Tú apruebas el precio exacto antes de empezar.']],
   [['What happens on the day?', '¿Qué pasa el día del servicio?'], ['We call or text about 30 minutes before we arrive, walk around the car with you, do the work, then inspect it with you before we leave.', 'Llamamos o escribimos unos 30 minutos antes de llegar, revisamos el auto contigo, hacemos el trabajo y lo inspeccionamos contigo antes de irnos.']],
-  [['Do you serve my city?', '¿Atienden mi ciudad?'], ['We serve the Dallas-Fort Worth area, including Dallas, Fort Worth, Plano, Frisco, McKinney and Arlington. If you are somewhere else nearby, ask and we will confirm.', 'Atendemos el área de Dallas-Fort Worth, incluyendo Dallas, Fort Worth, Plano, Frisco, McKinney y Arlington. Si estás cerca, pregunta y te confirmamos.']],
+  [['Do you serve my city?', '¿Atienden mi ciudad?'], ['We cover more than 80 cities across Dallas-Fort Worth. See the full list on our areas page. If yours is missing, ask and we will confirm.', 'Atendemos más de 80 ciudades en Dallas-Fort Worth. Mira la lista completa en la página de zonas. Si falta la tuya, pregunta y te confirmamos.']],
   [['Can I give a detail as a gift?', '¿Puedo regalar un detallado?'], ['Yes. Gift cards start at $199 for an Interior Deep Detail, $250 for a Full Detail and $945 for a Ceramic Coating.', 'Sí. Las tarjetas de regalo empiezan en $199 el interior profundo, $250 el completo y $945 el recubrimiento cerámico.']],
 ];
 

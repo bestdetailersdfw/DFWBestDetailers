@@ -1,12 +1,12 @@
 // Receives quote, gift card and contact requests. Saves to Supabase, then emails the owners.
 // Env (Vercel): SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, RESEND_API_KEY, LEAD_EMAILS, optional RESEND_FROM.
-import { SIZES, ADDONS, SERVICES } from '../data/content.mjs';
+import { SIZES, ADDONS, PRICE } from '../data/prices.mjs';
 export const NAMES = { full: 'Full Detail', interior: 'Interior Deep Detail', exterior: 'Exterior Detail', ceramic: 'Ceramic Coating', maintenance: 'Maintenance Wash', bio: 'Bio Cleaning', unsure: 'Not sure yet', 'gift-deep-interior': 'Gift card: Interior Deep Detail (from $199)', 'gift-full': 'Gift card: Full Detail (from $250)', 'gift-ceramic': 'Gift card: Ceramic Coating (from $945)' };
 // The price is worked out here from our own list. A price sent by the browser is never trusted.
 export function estimate(service, size, keys) {
   const picked = ADDONS.filter(g => g.for.includes(service)).flatMap(g => g.items).filter(([k]) => keys.includes(k));
   const lo = picked.reduce((t, x) => t + x[2], 0), hi = picked.reduce((t, x) => t + x[3], 0), r = SIZES.find(z => z.key === size)?.[service];
-  const from = SERVICES.find(x => x.key === service)?.price;
+  const from = PRICE[service];
   return { names: picked.map(x => x[1][0]), text: r ? `$${r[0] + lo} to $${r[1] + hi}` : from ? `from $${from + lo}` : null };
 }
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

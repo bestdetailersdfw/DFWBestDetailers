@@ -32,3 +32,12 @@ test('price follows vehicle size and add-ons', () => {
   assert.deepEqual(estimate('interior', 'sedan', ['clay']).names, []); assert.equal(estimate('exterior', 'pickup', ['clay']).text, 'from $175'); assert.equal(estimate('unsure', 'sedan', []).text, null);
   assert.match(parse(base).message, /\$369 to \$460.*Pet hair removal, Clay bar/); assert.equal(parse(base).vehicle, 'Small SUV');
 });
+import { CITIES } from '../data/content.mjs';
+test('city pages are written separately, not copied', () => {
+  const sh = c => { const w = [c.p[0][0], c.p[1][0], c.q[0][0], c.q[1][0]].join(' ').toLowerCase().replace(/[^a-z0-9$ ]/g, '').split(/\s+/), s = new Set(); for (let i = 0; i + 5 <= w.length; i++) s.add(w.slice(i, i + 5).join(' ')); return s; };
+  const all = CITIES.map(c => [c.name, sh(c)]); let worst = [0];
+  for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) { const n = [...all[i][1]].filter(x => all[j][1].has(x)).length / Math.min(all[i][1].size, all[j][1].size); if (n > worst[0]) worst = [n, all[i][0], all[j][0]]; }
+  console.log('most alike:', worst); assert.ok(worst[0] < 0.12);
+  assert.equal(new Set(CITIES.map(c => c.slug)).size, CITIES.length); assert.equal(new Set(CITIES.map(c => c.q[0][0])).size, CITIES.length);
+  for (const c of CITIES) for (const x of [...c.p, ...c.q]) assert.ok(x[0] && x[1] && x[0] !== x[1], c.name);
+});
