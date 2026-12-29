@@ -102,3 +102,12 @@ footer{background:#081226;color:#C3D2DF;padding:3.500rem 0 2rem}footer .wrap{dis
 .gift::before{left:52%;top:-10%}
 @media(max-width:560px){.starter label{grid-column:1/-1}}
 @media(max-width:560px){.gift::before{left:64%}}
+/* pricing */
+.scroll{overflow-x:auto}.prices{width:100%;border-collapse:collapse;margin:1rem 0}.prices th,.prices td{text-align:left;padding:1rem .75rem;border-bottom:1px solid var(--line)}.prices thead th{background:var(--navy);color:#fff;font:700 1.05rem/1.25 var(--h)}.prices tbody th{font:700 1.05rem var(--h);color:var(--navy)}.prices td{font:700 1.1rem var(--h);color:var(--steel)}
+.addons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1.75rem 3rem;margin-top:1.25rem}.addons ul,.sizes{list-style:none;margin:0;padding:0}.addons li,.sizes li{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--line)}.addons b,.sizes b{white-space:nowrap;font-family:var(--h);color:var(--steel)}
+.sizes{margin-bottom:1rem}.sizes li{border-color:#33486A}.sizes b{color:var(--sky)}main>.tight{padding-top:0}
+.starter .est{font:800 1.6rem/1.1 var(--h);color:var(--sky)}
+.extras{border:2px solid var(--line);border-radius:8px;padding:0 1rem}.extras summary{cursor:pointer;padding:.95rem 0;font:700 1.05rem var(--h);color:var(--navy)}.extras fieldset{margin-bottom:1.1rem}.extras legend{font-size:1rem;margin-bottom:.2rem}
+.check{display:flex;align-items:center;gap:.8rem;min-height:46px;border-bottom:1px solid var(--line);font-weight:400;cursor:pointer}.check input{width:22px;height:22px;min-height:0;margin:0;flex:none;accent-color:var(--steel)}.check span{flex:1}.check b{white-space:nowrap}
+.total{background:var(--navy);color:#DCE8F1;border-radius:10px;padding:1.1rem 1.25rem;display:grid;grid-template-columns:1fr auto;align-items:center;gap:.2rem 1rem}.total strong{font:800 1.5rem var(--h);color:var(--sky)}.total small{grid-column:1/-1;font-size:.95rem}
+@media(max-width:560px){.prices th,.prices td{padding:.8rem .4rem;font-size:.95rem!important}.total{grid-template-columns:1fr}}

@@ -3,6 +3,16 @@ const burger = $('.burger'), menu = $('#menu');
 burger.addEventListener('click', () => burger.setAttribute('aria-expanded', menu.classList.toggle('open')));
 const es = document.documentElement.lang === 'es', q = new URLSearchParams(location.search);
 const TEL = '972-503-9812';
+const P = JSON.parse($('#prices').textContent);
+const money = (a, b) => (a === b ? '$' + a : `$${a}${es ? ' a ' : ' to '}$${b}`);
+const estimate = (service, size, extras = []) => {
+  const r = P.sizes[size]?.[service], add = extras.reduce((t, x) => [t[0] + +x.dataset.lo, t[1] + +x.dataset.hi], [0, 0]);
+  if (r) return money(r[0] + add[0], r[1] + add[1]);
+  const f = P.from[service] ?? P.sizes.sedan[service]?.[0];
+  return f ? (es ? 'Desde $' : 'From $') + (f + add[0]) : es ? 'Te cotizamos' : 'We will quote it';
+};
+const st = $('.starter');
+if (st) { const show = () => { $('.est', st).textContent = estimate(st.service.value, st.vehicle.value); }; st.addEventListener('change', show); show(); }
 for (const f of document.querySelectorAll('.card-form')) {
   for (const n of ['service', 'vehicle']) { const el = [...f.querySelectorAll(`[name=${n}]`)].find(x => x.value === q.get(n)); if (el) el.checked = true; }
   if (q.get('city') && f.city) f.city.value = q.get('city').slice(0, 60);
@@ -10,6 +20,13 @@ for (const f of document.querySelectorAll('.card-form')) {
   if (day) day.min = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const sync = () => {
     if (bio) bio.hidden = f.service.value !== 'bio';
+    const box = $('.total', f);
+    if (box) {
+      const s = f.service.value;
+      f.querySelectorAll('.extras fieldset').forEach(x => { x.hidden = x.disabled = !x.dataset.for.split(' ').includes(s); });
+      $('.extras', f).hidden = !['interior', 'full', 'exterior'].includes(s);
+      $('.est', box).textContent = estimate(s, f.vehicle.value, [...f.querySelectorAll('[name=addons]:checked:enabled')]);
+    }
     const g = $('#gift-preview'); if (!g || !f.recipient) return;
     $('.g-name', g).textContent = f.querySelector('[name=service]:checked').dataset.name;
     $('.g-to', g).textContent = f.recipient.value.trim() ? (es ? 'Para ' : 'For ') + f.recipient.value.trim() : (es ? 'Para alguien especial' : 'For someone special');
@@ -25,7 +42,7 @@ for (const f of document.querySelectorAll('.card-form')) {
     if (f.email && f.email.value && !f.email.checkValidity()) return fail(es ? 'Revisa el correo.' : 'Check the email address.', f.email);
     btn.disabled = true; btn.textContent = es ? 'Enviando' : 'Sending';
     try {
-      const r = await fetch('/api/quote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...Object.fromEntries(new FormData(f)), kind: f.dataset.kind, language: f.dataset.lang, key }) });
+      const r = await fetch('/api/quote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...Object.fromEntries(new FormData(f)), addons: new FormData(f).getAll('addons'), kind: f.dataset.kind, language: f.dataset.lang, key }) });
       if (!r.ok) throw 0;
       f.hidden = true; const done = f.nextElementSibling; done.hidden = false; done.focus(); done.scrollIntoView({ block: 'center' });
       window.va?.('event', { name: 'lead', data: { kind: f.dataset.kind } });

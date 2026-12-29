@@ -4,6 +4,7 @@ export const BIZ = {
   site: 'https://www.dfwbestdetails.com',
   phone: '972-503-9812',
   tel: '+19725039812',
+  google: 'https://share.google/mJrMFUknjAaJDFlF0',
 };
 
 const INTERIOR = [
@@ -22,14 +23,43 @@ const EXTERIOR = [
   ['Door jambs cleaned', 'Limpieza de marcos de puertas'],
   ['Hand wax', 'Cera aplicada a mano'],
 ];
-const DEEP = [
-  ['Seat and carpet shampoo', 'Champú de asientos y alfombras'],
-  ['Fully sanitized cabin', 'Cabina totalmente desinfectada'],
+
+// Price range by vehicle size: [normal condition, heavy condition].
+export const SIZES = [
+  { key: 'sedan', name: ['Sedan', 'Sedán'], interior: [199, 250], full: [249, 300] },
+  { key: 'small-suv', name: ['Small SUV', 'SUV chica'], interior: [224, 275], full: [279, 330] },
+  { key: 'large-suv', name: ['Large SUV', 'SUV grande'], interior: [249, 300], full: [299, 350] },
+  { key: 'pickup', name: ['Pickup', 'Camioneta pickup'], interior: [249, 300], full: [299, 350] },
+  { key: 'minivan', name: ['Minivan', 'Minivan'], interior: [299, 350], full: [349, 400] },
+];
+// Add-ons: key, name, low, high. "for" lists the services each group fits.
+export const ADDONS = [
+  { name: ['Inside', 'Interior'], for: ['interior', 'full'], items: [
+    ['pet-hair', ['Pet hair removal', 'Pelo de mascota'], 40, 80],
+    ['shampoo-seats', ['Seat shampoo', 'Champú de asientos'], 50, 50],
+    ['shampoo-carpets', ['Carpet shampoo', 'Champú de alfombras'], 50, 50],
+    ['heavy-stains', ['Heavy stains', 'Manchas difíciles'], 50, 125],
+    ['headliner', ['Headliner cleaning', 'Limpieza del techo interior'], 40, 90],
+    ['child-seat', ['Child seat, each', 'Silla infantil, cada una'], 25, 40],
+    ['trash', ['Heavy trash removal', 'Retiro de mucha basura'], 35, 100],
+    ['sand-mud', ['Heavy sand or mud', 'Mucha arena o lodo'], 50, 150],
+  ] },
+  { name: ['Odor', 'Olores'], for: ['interior', 'full'], items: [
+    ['smoke', ['Smoke odor treatment', 'Tratamiento de olor a humo'], 100, 175],
+    ['ozone', ['Ozone treatment', 'Tratamiento con ozono'], 50, 50],
+    ['mold', ['Mold treatment', 'Tratamiento de moho'], 50, 250],
+  ] },
+  { name: ['Outside', 'Exterior'], for: ['exterior', 'full'], items: [
+    ['clay', ['Clay bar treatment', 'Tratamiento con clay bar'], 50, 50],
+    ['bugs-tar', ['Heavy bugs, tar or sap', 'Insectos, brea o savia'], 50, 100],
+    ['engine', ['Engine bay cleaning', 'Limpieza del motor'], 50, 100],
+    ['headlights', ['Headlight restoration', 'Restauración de faros'], 50, 100],
+  ] },
 ];
 
 export const SERVICES = [
   {
-    slug: 'full-detail', key: 'full', price: 225,
+    slug: 'full-detail', key: 'full', price: 249,
     name: ['Full Detail', 'Detallado completo'],
     short: ['Inside and out in one visit. The right choice if it has been a while.', 'Por dentro y por fuera en una sola visita. Ideal si ya pasó tiempo.'],
     title: ['Full Mobile Car Detail in Dallas-Fort Worth', 'Detallado completo a domicilio en Dallas-Fort Worth'],
@@ -41,14 +71,14 @@ export const SERVICES = [
     ],
   },
   {
-    slug: 'interior-detail', key: 'interior', price: 159,
-    name: ['Interior Detail', 'Detallado interior'],
+    slug: 'interior-detail', key: 'interior', price: 199,
+    name: ['Interior Deep Detail', 'Detallado interior profundo'],
     short: ['Seats, carpets, dash, vents and glass, cleaned by hand.', 'Asientos, alfombras, tablero, rejillas y vidrios, limpios a mano.'],
     title: ['Mobile Interior Car Detailing in Dallas-Fort Worth', 'Detallado interior de autos a domicilio en Dallas-Fort Worth'],
     lead: ['Crumbs, dust, sticky cup holders and smudged glass, gone. We clean the cabin while you stay home or keep working.', 'Adiós a migajas, polvo, portavasos pegajosos y vidrios manchados. Limpiamos la cabina mientras sigues en casa o trabajando.'],
     groups: [[['What is included', 'Qué incluye'], INTERIOR]], deep: true,
     faqs: [
-      [['Do I need the Deep Clean?', '¿Necesito la limpieza profunda?'], ['Choose it for stained seats, dirty carpet or a car that carries kids and pets. It adds seat and carpet shampoo and a sanitized cabin, and we quote it for your car and its condition.', 'Elígela si hay asientos manchados, alfombra sucia o si viajan niños y mascotas. Agrega champú de asientos y alfombras y cabina desinfectada, y se cotiza según el auto y su condición.']],
+      [['Is shampoo included?', '¿Incluye champú?'], ['No. Seat shampoo and carpet shampoo are $50 each, so you only pay for them if your car needs them.', 'No. El champú de asientos y el de alfombras cuestan $50 cada uno, así que solo los pagas si tu auto los necesita.']],
       [['How long does it take?', '¿Cuánto tarda?'], ['Plan on about 2 hours.', 'Calcula unas 2 horas.']],
     ],
   },
@@ -98,7 +128,7 @@ export const SERVICES = [
     ],
   },
   {
-    slug: 'bio-cleaning', key: 'bio', price: null,
+    slug: 'bio-cleaning', key: 'bio', price: 100,
     name: ['Bio Cleaning', 'Limpieza biológica'],
     short: ['Vomit, food and drink spills, and the smell they leave.', 'Vómito, derrames de comida o bebida y el olor que dejan.'],
     title: ['Car Vomit and Spill Cleanup in Dallas-Fort Worth', 'Limpieza de vómito y derrames en autos en Dallas-Fort Worth'],
@@ -112,14 +142,14 @@ export const SERVICES = [
     ]]],
     faqs: [
       [['Will an interior detail fix it?', '¿Lo arregla un detallado interior?'], ['Not on its own. This service targets one mess and what soaked in beneath it, where the smell comes from.', 'No por sí solo. Este servicio se enfoca en un derrame y en lo que penetró debajo, de donde viene el olor.']],
-      [['How much is it?', '¿Cuánto cuesta?'], ['It depends on what spilled and when. A fresh spill and an old one are different jobs, so we ask when it happened.', 'Depende de qué se derramó y cuándo. Un derrame reciente y uno viejo son trabajos distintos, por eso preguntamos cuándo pasó.']],
+      [['How much is it?', '¿Cuánto cuesta?'], ['Usually $100 to $250. A fresh spill and an old one are different jobs, so we ask when it happened.', 'Normalmente de $100 a $250. Un derrame reciente y uno viejo son trabajos distintos, por eso preguntamos cuándo pasó.']],
     ],
   },
 ];
 
 export const GIFTS = [
-  { key: 'gift-deep-interior', price: 199, name: ['Deep Interior Detail', 'Detallado interior profundo'],
-    text: ['The full interior clean plus seat and carpet shampoo and a sanitized cabin.', 'La limpieza interior completa más champú de asientos y alfombras y cabina desinfectada.'] },
+  { key: 'gift-deep-interior', price: 199, name: ['Interior Deep Detail', 'Detallado interior profundo'],
+    text: ['The full inside clean: vacuum, every surface, vents, glass and leather.', 'La limpieza interior completa: aspirado, superficies, rejillas, vidrios y cuero.'] },
   { key: 'gift-full', price: 250, name: ['Full Detail', 'Detallado completo'],
     text: ['Inside and out in one visit: interior clean, hand wash, wheels and hand wax.', 'Por dentro y por fuera en una visita: limpieza interior, lavado a mano, rines y cera.'] },
   { key: 'gift-ceramic', price: 945, name: ['Ceramic Coating', 'Recubrimiento cerámico'],
@@ -137,7 +167,7 @@ export const CITIES = [
     q: [['Do you detail trucks?', '¿Detallan camionetas?'], ['Yes. Choose truck when you ask for your quote and mention a crew cab or a dirty bed so the price is right the first time.', 'Sí. Elige camioneta al pedir tu cotización y menciona si es doble cabina o si la caja está sucia, para darte el precio correcto desde el inicio.']] },
   { slug: 'plano-tx', name: 'Plano', areas: 'Legacy West, Downtown Plano, Willow Bend, Deerfield, Kings Ridge, West Plano, East Plano',
     p: [['Many Plano customers would rather have the car done during the workday. If your office around Legacy allows it, we can detail it while you are at your desk.', 'Muchas personas en Plano prefieren que el auto se haga en horario de trabajo. Si tu oficina en la zona de Legacy lo permite, lo detallamos mientras trabajas.'],
-        ['Family SUV full of snacks, sports gear and school runs? Ask for the Deep Clean, which adds seat and carpet shampoo.', '¿SUV familiar llena de snacks, equipo deportivo y viajes a la escuela? Pide la limpieza profunda, que agrega champú de asientos y alfombras.']],
+        ['Family SUV full of snacks, sports gear and school runs? Add seat or carpet shampoo to your detail for $50 each.', '¿SUV familiar llena de snacks, equipo deportivo y viajes a la escuela? Agrega champú de asientos o alfombras por $50 cada uno.']],
     q: [['Do I need to be there?', '¿Tengo que estar presente?'], ['We walk around the car with you before and after, so plan to meet us at the start and the finish.', 'Revisamos el auto contigo antes y después, así que planea recibirnos al inicio y al final.']] },
   { slug: 'frisco-tx', name: 'Frisco', areas: 'The Star, Frisco Square, Starwood, Phillips Creek Ranch, Newman Village, Richwoods, Stonebriar',
     p: [['Frisco is still building, and construction dust finds its way onto every car nearby. A maintenance wash between full details keeps it from building up.', 'Frisco sigue creciendo, y el polvo de las obras llega a todos los autos. Un lavado de mantenimiento entre detallados evita que se acumule.'],
@@ -155,13 +185,13 @@ export const CITIES = [
 
 export const FAQS = [
   [['Where do you detail my car?', '¿Dónde detallan mi auto?'], ['At your home or office, anywhere in the Dallas-Fort Worth area. Our van arrives with everything we need.', 'En tu casa u oficina, en cualquier parte del área de Dallas-Fort Worth. Nuestra camioneta llega con todo lo necesario.']],
-  [['How much does it cost?', '¿Cuánto cuesta?'], ['Exterior Detail from $125, Interior Detail from $159, Full Detail from $225 and Ceramic Coating from $599. Maintenance washes and Bio Cleaning are quoted. Your exact price depends on the vehicle, and we confirm it before work begins.', 'Detallado exterior desde $125, interior desde $159, completo desde $225 y cerámico desde $599. El mantenimiento y la limpieza biológica se cotizan. El precio exacto depende del vehículo y lo confirmamos antes de empezar.']],
-  [['Which service should I choose?', '¿Qué servicio elijo?'], ['Interior Detail for the cabin, Exterior Detail for the outside, and Full Detail for both. If you are not sure, pick “Not sure yet” on the quote form and describe the car.', 'Interior para la cabina, exterior para la parte de afuera y completo para ambos. Si no estás seguro, elige “Aún no sé” en el formulario y describe el auto.']],
-  [['How long does it take?', '¿Cuánto tarda?'], ['About 45 minutes for an Exterior Detail, 2 hours for an Interior Detail, 2.5 hours for a Full Detail and 6 hours for a Ceramic Coating.', 'Unos 45 minutos el exterior, 2 horas el interior, 2.5 horas el completo y 6 horas el recubrimiento cerámico.']],
-  [['What is the Deep Clean?', '¿Qué es la limpieza profunda?'], ['An upgrade for an Interior or Full Detail. It adds seat and carpet shampoo and a fully sanitized cabin, quoted for your car and its condition.', 'Una mejora para el detallado interior o completo. Agrega champú de asientos y alfombras y cabina desinfectada, según tu auto y su condición.']],
+  [['How much does it cost?', '¿Cuánto cuesta?'], ['Exterior Detail from $125, Interior Deep Detail from $199, Full Detail from $249 and Ceramic Coating from $599. Price goes up with vehicle size and condition, and add-ons have their own prices. We confirm your exact price before work begins.', 'Detallado exterior desde $125, interior profundo desde $199, completo desde $249 y cerámico desde $599. El precio sube según el tamaño y la condición, y los complementos tienen su propio precio. Confirmamos el precio exacto antes de empezar.']],
+  [['Which service should I choose?', '¿Qué servicio elijo?'], ['Interior Deep Detail for the cabin, Exterior Detail for the outside, and Full Detail for both. If you are not sure, pick “Not sure yet” on the quote form and describe the car.', 'Interior para la cabina, exterior para la parte de afuera y completo para ambos. Si no estás seguro, elige “Aún no sé” en el formulario y describe el auto.']],
+  [['How long does it take?', '¿Cuánto tarda?'], ['About 45 minutes for an Exterior Detail, 2 hours for an Interior Deep Detail, 2.5 hours for a Full Detail and 6 hours for a Ceramic Coating.', 'Unos 45 minutos el exterior, 2 horas el interior, 2.5 horas el completo y 6 horas el recubrimiento cerámico.']],
+  [['Why is there a price range?', '¿Por qué hay un rango de precio?'], ['The first number is for a car in normal condition. Heavier dirt takes more time and moves the price toward the second number. You approve the exact price before we start.', 'El primer número es para un auto en condición normal. Si está más sucio, toma más tiempo y el precio se acerca al segundo. Tú apruebas el precio exacto antes de empezar.']],
   [['What happens on the day?', '¿Qué pasa el día del servicio?'], ['We call or text about 30 minutes before we arrive, walk around the car with you, do the work, then inspect it with you before we leave.', 'Llamamos o escribimos unos 30 minutos antes de llegar, revisamos el auto contigo, hacemos el trabajo y lo inspeccionamos contigo antes de irnos.']],
   [['Do you serve my city?', '¿Atienden mi ciudad?'], ['We serve the Dallas-Fort Worth area, including Dallas, Fort Worth, Plano, Frisco, McKinney and Arlington. If you are somewhere else nearby, ask and we will confirm.', 'Atendemos el área de Dallas-Fort Worth, incluyendo Dallas, Fort Worth, Plano, Frisco, McKinney y Arlington. Si estás cerca, pregunta y te confirmamos.']],
-  [['Can I give a detail as a gift?', '¿Puedo regalar un detallado?'], ['Yes. Gift cards start at $199 for a Deep Interior Detail, $250 for a Full Detail and $945 for a Ceramic Coating.', 'Sí. Las tarjetas de regalo empiezan en $199 el interior profundo, $250 el completo y $945 el recubrimiento cerámico.']],
+  [['Can I give a detail as a gift?', '¿Puedo regalar un detallado?'], ['Yes. Gift cards start at $199 for an Interior Deep Detail, $250 for a Full Detail and $945 for a Ceramic Coating.', 'Sí. Las tarjetas de regalo empiezan en $199 el interior profundo, $250 el completo y $945 el recubrimiento cerámico.']],
 ];
 
 export const BRANDS = { tesla: 'Tesla', ram: 'Ram', mercedes: 'Mercedes', bmw: 'BMW', audi: 'Audi', porsche: 'Porsche', ferrari: 'Ferrari', lamborghini: 'Lamborghini' };

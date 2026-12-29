@@ -1,7 +1,14 @@
 // Receives quote, gift card and contact requests. Saves to Supabase, then emails the owners.
 // Env (Vercel): SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, RESEND_API_KEY, LEAD_EMAILS, optional RESEND_FROM.
-export const NAMES = { full: 'Full Detail', interior: 'Interior Detail', exterior: 'Exterior Detail', ceramic: 'Ceramic Coating', maintenance: 'Maintenance Wash', bio: 'Bio Cleaning', unsure: 'Not sure yet', 'gift-deep-interior': 'Gift card: Deep Interior Detail (from $199)', 'gift-full': 'Gift card: Full Detail (from $250)', 'gift-ceramic': 'Gift card: Ceramic Coating (from $945)' };
-const VEH = ['car', 'suv', 'truck', 'van', 'other'];
+import { SIZES, ADDONS, SERVICES } from '../data/content.mjs';
+export const NAMES = { full: 'Full Detail', interior: 'Interior Deep Detail', exterior: 'Exterior Detail', ceramic: 'Ceramic Coating', maintenance: 'Maintenance Wash', bio: 'Bio Cleaning', unsure: 'Not sure yet', 'gift-deep-interior': 'Gift card: Interior Deep Detail (from $199)', 'gift-full': 'Gift card: Full Detail (from $250)', 'gift-ceramic': 'Gift card: Ceramic Coating (from $945)' };
+// The price is worked out here from our own list. A price sent by the browser is never trusted.
+export function estimate(service, size, keys) {
+  const picked = ADDONS.filter(g => g.for.includes(service)).flatMap(g => g.items).filter(([k]) => keys.includes(k));
+  const lo = picked.reduce((t, x) => t + x[2], 0), hi = picked.reduce((t, x) => t + x[3], 0), r = SIZES.find(z => z.key === size)?.[service];
+  const from = SERVICES.find(x => x.key === service)?.price;
+  return { names: picked.map(x => x[1][0]), text: r ? `$${r[0] + lo} to $${r[1] + hi}` : from ? `from $${from + lo}` : null };
+}
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const line = (v, n) => String(v ?? '').replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, n);
 const hits = new Map();
@@ -16,11 +23,12 @@ export function parse(b) {
   const recipient = line(b.recipient, 60), message = line(b.message, 500), city = line(b.city, 60), happened = line(b.happened, 150), email = line(b.email, 120);
   if ((gift && !recipient) || (kind === 'contact' && !message) || (kind === 'quote' && !city)) return null;
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return null;
+  const size = SIZES.find(z => z.key === b.vehicle), est = kind === 'quote' ? estimate(b.service, b.vehicle, Array.isArray(b.addons) ? b.addons.slice(0, 20) : []) : { names: [] };
   return {
     name, phone, email: email || null, service, request_type: kind,
-    vehicle: kind === 'quote' ? [VEH.includes(b.vehicle) ? b.vehicle : null, line(b.model, 80)].filter(Boolean).join(', ') || null : null,
+    vehicle: kind === 'quote' ? [size?.name[0], line(b.model, 80)].filter(Boolean).join(', ') || null : null,
     address: city || null, preferred_date: /^\d{4}-\d{2}-\d{2}$/.test(b.date) ? b.date : null,
-    message: [gift && `For: ${recipient}`, happened && `Spill: ${happened}`, message].filter(Boolean).join(' | ') || null,
+    message: [est.text && `Estimate shown: ${est.text}`, est.names.length && `Add-ons: ${est.names.join(', ')}`, gift && `For: ${recipient}`, happened && `Spill: ${happened}`, message].filter(Boolean).join(' | ') || null,
     status: 'new', language: b.language === 'es' ? 'es' : 'en', idempotency_key: line(b.key, 80) || null,
   };
 }

@@ -1,7 +1,7 @@
 import test from 'node:test'; import assert from 'node:assert';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import handler, { parse, NAMES } from '../api/quote.js';
+import handler, { parse, estimate, NAMES } from '../api/quote.js';
 execFileSync('node', ['build.mjs']);
 const files = readdirSync('dist', { recursive: true }).filter(f => f.endsWith('.html'));
 test('every internal link and asset exists', () => {
@@ -15,7 +15,7 @@ test('every old address still works', () => {
   for (const p of ['services', 'add-ons', 'locations', 'about', 'contact', 'faq', 'pricing', 'quote', ...S, ...B]) for (const l of ['', 'es/']) assert.ok(existsSync(`dist/${l}${p}.html`), l + p);
 });
 test('titles and descriptions are unique', () => { const s = new Set(); for (const f of files) { const h = readFileSync('dist/' + f, 'utf8'), k = h.match(/<title>(.*?)<\/title>/)[1] + '|' + f.startsWith('es'); assert.ok(!s.has(k), k); s.add(k); assert.equal((h.match(/<h1/g) || []).length, 1, f); } });
-const base = { kind: 'quote', name: 'Test', phone: '972-555-0100', service: 'full', vehicle: 'suv', city: 'Plano', key: 'k1' };
+const base = { kind: 'quote', name: 'Test', phone: '972-555-0100', service: 'full', vehicle: 'small-suv', addons: ['pet-hair', 'clay'], city: 'Plano', key: 'k1' };
 test('validation', () => {
   assert.equal(parse(base).service, 'Full Detail'); assert.equal(parse({ ...base, phone: '123' }), null); assert.equal(parse({ ...base, service: 'constructor' }), null); assert.equal(parse({ ...base, service: 'gift-full' }), null);
   const g = parse({ ...base, kind: 'gift_card', service: 'gift-ceramic', recipient: 'Ana', city: '' }); assert.match(g.message, /For: Ana/); assert.match(NAMES['gift-deep-interior'], /199/);
@@ -26,3 +26,9 @@ test('still succeeds if only one route works, and says so in the email', async (
 test('tells the visitor when nothing worked', async () => { assert.equal((await run(base, () => false)).code, 502); });
 test('spam trap sends nothing', async () => { assert.equal((await run({ ...base, company: 'x' }, () => true)).calls.length, 0); });
 test('html in names is escaped', async () => { const r = await run({ ...base, name: '<img src=x>' }, () => true); assert.ok(!r.calls[1][1].html.includes('<img')); });
+test('price follows vehicle size and add-ons', () => {
+  assert.equal(estimate('interior', 'sedan', []).text, '$199 to $250'); assert.equal(estimate('full', 'minivan', []).text, '$349 to $400');
+  assert.equal(estimate('full', 'small-suv', ['pet-hair', 'clay']).text, '$369 to $460');
+  assert.deepEqual(estimate('interior', 'sedan', ['clay']).names, []); assert.equal(estimate('exterior', 'pickup', ['clay']).text, 'from $175'); assert.equal(estimate('unsure', 'sedan', []).text, null);
+  assert.match(parse(base).message, /\$369 to \$460.*Pet hair removal, Clay bar/); assert.equal(parse(base).vehicle, 'Small SUV');
+});
