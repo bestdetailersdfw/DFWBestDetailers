@@ -22,9 +22,9 @@
   else if (v.source !== 'direct') put(localStorage, 'dfw-from', { source: v.source, medium: v.medium, campaign: v.campaign, click: v.click, at: Date.now() });
   put(sessionStorage, 'visit', v);
   // Google Ads: account tag and one label per action. Empty means that action is not sent to Google Ads.
-  const GA = 'G-18PSG735KT', AW = '', LABEL = { booking_completed: '', text_to_book_click: '', phone_call_click: '', quote_form_submit: '', booking_step_1_complete: '' };
+  const GA = 'G-18PSG735KT', AW = 'AW-18666239101', LABEL = { booking_completed: 'iG7FCPuQyNgdEP3o4MRF', text_to_book_click: 'XBzKCNeMzNgdEP3o4MRF', phone_call_click: 'fxPuCPqhyNgdEP3o4MRF', quote_form_submit: 'HByeCJOjyNgdEP3o4MRF', booking_step_1_complete: 'teceCPuVzNgdEP3o4MRF' };
   const names = { lead: 'quote_form_submit', call_click: 'phone_call_click', text_click: 'text_to_book_click', step_1: 'booking_step_1_complete', book_start: 'begin_booking', book_schedule: 'booking_schedule', book_details: 'booking_details', plan_view: 'view_plan', gift_view: 'view_gift_cards' };
-  if (live) { window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments); }; gtag('js', new Date()); gtag('config', GA, { allow_google_signals: false }); if (AW) gtag('config', AW); const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA; document.head.append(s); }
+  if (live) { window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments); }; gtag('js', new Date()); gtag('config', GA, { allow_google_signals: false }); if (AW) gtag('config', AW, { allow_ad_personalization_signals: false }); const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA; document.head.append(s); }
   window.cameFrom = () => ({ source: v.source, medium: v.medium, campaign: v.campaign, click: v.click, landing: v.landing });
   window.track = (name, extra) => {
     if (!/^(call_click|text_click|lead)$/.test(name)) { if (v.done.includes(name)) return; v.done.push(name); put(sessionStorage, 'visit', v); }

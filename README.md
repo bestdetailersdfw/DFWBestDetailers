@@ -19,7 +19,10 @@ Static site plus one form endpoint, hosted on Vercel. No dependencies.
 
 ## Business numbers
 - `/owner`: private page with leads, jobs, revenue and ad cost by source. Sign-in is a link emailed to `LEAD_EMAILS`.
-- `site/track.js`: where a visitor came from, call taps, booking steps and Google Analytics. A Google Ads conversion label goes in `ADS`.
+- `site/track.js`: where a visitor came from, call taps, booking steps and Google Analytics. Google Ads tag and conversion labels are at the top of the file.
 - `api/event.js`, `api/owner.js`: tables `site_events`, `ad_spend` and extra columns on `booking_requests` in Supabase.
-- `/thank-you/booking` opens only after a booking is sent. It sends `booking_request` to Google Analytics once.
+- `/thank-you/booking` opens only after a booking is sent. It sends `booking_completed` to Google Analytics and Google Ads once.
 - `ZERNIO_API_KEY` (optional): reports finished jobs that began with an ad click.
+
+## Ad pages
+- `data/ads.mjs`: text, offers and prices for the six `/ads/` pages. `ads.mjs` builds them, `site/ads.js` runs the booking card. They are noindex and not in the sitemap.
