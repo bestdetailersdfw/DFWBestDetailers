@@ -8,11 +8,11 @@ export const SIZES = [
   { key: 'large-suv', name: ['Large SUV / Pickup', 'SUV grande / Pickup'], interior: [249, 300], full: [299, 350] },
   { key: 'minivan', name: ['Minivan', 'Minivan'], interior: [299, 350], full: [349, 400] },
 ];
-// Maintenance plan: same price per visit, 1-year commitment.
+// Maintenance plan: same price per visit, 1-year commitment. visits = visits in 52 weeks, the first one in week 1.
 export const PLAN = { price: 139, options: [
-  { key: 'plan-1', every: 1, visits: 12, name: ['Every month', 'Cada mes'] },
-  { key: 'plan-2', every: 2, visits: 6, name: ['Every 2 months', 'Cada 2 meses'] },
-  { key: 'plan-3', every: 3, visits: 4, name: ['Every 3 months', 'Cada 3 meses'] },
+  { key: 'plan-4', every: 4, visits: 13, name: ['Every 4 weeks', 'Cada 4 semanas'] },
+  { key: 'plan-6', every: 6, visits: 9, name: ['Every 6 weeks', 'Cada 6 semanas'] },
+  { key: 'plan-8', every: 8, visits: 7, name: ['Every 8 weeks', 'Cada 8 semanas'] },
 ] };
 // Add-ons: key, name, low, high, true to mark it "Suggested". "for" lists the services each group fits.
 export const ADDONS = [

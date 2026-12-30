@@ -123,7 +123,7 @@ export const SERVICES = [
   {
     path: '/maintenance-plan', key: 'maintenance', price: PRICE.maintenance, per: true,
     name: ['Maintenance Plan', 'Plan de mantenimiento'],
-    short: ['We come back every 1, 2 or 3 months for $139 a visit.', 'Volvemos cada 1, 2 o 3 meses por $139 la visita.'],
+    short: ['We come back every 4, 6 or 8 weeks for $139 a visit.', 'Volvemos cada 4, 6 u 8 semanas por $139 la visita.'],
     lead: ['Every visit covers the inside and the outside. 1-year commitment, paid after each visit.', 'Cada visita cubre interior y exterior. Compromiso de 1 año, se paga después de cada visita.'], groups: [], faqs: [],
   },
   {
@@ -147,7 +147,7 @@ export const SERVICES = [
 ];
 
 export const PLAN_TEXT = {
-  fit: { 'plan-1': ['For daily drivers, kids, pets and long commutes.', 'Para autos de diario, niños, mascotas y trayectos largos.'], 'plan-2': ['For most cars. Dirt never gets a real head start.', 'Para la mayoría. La suciedad no alcanza a acumularse.'], 'plan-3': ['For garage-kept cars and light use.', 'Para autos de cochera y poco uso.'] },
+  fit: { 'plan-4': ['For daily drivers, kids, pets and long commutes.', 'Para autos de diario, niños, mascotas y trayectos largos.'], 'plan-6': ['For most cars. Dirt never gets a real head start.', 'Para la mayoría. La suciedad no alcanza a acumularse.'], 'plan-8': ['For garage-kept cars and light use.', 'Para autos de cochera y poco uso.'] },
   visit: [
     [['Inside', 'Interior'], [['Seats, floors and trunk vacuumed', 'Aspirado de asientos, pisos y cajuela'], ['Dash, console and doors wiped down', 'Tablero, consola y puertas limpios'], ['Floor mats cleaned', 'Tapetes limpios'], ['Inside glass and mirrors', 'Vidrios y espejos interiores']]],
     [['Outside', 'Exterior'], [['Hand wash', 'Lavado a mano'], ['Wheels and tires cleaned', 'Rines y llantas limpios'], ['Outside glass and mirrors', 'Vidrios y espejos exteriores'], ['Door jambs wiped', 'Marcos de puertas limpios'], ['Quick coat of wax', 'Capa rápida de cera']]],
@@ -240,7 +240,7 @@ export const FAQ_GROUPS = [
     [['Can I use an automatic wash after a coating?', '¿Puedo usar un autolavado después del cerámico?'], ['Avoid the ones with brushes. They can still leave marks on a coated car. Hand washing keeps the finish looking its best.', 'Evita los que tienen cepillos. Pueden dejar marcas aunque el auto tenga recubrimiento. El lavado a mano conserva mejor el acabado.']],
   ] },
   { name: ['Car care', 'Cuidado del auto'], items: [
-    [['How often should I get a detail?', '¿Cada cuánto conviene un detallado?'], ['For a daily driver, a Full Detail two or three times a year is a good start. With kids, pets or a long commute, a visit every month or two keeps it from building up.', 'Para un auto de diario, un detallado completo dos o tres veces al año es un buen inicio. Con niños, mascotas o trayectos largos, una visita cada mes o dos evita que se acumule.']],
+    [['How often should I get a detail?', '¿Cada cuánto conviene un detallado?'], ['For a daily driver, a Full Detail two or three times a year is a good start. With kids, pets or a long commute, a visit every 4 to 8 weeks keeps it from building up.', 'Para un auto de diario, un detallado completo dos o tres veces al año es un buen inicio. Con niños, mascotas o trayectos largos, una visita cada 4 a 8 semanas evita que se acumule.']],
     [['Can you remove pet hair?', '¿Quitan el pelo de mascota?'], ['Yes. It is an add-on from $40 to $80, depending on how much there is. Short, stiff hair woven into carpet takes the longest.', 'Sí. Es un complemento de $40 a $80 según la cantidad. El pelo corto y duro metido en la alfombra es el que más tarda.']],
     [['Can you get rid of smoke or bad smells?', '¿Quitan el olor a humo u otros olores?'], ['We clean what causes the smell first, then treat the air and fabric. Ozone treatment is $50 and smoke odor treatment is $100 to $175. Years of smoking may not come out completely, and we will tell you that up front.', 'Primero limpiamos lo que causa el olor y luego tratamos el aire y la tela. El ozono cuesta $50 y el tratamiento de humo de $100 a $175. Años de humo quizá no salgan del todo, y te lo decimos desde el inicio.']],
     [['Will every stain come out?', '¿Salen todas las manchas?'], ['No, and nobody honest will promise it. Fresh food and drink usually respond well. Dye, burns and old stains may only fade. Heavy stain work is $50 to $125, agreed before we start.', 'No, y nadie honesto te lo prometería. La comida y bebida recientes suelen salir bien. Los tintes, quemaduras y manchas viejas quizá solo se aclaren. El trabajo de manchas difíciles cuesta de $50 a $125, acordado antes de empezar.']],
@@ -248,7 +248,7 @@ export const FAQ_GROUPS = [
     [['Can you clean jeans dye off light leather?', '¿Quitan la tinta de jeans del cuero claro?'], ['Often, if it is recent. Dye that has been there for months may only lighten. Skip bleach and rough sponges, which wear away the protective layer.', 'Con frecuencia, si es reciente. La que lleva meses quizá solo se aclare. Evita el cloro y las esponjas ásperas, que desgastan la capa protectora.']],
   ] },
   { name: ['Maintenance plan', 'Plan de mantenimiento'], items: [
-    [['Do you have a maintenance plan?', '¿Tienen plan de mantenimiento?'], ['Yes. We come every month, every 2 months or every 3 months for $139 a visit, with a 1-year commitment.', 'Sí. Vamos cada mes, cada 2 meses o cada 3 meses por $139 la visita, con compromiso de 1 año.']],
+    [['Do you have a maintenance plan?', '¿Tienen plan de mantenimiento?'], ['Yes. We come every 4, 6 or 8 weeks for $139 a visit, with a 1-year commitment.', 'Sí. Vamos cada 4, 6 u 8 semanas por $139 la visita, con compromiso de 1 año.']],
     [['What is included in each plan visit?', '¿Qué incluye cada visita del plan?'], ['Inside: vacuum, surfaces wiped down, floor mats and glass. Outside: hand wash, wheels and tires, glass, door jambs and a quick coat of wax.', 'Por dentro: aspirado, superficies, tapetes y vidrios. Por fuera: lavado a mano, rines y llantas, vidrios, marcos de puertas y una capa rápida de cera.']],
     [['How do I pay for the plan?', '¿Cómo pago el plan?'], ['Visit by visit, after each one. There is no deposit and nothing is charged when you sign up online.', 'Por visita, después de cada una. No hay depósito y no se cobra nada al inscribirte en línea.']],
     PLAN_TEXT.faqs[3],

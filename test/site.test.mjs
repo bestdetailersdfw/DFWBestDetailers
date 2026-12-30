@@ -36,9 +36,9 @@ test('packs, add-ons and schedule', () => {
   assert.equal(estimate('interior', 'sedan', []), 'from $199'); assert.equal(estimate('interior', 'sedan', ['pet-hair']), '$239 to $279'); assert.equal(estimate('ceramic', 'sedan', []), null); assert.deepEqual(extras('exterior', ['pet-hair']), []);
 });
 test('maintenance plan', () => {
-  const r = parse({ ...base, service: 'plan-3', street: '1 Main', zip: '75024', agree: 'yes' });
-  assert.equal(r.service, 'Maintenance Plan: Every 3 months'); assert.match(r.message, /^\$139 per visit, 4 visits, 1-year commitment \| Checked: understands/); assert.doesNotMatch(r.message, /Add-ons|Estimate/);
-  assert.equal(parse({ ...base, service: 'plan-1' }), null); assert.match(readFileSync('dist/maintenance-plan.html', 'utf8'), /\$1,668.*\$834.*\$556/s);
+  const r = parse({ ...base, service: 'plan-8', street: '1 Main', zip: '75024', agree: 'yes' });
+  assert.equal(r.service, 'Maintenance Plan: Every 8 weeks'); assert.match(r.message, /^\$139 per visit, 7 visits, 1-year commitment \| Checked: understands/); assert.doesNotMatch(r.message, /Add-ons|Estimate/);
+  assert.equal(parse({ ...base, service: 'plan-4' }), null); assert.match(readFileSync('dist/maintenance-plan.html', 'utf8'), /\$1,807.*\$1,251.*\$973/s);
 });
 test('no broken values, and the old packages are gone', () => {
   for (const f of [...files, 'llms.txt', 'llms-full.txt']) assert.doesNotMatch(readFileSync('dist/' + f, 'utf8'), /undefined|\[object|NaN|Gold Premium|Masterpiece|Mold Reset|Deep Shampoo|Full Maintenance|10H|Year Shield/, f);
