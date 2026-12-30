@@ -8,7 +8,7 @@
   const vehicle = () => f.querySelector('[name=vehicle]:checked'), adds = () => $$('[name=addons]:checked:enabled', f);
   const text = el => el.closest('label').querySelector('b').textContent;
   const range = p => P[p]?.sizes?.[vehicle().value];
-  const OFF = f.dataset.off.split(',').map(Number), loc = es ? 'es-US' : 'en-US', fmt = (d, o) => new Date(d + 'T12:00').toLocaleDateString(loc, o);
+  const OFF = f.dataset.off.split(',').filter(Boolean).map(Number), loc = es ? 'es-US' : 'en-US', fmt = (d, o) => new Date(d + 'T12:00').toLocaleDateString(loc, o);
   const arrive = () => f.querySelector('[name=time]:checked');
 
   const showGroup = g => { $$('.groups button', f).forEach(b => b.setAttribute('aria-pressed', b.dataset.g === g)); $$('.packlist label', f).forEach(x => { x.hidden = x.dataset.g !== g; }); };

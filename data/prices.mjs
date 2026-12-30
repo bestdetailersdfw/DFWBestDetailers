@@ -1,4 +1,4 @@
-// Packages show a price on the booking page only when they have "sizes": [normal condition, heavy condition].
+// Packages show a price only when they have "sizes": [normal condition, heavy condition].
 // To price another package, copy the "sizes" line from Gold Premium and change the numbers.
 export const PRICE = { bio: 150 };
 export const SIZES = [
@@ -44,8 +44,12 @@ export const PACKS = {
   interior: [
     { key: 'interior-maintenance', name: ['Interior Maintenance', 'Mantenimiento interior'],
       sizes: { sedan: [199, 250], 'small-suv': [224, 275], 'large-suv': [249, 300], minivan: [299, 350] } },
-    { key: 'deep-shampoo', name: ['Deep Shampoo', 'Champú profundo'], top: true, includes: ['shampoo-seats', 'shampoo-carpets', 'heavy-stains'] },
-    { key: 'mold-reset', name: ['Mold Reset', 'Eliminación de moho'], includes: ['shampoo-seats', 'shampoo-carpets', 'ozone', 'mold'] },
+    { key: 'deep-shampoo', name: ['Deep Shampoo', 'Champú profundo'], top: true, includes: ['shampoo-seats', 'shampoo-carpets', 'heavy-stains'],
+      // interior price + seat and carpet shampoo (heavy stains only in the top number)
+      sizes: { sedan: [299, 475], 'small-suv': [324, 500], 'large-suv': [349, 525], minivan: [399, 575] } },
+    { key: 'mold-reset', name: ['Mold Reset', 'Eliminación de moho'], includes: ['shampoo-seats', 'shampoo-carpets', 'ozone', 'mold'],
+      // interior price + both shampoos, ozone and mold treatment
+      sizes: { sedan: [399, 650], 'small-suv': [424, 675], 'large-suv': [449, 700], minivan: [499, 750] } },
   ],
   exterior: [
     { key: 'exterior-maintenance', name: ['Exterior Maintenance', 'Mantenimiento exterior'] },

@@ -40,9 +40,13 @@ test('booking schedule and price', () => {
   assert.equal(b.message, 'Estimate shown: $499 to $599 | Add-ons: Vomit, urine or biohazard ($150 to $250) | Arrival: Midday, 11:30 AM – 1:30 PM | Promo code: SPRING< | Agreed to terms and to texts or calls about this booking');
   assert.equal(estimate('interior', 'sedan', [], undefined), null); assert.equal(estimate('bio', 'sedan', []), 'from $150');
 });
-test('package prices appear only on the booking page', () => {
-  for (const f of [...files, 'llms.txt', 'llms-full.txt']) { if (/gift-cards|quote|llms/.test(f)) continue; const h = readFileSync('dist/' + f, 'utf8'); assert.doesNotMatch(h, /(from|starts at|desde) \$(125|224|249|299|349|599)\b(?! add)|\$(249|279|599)\b|undefined|\[object/, f); }
+test('pages have no broken values and prices match the list', () => {
+  for (const f of [...files, 'llms.txt', 'llms-full.txt']) assert.doesNotMatch(readFileSync('dist/' + f, 'utf8'), /undefined|\[object|NaN/, f);
+  const h = readFileSync('dist/pricing.html', 'utf8'); for (const x of [249, 199, 299, 399]) assert.ok(h.includes(`From $${x}</strong>`), x);
+  assert.equal(estimate('interior', 'minivan', ['pet-hair', 'ozone'], { sizes: { minivan: [499, 750] }, includes: ['ozone'] }), '$539 to $579');
+  assert.match(readFileSync('dist/quote.html', 'utf8'), /data-off=""/);
 });
+
 import { CITIES } from '../data/content.mjs';
 test('city pages are written separately, not copied', () => {
   const sh = c => { const w = [c.p[0][0], c.p[1][0], c.q[0][0], c.q[1][0]].join(' ').toLowerCase().replace(/[^a-z0-9$ ]/g, '').split(/\s+/), s = new Set(); for (let i = 0; i + 5 <= w.length; i++) s.add(w.slice(i, i + 5).join(' ')); return s; };

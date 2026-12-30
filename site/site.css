@@ -179,3 +179,4 @@ main>.booking{background:#F5F8FB;padding:1.6rem 0 3rem}.bintro h1{font-size:clam
 .times label:last-child{grid-column:1/-1}.times label:last-child span{display:flex;justify-content:center;align-items:center;gap:.6rem;min-height:46px}
 @media(max-width:560px){.times label:last-child span{min-height:36px}}
 @media(max-height:760px) and (max-width:560px){.bstep.when>p{display:none}.times label:last-child span{min-height:32px}}
+.cost{margin:1rem .6rem 0;color:#51637A;font-size:.95rem}.cost strong{font:800 1.45rem var(--h);color:var(--navy)}.cost+h4{margin-top:.9rem}
