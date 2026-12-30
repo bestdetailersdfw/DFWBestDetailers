@@ -1,13 +1,13 @@
 // Receives quote, gift card and contact requests. Saves to Supabase, then emails the owners.
 // Env (Vercel): SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, RESEND_API_KEY, LEAD_EMAILS, optional RESEND_FROM.
-import { SIZES, ADDONS, TIMES, PLAN } from '../data/prices.mjs';
-export const NAMES = { full: 'Interior + Exterior (Full Detail)', interior: 'Interior Deep Detail', exterior: 'Exterior Detail', ceramic: 'Ceramic Coating', fleet: 'Fleet and Dealership', ...Object.fromEntries(PLAN.options.map(x => [x.key, `Maintenance Plan: ${x.name[0]}`])), bio: 'Bio Cleaning', odor: 'Car Odor Treatment (from $150)', mold: 'Mildew and Mold Cleanup (from $150)', unsure: 'Not sure yet', 'gift-deep-interior': 'Gift card: Interior Deep Detail (from $199)', 'gift-full': 'Gift card: Full Detail (from $250)', 'gift-ceramic': 'Gift card: Ceramic Coating (from $945)' };
+import { SIZES, TIMES, PLAN, fits, money } from '../data/prices.mjs';
+export const NAMES = { full: 'Interior + Exterior (Full Detail)', interior: 'Interior Detail', deep: 'Deep Interior Detail', exterior: 'Exterior Detail', ceramic: 'Ceramic Coating', fleet: 'Fleet and Dealership', ...Object.fromEntries(PLAN.options.map(x => [x.key, `Maintenance Plan: ${x.name[0]}`])), bio: 'Bio Cleaning', odor: 'Car Odor Treatment (from $150)', mold: 'Mildew and Mold Cleanup (from $150)', unsure: 'Not sure yet', 'gift-deep-interior': 'Gift card: Deep Interior Detail (from $199)', 'gift-full': 'Gift card: Full Detail (from $250)', 'gift-ceramic': 'Gift card: Ceramic Coating (from $945)' };
 // Add-ons that fit the service. The price is worked out here: one sent by the browser is never trusted.
-const picked = (service, keys) => ADDONS.filter(g => g.for.includes(service)).flatMap(g => g.items).filter(([k]) => keys.includes(k));
+const picked = (service, keys) => fits(service).flatMap(g => g.items).filter(([k]) => keys.includes(k));
 export const extras = (service, keys) => picked(service, keys).map(([, n, a, b]) => `${n[0]} ($${a}${b > a ? ` to $${b}` : ''})`);
 export const estimate = (service, size, keys) => {
   const a = picked(service, keys), lo = a.reduce((t, x) => t + x[2], 0), hi = a.reduce((t, x) => t + x[3], 0), b = SIZES.find(z => z.key === size)?.[service]?.[0];
-  return !b ? null : hi > lo ? `$${b + lo} to $${b + hi}` : `from $${b + lo}`;
+  return !b ? null : hi > lo ? `${money(b + lo)} to ${money(b + hi)}` : `from ${money(b + lo)}`;
 };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const line = (v, n) => String(v ?? '').replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, n);

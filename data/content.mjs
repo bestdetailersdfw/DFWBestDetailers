@@ -29,17 +29,19 @@ const EXTERIOR = [
   ['Tires dressed', 'Llantas con brillo'],
 ];
 
-import { SIZES, ADDONS, PRICE, PLAN, TIMES, DAYS_OFF } from './prices.mjs';
-export { SIZES, ADDONS, PLAN, TIMES, DAYS_OFF };
+import { SIZES, ADDONS, PRICE, PLAN, TIMES, DAYS_OFF, fits } from './prices.mjs';
+export { SIZES, ADDONS, PLAN, TIMES, DAYS_OFF, fits };
 
 // The two packs shown on the homepage, the pricing page and the booking page.
 const un = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1000&h=480&q=70`;
+export const DEEP = { name: ['Deep Interior Detail', 'Detallado interior profundo'], ask: ['How dirty is it?', '¿Qué tan sucio está?'],
+  text: ['For heavy dirt and stains. Includes seat and carpet shampoo.', 'Para mucha suciedad y manchas. Incluye champú de asientos y alfombras.'] };
 export const PACKS = [
-  { key: 'interior', name: ['Interior Deep Detail', 'Detallado interior profundo'], tag: ['Interior only', 'Solo interior'], img: un('1771491237218-cbd4a707497e'),
+  { key: 'interior', name: ['Interior Detail', 'Detallado interior'], tag: ['Interior only', 'Solo interior'], img: un('1771491237218-cbd4a707497e'),
     text: ['The whole cabin cleaned by hand: seats, carpets, surfaces, glass and the spots that are hard to reach.', 'Toda la cabina limpia a mano: asientos, alfombras, superficies, vidrios y los rincones difíciles.'], items: INTERIOR },
   { key: 'full', name: ['Interior + Exterior', 'Interior + Exterior'], tag: ['Full detail', 'Completo'], img: un('1608506375591-b90e1f955e4b'),
-    text: ['Everything in the Interior Deep Detail, plus a hand wash, wheels, outside glass and hand wax.', 'Todo el detallado interior, más lavado a mano, rines, vidrios exteriores y cera.'],
-    items: [['Everything in Interior Deep Detail', 'Todo el detallado interior'], ...EXTERIOR] },
+    text: ['Everything in the Interior Detail, plus a hand wash, wheels, outside glass and hand wax.', 'Todo el detallado interior, más lavado a mano, rines, vidrios exteriores y cera.'],
+    items: [['Everything in Interior Detail', 'Todo el detallado interior'], ...EXTERIOR] },
 ];
 
 export const SERVICES = [
@@ -57,14 +59,14 @@ export const SERVICES = [
   },
   {
     slug: 'interior-detail', key: 'interior', price: PRICE.interior,
-    name: ['Interior Deep Detail', 'Detallado interior profundo'],
+    name: ['Interior Detail', 'Detallado interior'],
     short: ['Seats, carpets, dash, vents and glass, cleaned by hand.', 'Asientos, alfombras, tablero, rejillas y vidrios, limpios a mano.'],
     title: ['Mobile Interior Car Detailing in Dallas-Fort Worth', 'Detallado interior de autos a domicilio en Dallas-Fort Worth'],
     lead: ['Crumbs, dust, sticky cup holders and smudged glass, gone. We clean the cabin while you stay home or keep working.', 'Adiós a migajas, polvo, portavasos pegajosos y vidrios manchados. Limpiamos la cabina mientras sigues en casa o trabajando.'],
     groups: [[['What is included', 'Qué incluye'], INTERIOR]], deep: true,
     faqs: [
-      [['Is shampoo included?', '¿Incluye champú?'], ['No. Seat shampoo and carpet shampoo are $50 each, so you only pay for them if your car needs them.', 'No. El champú de asientos y el de alfombras cuestan $50 cada uno, así que solo los pagas si tu auto los necesita.']],
-      [['How long does it take?', '¿Cuánto tarda?'], ['Plan on about 2 hours.', 'Calcula unas 2 horas.']],
+      [['Is shampoo included?', '¿Incluye champú?'], ['It comes with the Deep Interior Detail, from $199.97, which shampoos the seats and the carpets. The Interior Detail, from $159, does not include it.', 'Viene con el detallado interior profundo, desde $199.97, que incluye champú de asientos y alfombras. El detallado interior, desde $159, no lo incluye.']],
+      [['How long does it take?', '¿Cuánto tarda?'], ['Plan on about 2 hours. The Deep Interior Detail takes longer, and the fabric will be damp afterward.', 'Calcula unas 2 horas. El detallado interior profundo tarda más y la tela queda húmeda.']],
     ],
   },
   {
@@ -156,13 +158,13 @@ export const PLAN_TEXT = {
     [['Is there a commitment?', '¿Hay compromiso?'], ['Yes, 1 year. That is what keeps the price at $139 a visit. We go over the terms with you before your first visit.', 'Sí, 1 año. Eso mantiene el precio en $139 la visita. Revisamos los términos contigo antes de tu primera visita.']],
     [['When do I pay?', '¿Cuándo pago?'], ['After each visit, once you have looked over the car. There is no deposit.', 'Después de cada visita, cuando ya revisaste el auto. No hay depósito.']],
     [['What if my car needs more than upkeep?', '¿Y si mi auto necesita más que mantenimiento?'], ['Stains, pet hair, shampoo and other add-ons have their own prices, and you approve them first. If the car has not been cleaned in a long time, we may suggest starting with a detail.', 'Manchas, pelo de mascota, champú y otros complementos tienen su propio precio y los apruebas antes. Si el auto lleva mucho sin limpiarse, quizá sugiramos empezar con un detallado.']],
-    [['Is this the same as a detail?', '¿Es lo mismo que un detallado?'], ['No. It keeps a clean car clean. The Interior Deep Detail goes further into the cabin, and the full detail adds a hand wax and more time outside.', 'No. Mantiene limpio un auto que ya está limpio. El detallado interior va más a fondo en la cabina, y el completo agrega cera a mano y más tiempo por fuera.']],
+    [['Is this the same as a detail?', '¿Es lo mismo que un detallado?'], ['No. It keeps a clean car clean. The Interior Detail goes further into the cabin, and the full detail adds a hand wax and more time outside.', 'No. Mantiene limpio un auto que ya está limpio. El detallado interior va más a fondo en la cabina, y el completo agrega cera a mano y más tiempo por fuera.']],
   ],
 };
 
 export const GIFTS = [
-  { key: 'gift-deep-interior', price: 199, name: ['Interior Deep Detail', 'Detallado interior profundo'],
-    text: ['The full inside clean: vacuum, every surface, vents, glass and leather.', 'La limpieza interior completa: aspirado, superficies, rejillas, vidrios y cuero.'] },
+  { key: 'gift-deep-interior', price: 199, name: ['Deep Interior Detail', 'Detallado interior profundo'],
+    text: ['The full inside clean, with seat and carpet shampoo.', 'La limpieza interior completa, con champú de asientos y alfombras.'] },
   { key: 'gift-full', price: 250, name: ['Full Detail', 'Detallado completo'],
     text: ['Inside and out in one visit: interior clean, hand wash, wheels and hand wax.', 'Por dentro y por fuera en una visita: limpieza interior, lavado a mano, rines y cera.'] },
   { key: 'gift-ceramic', price: 945, name: ['Ceramic Coating', 'Recubrimiento cerámico'],
@@ -180,7 +182,7 @@ export const CITIES = [
     q: [['Do you detail trucks?', '¿Detallan camionetas?'], ['Yes. Choose truck when you ask for your quote and mention a crew cab or a dirty bed so the price is right the first time.', 'Sí. Elige camioneta al pedir tu cotización y menciona si es doble cabina o si la caja está sucia, para darte el precio correcto desde el inicio.']] },
   { slug: 'plano-tx', main: true, lat: 33.02, lng: -96.699, county: 'Collin County', pick: 'interior', name: 'Plano', areas: 'Legacy West, Downtown Plano, Willow Bend, Deerfield, Kings Ridge, West Plano, East Plano',
     p: [['Many Plano customers would rather have the car done during the workday. If your office around Legacy allows it, we can detail it while you are at your desk.', 'Muchas personas en Plano prefieren que el auto se haga en horario de trabajo. Si tu oficina en la zona de Legacy lo permite, lo detallamos mientras trabajas.'],
-        ['Family SUV full of snacks, sports gear and school runs? Add seat or carpet shampoo to your detail for $50 each.', '¿SUV familiar llena de snacks, equipo deportivo y viajes a la escuela? Agrega champú de asientos o alfombras por $50 cada uno.']],
+        ['Family SUV full of snacks, sports gear and school runs? The Deep Interior Detail shampoos the seats and the carpets, from $199.97.', '¿SUV familiar llena de snacks, equipo deportivo y viajes a la escuela? El detallado interior profundo incluye champú de asientos y alfombras, desde $199.97.']],
     q: [['Do I need to be there?', '¿Tengo que estar presente?'], ['We walk around the car with you before and after, so plan to meet us at the start and the finish.', 'Revisamos el auto contigo antes y después, así que planea recibirnos al inicio y al final.']] },
   { slug: 'frisco-tx', main: true, lat: 33.151, lng: -96.824, county: 'Collin and Denton counties', pick: 'ceramic', name: 'Frisco', areas: 'The Star, Frisco Square, Starwood, Phillips Creek Ranch, Newman Village, Richwoods, Stonebriar',
     p: [['Frisco is still building, and construction dust finds its way onto every car nearby. A maintenance plan keeps it from building up between full details.', 'Frisco sigue creciendo, y el polvo de las obras llega a todos los autos. Un plan de mantenimiento evita que se acumule entre detallados.'],
@@ -206,26 +208,26 @@ export const nearby = c => CITIES.filter(x => x !== c).map(x => [Math.hypot(x.la
 // Questions by topic. The FAQ page shows one topic at a time.
 export const FAQ_GROUPS = [
   { name: ['Choosing a service', 'Elegir un servicio'], items: [
-    [['Which service should I choose?', '¿Qué servicio elijo?'], ['Interior Deep Detail for the cabin, Exterior Detail for the outside, and Full Detail for both. If you are not sure, call us and describe the car.', 'Interior para la cabina, exterior para la parte de afuera y completo para ambos. Si no estás seguro, llámanos y describe el auto.']],
+    [['Which service should I choose?', '¿Qué servicio elijo?'], ['Interior Detail for the cabin, Exterior Detail for the outside, and Full Detail for both. If the seats or carpets are stained, choose the Deep Interior Detail. If you are not sure, call us and describe the car.', 'Interior para la cabina, exterior para la parte de afuera y completo para ambos. Si los asientos o las alfombras tienen manchas, elige el interior profundo. Si no estás seguro, llámanos y describe el auto.']],
     [['Is mobile detailing as good as going to a shop?', '¿El servicio a domicilio es tan bueno como un taller?'], ['For cleaning, waxing and coating, yes. The work is done by hand either way. What changes is that nobody has to drop the car off, find a ride home or sit in a waiting room.', 'Para limpiar, encerar y proteger la pintura, sí. El trabajo se hace a mano en ambos casos. La diferencia es que nadie tiene que llevar el auto, buscar quien lo regrese ni esperar en una sala.']],
-    [['How is this different from a car wash?', '¿En qué se diferencia de un autolavado?'], ['A tunnel wash takes a few minutes and cleans the outside with brushes. We spend hours on one car, by hand, and the Interior Deep Detail reaches vents, crevices and door pockets that a quick vacuum skips.', 'Un túnel tarda unos minutos y limpia por fuera con cepillos. Nosotros dedicamos horas a un solo auto, a mano, y el detallado interior llega a rejillas, rincones y bolsillos que una aspirada rápida no toca.']],
+    [['How is this different from a car wash?', '¿En qué se diferencia de un autolavado?'], ['A tunnel wash takes a few minutes and cleans the outside with brushes. We spend hours on one car, by hand, and the Interior Detail reaches vents, crevices and door pockets that a quick vacuum skips.', 'Un túnel tarda unos minutos y limpia por fuera con cepillos. Nosotros dedicamos horas a un solo auto, a mano, y el detallado interior llega a rejillas, rincones y bolsillos que una aspirada rápida no toca.']],
     [['Will washing scratch my paint?', '¿El lavado puede rayar mi pintura?'], ['Swirl marks come from grit dragged across the paint. We foam the car first to loosen the dirt, then wash it by hand. If your paint is matte, wrapped or already damaged, tell us before we start.', 'Las marcas circulares salen de la tierra que se arrastra sobre la pintura. Primero aplicamos espuma para aflojar la suciedad y luego lavamos a mano. Si tu pintura es mate, tiene vinil o ya está dañada, avísanos antes de empezar.']],
     [['Do you detail trucks, SUVs and vans?', '¿Detallan camionetas, SUV y vans?'], ['Yes. Sedans, small and large SUVs, pickups and minivans each have their own price, and you see it when you choose your vehicle.', 'Sí. Sedanes, SUV chicas y grandes, pickups y minivans tienen su propio precio, y lo ves al elegir tu vehículo.']],
     [['Do you clean fleets and dealer lots?', '¿Limpian flotas y lotes de autos?'], ['Yes. We come to your location, once or on a schedule, and quote by the number and type of vehicles.', 'Sí. Vamos a tu ubicación, una vez o con regularidad, y cotizamos según la cantidad y el tipo de vehículos.']],
   ] },
   { name: ['Prices and payment', 'Precios y pago'], items: [
-    [['How much does it cost?', '¿Cuánto cuesta?'], ['Exterior Detail from $125, Interior Deep Detail from $199, Full Detail from $249 and Ceramic Coating from $945. Price goes up with vehicle size and condition, and add-ons have their own prices. We confirm your exact price before work begins.', 'Detallado exterior desde $125, interior profundo desde $199, completo desde $249 y cerámico desde $945. El precio sube según el tamaño y la condición, y los complementos tienen su propio precio. Confirmamos el precio exacto antes de empezar.']],
+    [['How much does it cost?', '¿Cuánto cuesta?'], ['Exterior Detail from $125, Interior Detail from $159, Deep Interior Detail from $199.97, Full Detail from $225 and Ceramic Coating from $945. Price goes up with vehicle size and condition, and add-ons have their own prices. We confirm your exact price before work begins.', 'Detallado exterior desde $125, interior desde $159, interior profundo desde $199.97, completo desde $225 y cerámico desde $945. El precio sube según el tamaño y la condición, y los complementos tienen su propio precio. Confirmamos el precio exacto antes de empezar.']],
     [['Why is there a price range?', '¿Por qué hay un rango de precio?'], ['The first number is for a car in normal condition. Heavier dirt takes more time and moves the price toward the second number. You approve the exact price before we start.', 'El primer número es para un auto en condición normal. Si está más sucio, toma más tiempo y el precio se acerca al segundo. Tú apruebas el precio exacto antes de empezar.']],
     [['Can the price change once you arrive?', '¿Puede cambiar el precio cuando llegan?'], ['Only if the car needs something we did not know about, such as heavy pet hair or a stain. We show you, tell you the cost, and you decide. Nothing is added without your yes.', 'Solo si el auto necesita algo que no sabíamos, como mucho pelo de mascota o una mancha. Te lo mostramos, te decimos cuánto cuesta y tú decides. No agregamos nada sin tu aprobación.']],
     [['When do I pay?', '¿Cuándo pago?'], ['After the service, once you have looked over the car with us. There is no deposit. Gift cards are paid when you order them.', 'Después del servicio, cuando ya revisaste el auto con nosotros. No hay depósito. Las tarjetas de regalo se pagan al pedirlas.']],
     [['Is sales tax included?', '¿El precio incluye impuestos?'], ['No. Texas sales tax is added to the prices on this site. We tell you the total before we start.', 'No. A los precios de este sitio se les suma el impuesto sobre ventas de Texas. Te decimos el total antes de empezar.']],
-    [['How much are the add-ons?', '¿Cuánto cuestan los complementos?'], ['Many start at $50, including seat shampoo, carpet shampoo and ozone treatment. Pet hair removal is $40 to $80 and smoke odor treatment is $100 to $175. The add-ons page has the full list.', 'Muchos empiezan en $50, como el champú de asientos, el de alfombras y el ozono. Quitar pelo de mascota cuesta de $40 a $80 y el olor a humo de $100 a $175. La lista completa está en la página de complementos.']],
-    [['Can I give a detail as a gift?', '¿Puedo regalar un detallado?'], ['Yes. Gift cards start at $199 for an Interior Deep Detail, $250 for a Full Detail and $945 for a Ceramic Coating.', 'Sí. Las tarjetas de regalo empiezan en $199 el interior profundo, $250 el completo y $945 el recubrimiento cerámico.']],
+    [['How much are the add-ons?', '¿Cuánto cuestan los complementos?'], ['Many start at $50, including ozone treatment, and seat or carpet shampoo with a Full Detail. The Deep Interior Detail already includes both shampoos. Pet hair removal is $40 to $80 and smoke odor treatment is $100 to $175. The add-ons page has the full list.', 'Muchos empiezan en $50, como el ozono y el champú de asientos o alfombras con un detallado completo. El interior profundo ya incluye los dos. Quitar pelo de mascota cuesta de $40 a $80 y el olor a humo de $100 a $175. La lista completa está en la página de complementos.']],
+    [['Can I give a detail as a gift?', '¿Puedo regalar un detallado?'], ['Yes. Gift cards start at $199 for a Deep Interior Detail, $250 for a Full Detail and $945 for a Ceramic Coating.', 'Sí. Las tarjetas de regalo empiezan en $199 el interior profundo, $250 el completo y $945 el recubrimiento cerámico.']],
   ] },
   { name: ['Booking and the day', 'Reserva y día del servicio'], items: [
     [['Where do you detail my car?', '¿Dónde detallan mi auto?'], ['At your home or office, anywhere in the Dallas-Fort Worth area. Our van arrives with everything we need.', 'En tu casa u oficina, en cualquier parte del área de Dallas-Fort Worth. Nuestra camioneta llega con todo lo necesario.']],
     [['What are your hours?', '¿Cuál es su horario?'], ['Every day of the week, 8 AM to 6 PM. We can also work after hours by special request, so ask when you book.', 'Todos los días de la semana, de 8 AM a 6 PM. También trabajamos fuera de horario con solicitud especial; pregúntanos al reservar.']],
-    [['How long does it take?', '¿Cuánto tarda?'], ['About 45 minutes for an Exterior Detail, 2 hours for an Interior Deep Detail, 2.5 hours for a Full Detail and 6 hours for a Ceramic Coating.', 'Unos 45 minutos el exterior, 2 horas el interior, 2.5 horas el completo y 6 horas el recubrimiento cerámico.']],
+    [['How long does it take?', '¿Cuánto tarda?'], ['About 45 minutes for an Exterior Detail, 2 hours for an Interior Detail, 2.5 hours for a Full Detail and 6 hours for a Ceramic Coating.', 'Unos 45 minutos el exterior, 2 horas el interior, 2.5 horas el completo y 6 horas el recubrimiento cerámico.']],
     [['What happens on the day?', '¿Qué pasa el día del servicio?'], ['We call or text about 30 minutes before we arrive, walk around the car with you, do the work, then inspect it with you before we leave.', 'Llamamos o escribimos unos 30 minutos antes de llegar, revisamos el auto contigo, hacemos el trabajo y lo inspeccionamos contigo antes de irnos.']],
     [['Do I have to stay with the car?', '¿Tengo que quedarme con el auto?'], ['No. Meet us at the start to hand over the keys and at the end to check the work. In between, stay inside, work or rest.', 'No. Recíbenos al inicio para entregar las llaves y al final para revisar el trabajo. Mientras tanto, quédate en casa, trabaja o descansa.']],
     [['Can you come to my apartment or office?', '¿Pueden ir a mi apartamento u oficina?'], ['Often, yes. Ask the property first if a mobile detailer may work there, then tell us where the car will be parked.', 'Con frecuencia, sí. Pregunta primero a la administración si permiten un detallador móvil y luego dinos dónde estará el auto.']],

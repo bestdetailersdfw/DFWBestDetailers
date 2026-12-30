@@ -29,11 +29,11 @@ test('spam trap sends nothing', async () => { assert.equal((await run({ ...base,
 test('html in names is escaped', async () => { const r = await run({ ...base, name: '<img src=x>' }, () => true); assert.ok(!r.calls[1][1].html.includes('<img')); });
 test('packs, add-ons and schedule', () => {
   const p = x => parse({ ...base, ...x });
-  assert.equal(p({}).service, 'Interior + Exterior (Full Detail)'); assert.equal(p({ service: 'interior' }).service, 'Interior Deep Detail');
-  assert.equal(p({}).message, 'Estimate shown: $369 to $409 | Add-ons: Pet hair removal ($40 to $80), Clay bar treatment ($50)');
+  assert.equal(p({}).service, 'Interior + Exterior (Full Detail)'); assert.equal(p({ service: 'interior' }).service, 'Interior Detail');
+  assert.equal(p({}).message, 'Estimate shown: $344 to $384 | Add-ons: Pet hair removal ($40 to $80), Clay bar treatment ($50)');
   const b = p({ vehicle: 'minivan', addons: ['biohazard'], date: '2027-01-17', time: 'after', street: '1 Main St', state: 'TX', zip: '75024', promo: 'X', agree: 'yes' });
-  assert.equal(b.address, '1 Main St, Plano, TX 75024'); assert.equal(b.preferred_date, '2027-01-17'); assert.match(b.message, /\$499 to \$599.*Arrival: After hours, By special request \| Promo code: X \| Agreed/);
-  assert.equal(estimate('interior', 'sedan', []), 'from $199'); assert.equal(estimate('interior', 'sedan', ['pet-hair']), '$239 to $279'); assert.equal(estimate('ceramic', 'sedan', []), null); assert.deepEqual(extras('exterior', ['pet-hair']), []);
+  assert.equal(b.address, '1 Main St, Plano, TX 75024'); assert.equal(b.preferred_date, '2027-01-17'); assert.match(b.message, /\$474 to \$574.*Arrival: After hours, By special request \| Promo code: X \| Agreed/);
+  assert.equal(estimate('interior', 'sedan', []), 'from $159'); assert.equal(estimate('interior', 'sedan', ['pet-hair']), '$199 to $239'); assert.equal(p({ service: 'deep' }).service, 'Deep Interior Detail'); assert.equal(estimate('deep', 'sedan', []), 'from $199.97'); assert.equal(estimate('deep', 'minivan', ['pet-hair']), '$339.97 to $379.97'); assert.deepEqual(extras('deep', ['shampoo-seats', 'shampoo-carpets']), []); assert.equal(estimate('full', 'sedan', ['shampoo-seats', 'shampoo-carpets']), 'from $325'); assert.equal(estimate('ceramic', 'sedan', []), null); assert.deepEqual(extras('exterior', ['pet-hair']), []);
 });
 test('maintenance plan', () => {
   const r = parse({ ...base, service: 'plan-8', street: '1 Main', zip: '75024', agree: 'yes' });
@@ -84,5 +84,5 @@ test('ad pages: hidden from search, prices say From, no claims that are not true
   for (const p of [...PAGES.map(x => x.path), 'thank-you']) { const h = readFileSync(`dist/ads/${p}.html`, 'utf8'); assert.match(h, /noindex,nofollow/); assert.doesNotMatch(h, /background.check|unsplash|steam|extraction|\{[A-Z_]+\}/i, p);
     const visible = h.replace(/data-p="[^"]*"/g, ''); for (const m of visible.matchAll(/(.{0,6})\$(\d+)/g)) if (m[2] !== '2') assert.match(m[1], /from $/i, p + ': ' + m[0]); }
   for (const o of Object.values(OFFERS)) assert.ok(NAMES[o.service]);
-  assert.match(parse({ ...base, service: 'interior', vehicle: 'sedan', addons: OFFERS.deep.adds }).message, /from \$299/);
+  assert.match(parse({ ...base, service: OFFERS.deep.service, vehicle: 'sedan', addons: OFFERS.deep.adds }).message, /from \$199\.97/);
 });

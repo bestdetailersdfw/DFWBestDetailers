@@ -226,3 +226,15 @@ main>.chead{background:var(--navy);color:#D3E0EB;padding:1.75rem 0 3rem}.chead :
 .legalese h2{font-size:1.35rem;margin-top:2rem}.legalese li{margin-bottom:.35rem}
 
 .thanks .narrow>.star{width:2.75rem;height:2.75rem;margin-bottom:1rem}.thanks h1{font-size:clamp(2rem,4.5vw,3rem)}.thanks h2{margin-top:2.25rem}.thanks .steps{margin-bottom:2rem}.thanks dl{background:var(--ice);border-radius:12px;padding:.6rem 1.25rem;margin:1.5rem 0}.thanks dl div{display:flex;justify-content:space-between;gap:1.5rem;padding:.55rem 0}.thanks dl div+div{border-top:1px solid var(--line)}.thanks dd{margin:0;text-align:right;font-weight:700;color:var(--navy)}
+
+/* the Deep switch on the interior */
+.deepsw{display:flex;align-items:center;gap:1rem;cursor:pointer;font-weight:400;border-block:1px solid var(--line);padding:.8rem 0;margin:.9rem 0 0;color:var(--ink)}.deepsw[hidden]{display:none}
+.deepsw>span{flex:1;min-width:0;font-size:.92rem;line-height:1.4}.deepsw small{display:block;font-size:.85rem;color:#51637A}.deepsw b{display:block;font:700 1.08rem/1.35 var(--h);color:var(--navy)}.deepsw em{font-style:normal;font-weight:800;color:var(--steel);white-space:nowrap}
+.deepsw input{appearance:none;-webkit-appearance:none;flex:none;position:relative;width:56px!important;height:32px;min-height:0;margin:0;padding:0;border:0;border-radius:99px;background:#8296AA;cursor:pointer;transition:background .15s}.deepsw input[hidden]{display:none}
+.deepsw input::before{content:"";position:absolute;inset:4px auto 4px 4px;width:24px;border-radius:50%;background:#fff;transition:transform .15s}.deepsw input:checked{background:var(--steel)}.deepsw input:checked::before{transform:translateX(24px)}.deepsw input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.menu3 .deepsw{margin:0 0 1.1rem}.duo .deepsw{margin:0 .6rem 1.2rem}.deep h3{margin:1.1rem 0 .3rem}.deep h2+h3{margin-top:0}
+@media(max-width:560px){.booking .deepsw{margin-top:.5rem;padding:.55rem 0}.booking .deepsw>span{font-size:.86rem;line-height:1.3}.booking .deepsw b{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){.deepsw input,.deepsw input::before{transition:none}}
+@media(forced-colors:active){.deepsw input{border:1px solid}.deepsw input::before{background:ButtonText}}
+.deepbox{grid-column:1/-1;order:1}.deepbox[hidden]{display:none}.deepbox .deepsw{margin:0}.book .packlist .deepsw input{position:relative;inset:auto;height:32px;min-height:0;opacity:1}
+@media(max-width:560px){.deepbox{order:0}.booking .deepsw{margin:0;padding:.45rem .85rem;border:1px solid var(--line);border-radius:12px;background:#fff}}

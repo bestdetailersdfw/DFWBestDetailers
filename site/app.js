@@ -3,9 +3,16 @@ const burger = $('.burger'), menu = $('#menu');
 burger.addEventListener('click', () => burger.setAttribute('aria-expanded', menu.classList.toggle('open')));
 const es = document.documentElement.lang === 'es';
 const TEL = '972-503-9812';
-// Pack prices follow the vehicle buttons
+// Card prices follow the vehicle buttons and the Deep switch
+const cardPrice = (a, v = 'sedan') => {
+  const sw = $('.deepsw input', a), all = JSON.parse(sw?.checked ? a.dataset.d : a.dataset.p), l = $('a.btn', a), u = new URL(l.href);
+  a.dataset.v = v; $('.cost strong, :scope > strong', a).textContent = (es ? 'Desde $' : 'From $') + all[v];
+  if (sw) { const h = $('h3', a), n = sw.checked ? $('.deepsw b', a).textContent : a.dataset.n ||= h.textContent; h.textContent = n; l.textContent = (es ? 'Reservar ' : 'Book ') + n; $('.deepsw em', a).textContent = (es ? 'desde $' : 'from $') + JSON.parse(a.dataset.d)[v]; u.searchParams.set('service', sw.checked ? 'deep' : 'interior'); }
+  if (a.closest('.pricer')) u.searchParams.set('vehicle', v); l.href = u;
+};
+document.querySelectorAll('article[data-d]').forEach(a => { const i = $('.deepsw input', a); i.hidden = false; i.addEventListener('change', () => cardPrice(a, a.dataset.v)); cardPrice(a); });
 for (const d of document.querySelectorAll('.pricer')) {
-  const pick = b => { d.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-pressed', x === b)); d.querySelectorAll('article').forEach(a => { $('.cost strong', a).textContent = (es ? 'Desde $' : 'From $') + JSON.parse(a.dataset.p)[b.dataset.v]; const l = $('.btn', a), u = new URL(l.href); u.searchParams.set('vehicle', b.dataset.v); l.href = u; }); };
+  const pick = b => { d.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-pressed', x === b)); d.querySelectorAll('article').forEach(a => cardPrice(a, b.dataset.v)); };
   $('.tabs', d).hidden = false; d.addEventListener('click', e => { const b = e.target.closest('.tabs button'); if (b) pick(b); }); pick($('.tabs button', d));
 }
 // FAQ topics: without this script every topic is simply shown

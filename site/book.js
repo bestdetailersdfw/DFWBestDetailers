@@ -6,24 +6,25 @@
   const f = $('.book'), es = document.documentElement.lang === 'es', L = (a, b) => (es ? b : a), q = new URLSearchParams(location.search), TEL = '972-503-9812';
   const P = JSON.parse($('#packs').textContent), next = $('.next', f), back = $('.back', f), err = $('.err', f), steps = $$('.bstep', f), marks = $$('.track li');
   let at = 0, date = '';
-  const pick = () => f.querySelector('[name=pick]:checked'), svc = () => pick().value;
+  const pick = () => f.querySelector('[name=pick]:checked'), deep = f.elements.deep, svc = () => (pick().value === 'interior' && deep.checked ? 'deep' : pick().value), m = n => '$' + (Number.isInteger(n) ? n : n.toFixed(2));
   const vehicle = () => f.querySelector('[name=vehicle]:checked'), adds = () => $$('[name=addons]:checked:enabled', f);
   const text = el => el.closest('label').querySelector('b').textContent;
-  const range = p => P[p][vehicle().value];
+  const range = p => P[p][vehicle().value], PLAIN = text($('[value=interior]', f)), DEEP = $('.deepsw b', f).textContent;
   const OFF = f.dataset.off.split(',').filter(Boolean).map(Number), loc = es ? 'es-US' : 'en-US', fmt = (d, o) => new Date(d + 'T12:00').toLocaleDateString(loc, o);
   const arrive = () => f.querySelector('[name=time]:checked');
 
   const path = () => steps.filter(s => !s.classList.contains('adds') || $$('[name=addons]', f).some(x => !x.disabled));
   const sync = () => {
-    const s = svc();
+    const s = svc(), card = $('[value=interior]', f);
+    $('.deepbox', f).hidden = pick().value !== 'interior'; card.closest('label').querySelector('b').textContent = deep.checked ? DEEP : PLAIN; $('.deepsw em', f).textContent = L('from ', 'desde ') + m(range('deep')[0]);
     $$('.addlist label', f).forEach(x => { const i = x.firstElementChild; x.hidden = i.disabled = !x.dataset.for.split(' ').includes(s); });
     $$('.addgroup', f).forEach(g => { g.hidden = !$$('label', g).some(x => !x.hidden); });
-    $$('.packlist label', f).forEach(x => { const r = range(x.firstElementChild.value); { $('.pr', x).textContent = L('from $', 'desde $') + r[0]; $('.tip', x).textContent = L(`Up to $${r[1]} depending on condition. Anything more is approved with you first.`, `Hasta $${r[1]} según la condición. Cualquier extra se aprueba contigo primero.`); } });
+    $$('.packlist>label', f).forEach(x => { const k = x.firstElementChild.value, r = range(k === 'interior' && deep.checked ? 'deep' : k); { $('.pr', x).textContent = L('from ', 'desde ') + m(r[0]); $('.tip', x).textContent = L(`Up to ${m(r[1])} depending on condition. Anything more is approved with you first.`, `Hasta ${m(r[1])} según la condición. Cualquier extra se aprueba contigo primero.`); } });
     const a = adds(), lo = a.reduce((t, x) => t + +x.dataset.lo, 0), hi = a.reduce((t, x) => t + +x.dataset.hi, 0), r = range(s);
-    const price = hi > lo ? `$${r[0] + lo} – $${r[0] + hi}` : L('from $', 'desde $') + (r[0] + lo);
+    const price = hi > lo ? `${m(r[0] + lo)} – ${m(r[0] + hi)}` : L('from ', 'desde ') + m(r[0] + lo);
     $$('.now').forEach(x => { x.textContent = price; });
     $('.barsub', f).textContent = text(pick());
-    $('.sum .tip').textContent = L(`Heavier dirt can raise this to about $${r[1] + hi}. You approve it first.`, `Si está más sucio puede subir a unos $${r[1] + hi}. Tú lo apruebas primero.`);
+    $('.sum .tip').textContent = L(`Heavier dirt can raise this to about ${m(r[1] + hi)}. You approve it first.`, `Si está más sucio puede subir a unos ${m(r[1] + hi)}. Tú lo apruebas primero.`);
     $('.count', f).textContent = a.length ? a.length + (a.length > 1 ? L(' add-ons selected', ' complementos elegidos') : L(' add-on selected', ' complemento elegido')) : '';
     const w = arrive(), rows = [[L('Vehicle', 'Vehículo'), text(vehicle())], [L('Pack', 'Paquete'), text(pick())], [L('Add-ons', 'Extras'), a.map(text)], [L('Date', 'Fecha'), at && date && path().indexOf($('.when', f)) <= at ? fmt(date, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }) : ''], [L('Arrival', 'Llegada'), w ? `${text(w)}, ${w.closest('label').querySelector('small').textContent}` : '']].filter(x => x[1].length);
     $('.sum dl').replaceChildren(...rows.map(([x, y]) => { const d = document.createElement('div'), t = document.createElement('dt'), v = document.createElement('dd'); t.textContent = x; if (Array.isArray(y)) y.forEach(z => { const c = document.createElement('span'); c.textContent = z; v.append(c); }); else v.textContent = y; d.append(t, v); return d; }));
@@ -56,7 +57,7 @@
   $('.promo button').addEventListener('click', () => { const i = $('.promo input'), n = $('.promo p'); n.hidden = false; n.textContent = i.value.trim() ? L('Added. We check it when we confirm your price.', 'Agregado. Lo revisamos al confirmar tu precio.') : L('Enter a code first.', 'Escribe un código primero.'); });
 
   // Choices that arrive in the link
-  const want = $$('[name=pick]', f).find(x => x.value === q.get('service')); if (want) want.checked = true;
+  const want = $$('[name=pick]', f).find(x => x.value === (q.get('service') === 'deep' ? 'interior' : q.get('service'))); if (want) want.checked = true; if (q.get('service') === 'deep') deep.checked = true;
   const v = $$('[name=vehicle]', f).find(x => x.value === (q.get('vehicle') === 'pickup' ? 'large-suv' : q.get('vehicle'))); if (v) v.checked = true;
   $$('[name=addons]', f).forEach(x => { if (q.getAll('addon').includes(x.value)) x.checked = true; });
   if (q.get('city')) f.city.value = q.get('city').slice(0, 60);
@@ -74,7 +75,7 @@
     if (!f.agree.checked) return fail(L('Please check the box to agree before you send.', 'Marca la casilla para aceptar antes de enviar.'), f.agree);
     next.disabled = true; next.textContent = L('Sending', 'Enviando');
     try {
-      const d = Object.fromEntries(new FormData(f)); delete d.pick; delete d.later;
+      const d = Object.fromEntries(new FormData(f)); delete d.pick; delete d.later; delete d.deep;
       const r = await fetch('/api/quote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...d, service: svc(), addons: adds().map(x => x.value), date, promo: $('.promo input').value, kind: 'quote', language: es ? 'es' : 'en', key, from: window.cameFrom?.() }) });
       if (!r.ok) throw 0;
       const rows = $$('.sum dl > div').map(x => [x.firstChild.textContent, [...x.lastChild.childNodes].map(y => y.textContent).join(', ')]).concat([[L('Estimate', 'Estimado'), $('.sum .now').textContent]]);
