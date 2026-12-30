@@ -1,35 +1,35 @@
-// Packages carry no prices: every one is quoted for the car. The only prices on the site are
-// the add-ons below, Bio Cleaning, and the gift cards in content.mjs.
+// Packages show a price on the booking page only when they have "sizes": [normal condition, heavy condition].
+// To price another package, copy the "sizes" line from Gold Premium and change the numbers.
 export const PRICE = { bio: 150 };
 export const SIZES = [
   { key: 'sedan', name: ['Sedan', 'Sedán'] },
   { key: 'small-suv', name: ['Small SUV', 'SUV chica'] },
-  { key: 'large-suv', name: ['Large SUV', 'SUV grande'] },
-  { key: 'pickup', name: ['Pickup', 'Camioneta pickup'] },
+  { key: 'large-suv', name: ['Large SUV / Pickup', 'SUV grande / Pickup'] },
   { key: 'minivan', name: ['Minivan', 'Minivan'] },
 ];
-// Add-ons: key, name, low, high, short name for the form. "for" lists the services each group fits.
+// Add-ons: key, name, low, high, true to mark it "Suggested". "for" lists the services each group fits.
 export const ADDONS = [
-  { name: ['Inside', 'Interior'], for: ['interior', 'full'], items: [
-    ['pet-hair', ['Pet hair removal', 'Pelo de mascota'], 40, 80, ['Pet hair', 'Pelo de mascota']],
-    ['shampoo-seats', ['Seat shampoo', 'Champú de asientos'], 50, 50, ['Seat shampoo', 'Champú asientos']],
-    ['shampoo-carpets', ['Carpet shampoo', 'Champú de alfombras'], 50, 50, ['Carpet shampoo', 'Champú alfombra']],
-    ['heavy-stains', ['Heavy stains', 'Manchas difíciles'], 50, 125, ['Heavy stains', 'Manchas']],
-    ['headliner', ['Headliner cleaning', 'Limpieza del techo interior'], 40, 90, ['Headliner', 'Techo interior']],
-    ['child-seat', ['Child seat, each', 'Silla infantil, cada una'], 25, 40, ['Child seat', 'Silla infantil']],
-    ['trash', ['Heavy trash removal', 'Retiro de mucha basura'], 35, 100, ['Heavy trash', 'Mucha basura']],
-    ['sand-mud', ['Heavy sand or mud', 'Mucha arena o lodo'], 50, 150, ['Sand or mud', 'Arena o lodo']],
+  { name: ['Interior', 'Interior'], for: ['interior', 'full'], items: [
+    ['pet-hair', ['Pet hair removal', 'Pelo de mascota'], 40, 80, true],
+    ['shampoo-seats', ['Seat shampoo', 'Champú de asientos'], 50, 50, true],
+    ['heavy-stains', ['Heavy stains', 'Manchas difíciles'], 50, 125, true],
+    ['headliner', ['Headliner cleaning', 'Limpieza del techo interior'], 40, 90],
+    ['child-seat', ['Child seat, each', 'Silla infantil, cada una'], 25, 40],
+    ['trash', ['Heavy trash removal', 'Retiro de mucha basura'], 35, 100],
+    ['sand-mud', ['Heavy sand or mud', 'Mucha arena o lodo'], 50, 150],
+    ['shampoo-carpets', ['Carpet shampoo', 'Champú de alfombras'], 50, 50],
   ] },
-  { name: ['Odor', 'Olores'], for: ['interior', 'full'], items: [
-    ['smoke', ['Smoke odor treatment', 'Tratamiento de olor a humo'], 100, 175, ['Smoke odor', 'Olor a humo']],
-    ['ozone', ['Ozone treatment', 'Tratamiento con ozono'], 50, 50, ['Ozone', 'Ozono']],
-    ['mold', ['Mold treatment', 'Tratamiento de moho'], 50, 250, ['Mold', 'Moho']],
+  { name: ['Odor and heavy clean', 'Olores y limpieza profunda'], for: ['interior', 'full'], items: [
+    ['smoke', ['Smoke odor treatment', 'Tratamiento de olor a humo'], 100, 175],
+    ['biohazard', ['Vomit, urine or biohazard', 'Vómito, orina o biológico'], 150, 250],
+    ['ozone', ['Ozone treatment', 'Tratamiento con ozono'], 50, 50],
+    ['mold', ['Mold treatment', 'Tratamiento de moho'], 50, 250],
   ] },
-  { name: ['Outside', 'Exterior'], for: ['exterior', 'full'], items: [
-    ['clay', ['Clay bar treatment', 'Tratamiento con clay bar'], 50, 50, ['Clay bar', 'Clay bar']],
-    ['bugs-tar', ['Heavy bugs, tar or sap', 'Insectos, brea o savia'], 50, 100, ['Bugs or tar', 'Insectos, brea']],
-    ['engine', ['Engine bay cleaning', 'Limpieza del motor'], 50, 100, ['Engine bay', 'Motor']],
-    ['headlights', ['Headlight restoration', 'Restauración de faros'], 50, 100, ['Headlights', 'Faros']],
+  { name: ['Exterior', 'Exterior'], for: ['exterior', 'full', 'interior'], items: [
+    ['clay', ['Clay bar treatment', 'Tratamiento con clay bar'], 50, 50, true],
+    ['bugs-tar', ['Heavy bugs, tar or sap', 'Insectos, brea o savia'], 50, 100],
+    ['engine', ['Engine bay cleaning', 'Limpieza del motor'], 50, 100],
+    ['headlights', ['Headlight restoration', 'Restauración de faros'], 50, 100],
   ] },
 ];
 
@@ -37,11 +37,13 @@ export const ADDONS = [
 export const PACKS = {
   full: [
     { key: 'maintenance', name: ['Full Maintenance', 'Mantenimiento completo'] },
-    { key: 'gold', name: ['Gold Premium', 'Gold Premium'], top: true },
+    { key: 'gold', name: ['Gold Premium', 'Gold Premium'], top: true,
+      sizes: { sedan: [249, 300], 'small-suv': [279, 330], 'large-suv': [299, 350], minivan: [349, 400] } },
     { key: 'masterpiece', name: ['Masterpiece Detail', 'Detallado Masterpiece'], includes: ['clay'] },
   ],
   interior: [
-    { key: 'interior-maintenance', name: ['Interior Maintenance', 'Mantenimiento interior'] },
+    { key: 'interior-maintenance', name: ['Interior Maintenance', 'Mantenimiento interior'],
+      sizes: { sedan: [199, 250], 'small-suv': [224, 275], 'large-suv': [249, 300], minivan: [299, 350] } },
     { key: 'deep-shampoo', name: ['Deep Shampoo', 'Champú profundo'], top: true, includes: ['shampoo-seats', 'shampoo-carpets', 'heavy-stains'] },
     { key: 'mold-reset', name: ['Mold Reset', 'Eliminación de moho'], includes: ['shampoo-seats', 'shampoo-carpets', 'ozone', 'mold'] },
   ],
@@ -56,3 +58,10 @@ export const PACKS = {
     { key: 'industrial', name: ['Industrial Coating', 'Recubrimiento industrial'] },
   ],
 };
+
+// Arrival windows and the weekdays you work (0 is Sunday). The team confirms the real time.
+export const TIMES = [
+  { key: 'morning', name: ['Morning', 'Mañana'], hours: '9:00 AM – 11:00 AM' }, { key: 'midday', name: ['Midday', 'Mediodía'], hours: '11:30 AM – 1:30 PM' },
+  { key: 'afternoon', name: ['Afternoon', 'Tarde'], hours: '2:00 PM – 4:00 PM' }, { key: 'late', name: ['Late afternoon', 'Tarde-noche'], hours: '4:30 PM – 6:00 PM' },
+];
+export const DAYS_OFF = [0];

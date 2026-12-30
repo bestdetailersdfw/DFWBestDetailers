@@ -1,7 +1,7 @@
 import test from 'node:test'; import assert from 'node:assert';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import handler, { parse, extras, NAMES } from '../api/quote.js';
+import handler, { parse, extras, estimate, NAMES } from '../api/quote.js';
 execFileSync('node', ['build.mjs']);
 const files = readdirSync('dist', { recursive: true }).filter(f => f.endsWith('.html'));
 test('every internal link and asset exists', () => {
@@ -31,11 +31,17 @@ test('packages and add-ons', () => {
   assert.equal(p({ package: 'gold' }).service, 'Full Detail: Gold Premium'); assert.equal(p({ package: 'nope' }).service, 'Full Detail');
   assert.equal(p({ service: 'interior', package: 'gold' }).service, 'Interior Detail'); assert.equal(p({ service: 'interior', package: 'deep-shampoo' }).service, 'Interior Detail: Deep Shampoo');
   assert.equal(p({ service: 'exterior', package: 'wax-buff', addons: ['clay', 'engine'] }).message, 'Add-ons: Engine bay cleaning ($50 to $100)');
-  assert.equal(p({ package: 'gold' }).message, 'Add-ons: Pet hair removal ($40 to $80), Clay bar treatment ($50)'); assert.equal(p({ service: 'ceramic', package: '10-year' }).service, 'Ceramic Coating: 10 Year Armor');
-  assert.equal(p({ service: 'fleet', fleet: '12 vans, monthly' }).message, 'Vehicles: 12 vans, monthly'); assert.deepEqual(extras('interior', ['clay']), []);
+  assert.equal(p({ package: 'gold' }).message, 'Estimate shown: $369 to $409 | Add-ons: Pet hair removal ($40 to $80), Clay bar treatment ($50)'); assert.equal(p({ service: 'ceramic', package: '10-year' }).service, 'Ceramic Coating: 10 Year Armor');
+  assert.equal(p({ service: 'fleet', fleet: '12 vans, monthly' }).message, 'Vehicles: 12 vans, monthly'); assert.deepEqual(extras('exterior', ['pet-hair']), []);
 });
-test('no package price is left on the site', () => {
-  for (const f of [...files, 'llms.txt', 'llms-full.txt']) { if (f.includes('gift-cards')) continue; const h = readFileSync('dist/' + f, 'utf8'); assert.doesNotMatch(h, /(from|starts at|desde) \$(125|224|249|299|349|599)\b(?! add)|\$(249|279|599)\b|undefined|\[object/, f); }
+test('booking schedule and price', () => {
+  const b = parse({ ...base, package: 'gold', vehicle: 'minivan', addons: ['biohazard'], date: '2027-01-15', time: 'midday', street: '1 Main St', state: 'TX', zip: '75024', promo: 'SPRING<', agree: 'yes' });
+  assert.equal(b.preferred_date, '2027-01-15'); assert.equal(b.address, '1 Main St, Plano, TX 75024');
+  assert.equal(b.message, 'Estimate shown: $499 to $599 | Add-ons: Vomit, urine or biohazard ($150 to $250) | Arrival: Midday, 11:30 AM – 1:30 PM | Promo code: SPRING< | Agreed to terms and to texts or calls about this booking');
+  assert.equal(estimate('interior', 'sedan', [], undefined), null); assert.equal(estimate('bio', 'sedan', []), 'from $150');
+});
+test('package prices appear only on the booking page', () => {
+  for (const f of [...files, 'llms.txt', 'llms-full.txt']) { if (/gift-cards|quote|llms/.test(f)) continue; const h = readFileSync('dist/' + f, 'utf8'); assert.doesNotMatch(h, /(from|starts at|desde) \$(125|224|249|299|349|599)\b(?! add)|\$(249|279|599)\b|undefined|\[object/, f); }
 });
 import { CITIES } from '../data/content.mjs';
 test('city pages are written separately, not copied', () => {

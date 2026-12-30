@@ -8,8 +8,8 @@ export const BIZ = {
   google: 'https://share.google/mJrMFUknjAaJDFlF0',
 };
 
-import { SIZES, ADDONS, PRICE, PACKS } from './prices.mjs';
-export { SIZES, ADDONS, PACKS };
+import { SIZES, ADDONS, PRICE, PACKS, TIMES, DAYS_OFF } from './prices.mjs';
+export { SIZES, ADDONS, PACKS, TIMES, DAYS_OFF };
 
 export const PACK_TEXT = {
   maintenance: { fit: ['For a car that is already in good shape.', 'Para un auto que ya está en buen estado.'], plus: null,
@@ -233,9 +233,9 @@ export const nearby = c => CITIES.filter(x => x !== c).map(x => [Math.hypot(x.la
 export const FAQS = [
   [['Where do you detail my car?', '¿Dónde detallan mi auto?'], ['At your home or office, anywhere in the Dallas-Fort Worth area. Our van arrives with everything we need.', 'En tu casa u oficina, en cualquier parte del área de Dallas-Fort Worth. Nuestra camioneta llega con todo lo necesario.']],
   [['How much does it cost?', '¿Cuánto cuesta?'], ['It depends on the package, the size of the vehicle and its condition. Tell us about the car and we will send your price. You approve it before work begins.', 'Depende del paquete, el tamaño del vehículo y su condición. Cuéntanos del auto y te enviamos tu precio. Tú lo apruebas antes de empezar.']],
-  [['Which service should I choose?', '¿Qué servicio elijo?'], ['Interior Detail for the cabin, Exterior Detail for the outside, and Full Detail for both. If you are not sure, pick “Not sure yet” on the quote form and describe the car.', 'Interior para la cabina, exterior para la parte de afuera y completo para ambos. Si no estás seguro, elige “Aún no sé” en el formulario y describe el auto.']],
+  [['Which service should I choose?', '¿Qué servicio elijo?'], ['Interior Detail for the cabin, Exterior Detail for the outside, and Full Detail for both. If you are not sure, pick “Not sure yet” when you book and describe the car.', 'Interior para la cabina, exterior para la parte de afuera y completo para ambos. Si no estás seguro, elige “Aún no sé” en el formulario y describe el auto.']],
   [['How long does it take?', '¿Cuánto tarda?'], ['About 2.5 hours for a Gold Premium Full Detail and 6 hours for a Ceramic Coating. We tell you the time for your package with your price.', 'Unas 2.5 horas el completo Gold Premium y 6 horas el recubrimiento cerámico. Te decimos el tiempo de tu paquete junto con tu precio.']],
-  [['Why are there no package prices here?', '¿Por qué no hay precios de los paquetes?'], ['A small sedan and a muddy three-row SUV are different jobs. We would rather give you one price for your car than a range that may not fit it.', 'Un sedán chico y una SUV de tres filas con lodo son trabajos distintos. Preferimos darte un precio para tu auto que un rango que quizá no aplique.']],
+  [['Why do some packages have no price?', '¿Por qué algunos paquetes no tienen precio?'], ['The booking page shows a starting price for our two most standard packages. The others depend more on the car, so we price them for you. You always approve the price before we start.', 'La página de reservas muestra un precio inicial para nuestros dos paquetes más estándar. Los demás dependen más del auto, así que los cotizamos para ti. Siempre apruebas el precio antes de empezar.']],
   [['What happens on the day?', '¿Qué pasa el día del servicio?'], ['We call or text about 30 minutes before we arrive, walk around the car with you, do the work, then inspect it with you before we leave.', 'Llamamos o escribimos unos 30 minutos antes de llegar, revisamos el auto contigo, hacemos el trabajo y lo inspeccionamos contigo antes de irnos.']],
   [['Do you serve my city?', '¿Atienden mi ciudad?'], ['We cover more than 80 cities across Dallas-Fort Worth. See the full list on our areas page. If yours is missing, ask and we will confirm.', 'Atendemos más de 80 ciudades en Dallas-Fort Worth. Mira la lista completa en la página de zonas. Si falta la tuya, pregunta y te confirmamos.']],
   [['What packages do you have?', '¿Qué paquetes tienen?'], ['Full: Full Maintenance, Gold Premium and Masterpiece Detail. Interior: Interior Maintenance, Deep Shampoo and Mold Reset. Exterior: Exterior Maintenance, Wax and Buff, and Ceramic Coating.', 'Completo: Mantenimiento completo, Gold Premium y Masterpiece. Interior: Mantenimiento interior, Champú profundo y Eliminación de moho. Exterior: Mantenimiento exterior, Cera y pulido, y Recubrimiento cerámico.']],

@@ -16,3 +16,4 @@ Static site plus one form endpoint, hosted on Vercel. No dependencies.
 `RESEND_FROM`: optional sender, must be on a domain verified in Resend
 
 - `data/cards.mjs`: package card photos, tags and checklists
+- `site/book.js`: the booking page at /quote (also /booking). Working days and arrival windows are at the end of `data/prices.mjs`
