@@ -2,7 +2,7 @@
 
 Static site plus one form endpoint, hosted on Vercel. No dependencies.
 
-- `data/prices.mjs`: add-on prices and the packages for each service (packages have no prices)
+- `data/prices.mjs`: every price: the two packs by vehicle size, add-ons and other services
 - `data/content.mjs`: services, main cities, gift cards and FAQs, in English and Spanish
 - `data/cities.txt`: one hand-written line per extra city
 - `build.mjs`: builds every page into `dist/` (`npm run build`)
@@ -15,5 +15,4 @@ Static site plus one form endpoint, hosted on Vercel. No dependencies.
 `LEAD_EMAILS`: comma-separated addresses that receive leads. **Set this before going live.**
 `RESEND_FROM`: optional sender, must be on a domain verified in Resend
 
-- `data/cards.mjs`: package card photos, tags and checklists
 - `site/book.js`: the booking page at /quote (also /booking). Working days and arrival windows are at the end of `data/prices.mjs`

@@ -1,11 +1,12 @@
-// Packages show a price only when they have "sizes": [normal condition, heavy condition].
-// To price another package, copy the "sizes" line from Gold Premium and change the numbers.
-export const PRICE = { bio: 150 };
+// Every price on the site, on the booking page and in lead emails comes from this file.
+export const PRICE = { full: 249, interior: 199, exterior: 125, ceramic: 599, maintenance: null, bio: 150 };
+
+// The two packs you can book, by vehicle size: [normal condition, heavy condition].
 export const SIZES = [
-  { key: 'sedan', name: ['Sedan', 'Sedán'] },
-  { key: 'small-suv', name: ['Small SUV', 'SUV chica'] },
-  { key: 'large-suv', name: ['Large SUV / Pickup', 'SUV grande / Pickup'] },
-  { key: 'minivan', name: ['Minivan', 'Minivan'] },
+  { key: 'sedan', name: ['Sedan', 'Sedán'], interior: [199, 250], full: [249, 300] },
+  { key: 'small-suv', name: ['Small SUV', 'SUV chica'], interior: [224, 275], full: [279, 330] },
+  { key: 'large-suv', name: ['Large SUV / Pickup', 'SUV grande / Pickup'], interior: [249, 300], full: [299, 350] },
+  { key: 'minivan', name: ['Minivan', 'Minivan'], interior: [299, 350], full: [349, 400] },
 ];
 // Add-ons: key, name, low, high, true to mark it "Suggested". "for" lists the services each group fits.
 export const ADDONS = [
@@ -32,36 +33,6 @@ export const ADDONS = [
     ['headlights', ['Headlight restoration', 'Restauración de faros'], 50, 100],
   ] },
 ];
-
-// Packages by service. "top" is the highlighted one. "includes" hides add-ons the package already covers.
-export const PACKS = {
-  full: [
-    { key: 'maintenance', name: ['Full Maintenance', 'Mantenimiento completo'] },
-    { key: 'gold', name: ['Gold Premium', 'Gold Premium'], top: true,
-      sizes: { sedan: [249, 300], 'small-suv': [279, 330], 'large-suv': [299, 350], minivan: [349, 400] } },
-    { key: 'masterpiece', name: ['Masterpiece Detail', 'Detallado Masterpiece'], includes: ['clay'] },
-  ],
-  interior: [
-    { key: 'interior-maintenance', name: ['Interior Maintenance', 'Mantenimiento interior'],
-      sizes: { sedan: [199, 250], 'small-suv': [224, 275], 'large-suv': [249, 300], minivan: [299, 350] } },
-    { key: 'deep-shampoo', name: ['Deep Shampoo', 'Champú profundo'], top: true, includes: ['shampoo-seats', 'shampoo-carpets', 'heavy-stains'],
-      // interior price + seat and carpet shampoo (heavy stains only in the top number)
-      sizes: { sedan: [299, 475], 'small-suv': [324, 500], 'large-suv': [349, 525], minivan: [399, 575] } },
-    { key: 'mold-reset', name: ['Mold Reset', 'Eliminación de moho'], includes: ['shampoo-seats', 'shampoo-carpets', 'ozone', 'mold'],
-      // interior price + both shampoos, ozone and mold treatment
-      sizes: { sedan: [399, 650], 'small-suv': [424, 675], 'large-suv': [449, 700], minivan: [499, 750] } },
-  ],
-  exterior: [
-    { key: 'exterior-maintenance', name: ['Exterior Maintenance', 'Mantenimiento exterior'] },
-    { key: 'wax-buff', name: ['Wax and Buff', 'Cera y pulido'], top: true, includes: ['clay'] },
-    { key: 'exterior-ceramic', name: ['Ceramic Coating', 'Recubrimiento cerámico'], includes: ['clay'] },
-  ],
-  ceramic: [
-    { key: '5-year', name: ['5 Year Shield', 'Escudo de 5 años'] },
-    { key: '10-year', name: ['10 Year Armor', 'Armadura de 10 años'], top: true },
-    { key: 'industrial', name: ['Industrial Coating', 'Recubrimiento industrial'] },
-  ],
-};
 
 // Arrival windows and the weekdays you work (0 is Sunday). The team confirms the real time.
 export const TIMES = [

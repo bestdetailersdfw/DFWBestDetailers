@@ -1,14 +1,12 @@
 // Receives quote, gift card and contact requests. Saves to Supabase, then emails the owners.
 // Env (Vercel): SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, RESEND_API_KEY, LEAD_EMAILS, optional RESEND_FROM.
-import { SIZES, ADDONS, PACKS, TIMES } from '../data/prices.mjs';
-export const NAMES = { full: 'Full Detail', interior: 'Interior Detail', exterior: 'Exterior Detail', ceramic: 'Ceramic Coating', fleet: 'Fleet and Dealership', maintenance: 'Maintenance Wash', bio: 'Bio Cleaning', unsure: 'Not sure yet', 'gift-deep-interior': 'Gift card: Deep Interior Detail (from $199)', 'gift-full': 'Gift card: Full Detail (from $250)', 'gift-ceramic': 'Gift card: Ceramic Coating (from $945)' };
-// Add-ons that fit the service and are not already part of the package.
-export const extras = (service, keys, pack) => ADDONS.filter(g => g.for.includes(service)).flatMap(g => g.items).filter(([k]) => keys.includes(k) && !pack?.includes?.includes(k)).map(([, n, a, b]) => `${n[0]} ($${a}${b > a ? ` to $${b}` : ''})`);
-// Worked out here from our own list. A price sent by the browser is never trusted.
-export const estimate = (service, size, keys, pack) => {
-  const a = ADDONS.filter(g => g.for.includes(service)).flatMap(g => g.items).filter(([k]) => keys.includes(k) && !pack?.includes?.includes(k));
-  const lo = a.reduce((t, x) => t + x[2], 0), hi = a.reduce((t, x) => t + x[3], 0), r = pack?.sizes?.[size];
-  const b = r ? r[0] : service === 'bio' ? 150 : 0;
+import { SIZES, ADDONS, TIMES } from '../data/prices.mjs';
+export const NAMES = { full: 'Interior + Exterior (Full Detail)', interior: 'Interior Deep Detail', exterior: 'Exterior Detail', ceramic: 'Ceramic Coating', fleet: 'Fleet and Dealership', maintenance: 'Maintenance Wash', bio: 'Bio Cleaning', unsure: 'Not sure yet', 'gift-deep-interior': 'Gift card: Interior Deep Detail (from $199)', 'gift-full': 'Gift card: Full Detail (from $250)', 'gift-ceramic': 'Gift card: Ceramic Coating (from $945)' };
+// Add-ons that fit the service. The price is worked out here: one sent by the browser is never trusted.
+const picked = (service, keys) => ADDONS.filter(g => g.for.includes(service)).flatMap(g => g.items).filter(([k]) => keys.includes(k));
+export const extras = (service, keys) => picked(service, keys).map(([, n, a, b]) => `${n[0]} ($${a}${b > a ? ` to $${b}` : ''})`);
+export const estimate = (service, size, keys) => {
+  const a = picked(service, keys), lo = a.reduce((t, x) => t + x[2], 0), hi = a.reduce((t, x) => t + x[3], 0), b = SIZES.find(z => z.key === size)?.[service]?.[0];
   return !b ? null : hi > lo ? `$${b + lo} to $${b + hi}` : `from $${b + lo}`;
 };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -25,13 +23,12 @@ export function parse(b) {
   const recipient = line(b.recipient, 60), message = line(b.message, 500), city = line(b.city, 60), happened = line(b.happened, 150), email = line(b.email, 120);
   if ((gift && !recipient) || (kind === 'contact' && !message) || (kind === 'quote' && !city)) return null;
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return null;
-  const pack = kind === 'quote' && Object.hasOwn(PACKS, b.service) ? PACKS[b.service].find(p => p.key === b.package) : undefined;
-  const size = SIZES.find(z => z.key === b.vehicle), keys = kind === 'quote' && Array.isArray(b.addons) ? b.addons.slice(0, 20) : [], adds = extras(b.service, keys, pack), est = kind === 'quote' && size ? estimate(b.service, size.key, keys, pack) : null, time = kind === 'quote' ? TIMES.find(x => x.key === b.time) : null, street = line(b.street, 120), zip = [line(b.state, 20), line(b.zip, 10)].filter(Boolean).join(' '), promo = kind === 'quote' ? line(b.promo, 30) : '', fleet = b.service === 'fleet' ? line(b.fleet, 80) : '';
+  const size = SIZES.find(z => z.key === b.vehicle), keys = kind === 'quote' && Array.isArray(b.addons) ? b.addons.slice(0, 20) : [], adds = extras(b.service, keys), est = kind === 'quote' && size ? estimate(b.service, size.key, keys) : null, time = kind === 'quote' ? TIMES.find(x => x.key === b.time) : null, street = line(b.street, 120), zip = [line(b.state, 20), line(b.zip, 10)].filter(Boolean).join(' '), promo = kind === 'quote' ? line(b.promo, 30) : '';
   return {
-    name, phone, email: email || null, service: pack ? `${service}: ${pack.name[0]}` : service, request_type: kind,
+    name, phone, email: email || null, service, request_type: kind,
     vehicle: kind === 'quote' ? [size?.name[0], line(b.model, 80)].filter(Boolean).join(', ') || null : null,
     address: [street, city, zip].filter(Boolean).join(', ') || null, preferred_date: /^\d{4}-\d{2}-\d{2}$/.test(b.date) ? b.date : null,
-    message: [est && `Estimate shown: ${est}`, adds.length && `Add-ons: ${adds.join(', ')}`, time && `Arrival: ${time.name[0]}, ${time.hours}`, promo && `Promo code: ${promo}`, fleet && `Vehicles: ${fleet}`, gift && `For: ${recipient}`, happened && `Spill: ${happened}`, message, kind === 'quote' && b.agree && 'Agreed to terms and to texts or calls about this booking'].filter(Boolean).join(' | ') || null,
+    message: [est && `Estimate shown: ${est}`, adds.length && `Add-ons: ${adds.join(', ')}`, time && `Arrival: ${time.name[0]}, ${time.hours}`, promo && `Promo code: ${promo}`, gift && `For: ${recipient}`, happened && `Spill: ${happened}`, message, kind === 'quote' && b.agree && 'Agreed to terms and to texts or calls about this booking'].filter(Boolean).join(' | ') || null,
     status: 'new', language: b.language === 'es' ? 'es' : 'en', idempotency_key: line(b.key, 80) || null,
   };
 }

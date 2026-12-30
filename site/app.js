@@ -3,9 +3,13 @@ const burger = $('.burger'), menu = $('#menu');
 burger.addEventListener('click', () => burger.setAttribute('aria-expanded', menu.classList.toggle('open')));
 const es = document.documentElement.lang === 'es';
 const TEL = '972-503-9812';
-const tabs = $('.tabs');
-if (tabs) { const pick = b => { tabs.querySelectorAll('button').forEach(x => { x.setAttribute('aria-pressed', x === b); $('#' + x.dataset.tab).hidden = x !== b; }); }; tabs.hidden = false; tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b); }); pick($('button', tabs)); }
-for (const d of document.querySelectorAll('.deck')) { const c = $('.cards', d); d.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) c.scrollBy({ left: b.dataset.go * (c.firstElementChild.offsetWidth + 14), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }); }
+// Pack prices follow the vehicle buttons
+for (const d of document.querySelectorAll('.pricer')) {
+  const pick = b => { d.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-pressed', x === b)); d.querySelectorAll('article').forEach(a => { $('.cost strong', a).textContent = (es ? 'Desde $' : 'From $') + JSON.parse(a.dataset.p)[b.dataset.v]; const l = $('.btn', a), u = new URL(l.href); u.searchParams.set('vehicle', b.dataset.v); l.href = u; }); };
+  $('.tabs', d).hidden = false; d.addEventListener('click', e => { const b = e.target.closest('.tabs button'); if (b) pick(b); }); pick($('.tabs button', d));
+}
+const about = new URLSearchParams(location.search).get('about'), msg = $('[data-kind=contact] [name=message]'), topic = about && msg && JSON.parse(msg.dataset.about)[about];
+if (topic) msg.value = topic;
 for (const f of document.querySelectorAll('.card-form')) {
   const day = f.date, d = new Date();
   if (day) day.min = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
