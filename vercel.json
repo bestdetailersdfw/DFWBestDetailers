@@ -6,6 +6,8 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    { "source": "/services/maintenance-wash", "destination": "/maintenance-plan", "permanent": true },
+    { "source": "/es/services/maintenance-wash", "destination": "/es/maintenance-plan", "permanent": true },
     { "source": "/booking", "destination": "/quote", "permanent": false },
     { "source": "/es/booking", "destination": "/es/quote", "permanent": false },
     { "source": "/quote/bio-cleaning", "destination": "/contact?about=bio", "permanent": true },

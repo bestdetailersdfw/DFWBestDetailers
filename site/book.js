@@ -1,7 +1,8 @@
 // Booking page: service, add-ons, schedule, details, with a live summary.
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  if (['exterior', 'ceramic', 'fleet', 'maintenance', 'bio', 'unsure'].includes(new URLSearchParams(location.search).get('service'))) return location.replace((document.documentElement.lang === 'es' ? '/es' : '') + '/contact?about=' + new URLSearchParams(location.search).get('service'));
+  if (new URLSearchParams(location.search).get('service') === 'maintenance') return location.replace((document.documentElement.lang === 'es' ? '/es' : '') + '/maintenance-plan');
+  if (['exterior', 'ceramic', 'fleet', 'bio', 'unsure'].includes(new URLSearchParams(location.search).get('service'))) return location.replace((document.documentElement.lang === 'es' ? '/es' : '') + '/contact?about=' + new URLSearchParams(location.search).get('service'));
   const f = $('.book'), es = document.documentElement.lang === 'es', L = (a, b) => (es ? b : a), q = new URLSearchParams(location.search), TEL = '972-503-9812';
   const P = JSON.parse($('#packs').textContent), next = $('.next', f), back = $('.back', f), err = $('.err', f), steps = $$('.bstep', f), marks = $$('.track li');
   let at = 0, date = '';

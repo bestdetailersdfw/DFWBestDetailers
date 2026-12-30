@@ -11,7 +11,8 @@ test('every internal link and asset exists', () => {
   }
 });
 test('every old address still works', () => {
-  const S = ['maintenance-wash', 'interior-detail', 'exterior-detail', 'full-detail', 'ceramic-coating', 'bio-cleaning'].map(x => 'services/' + x), B = ['tesla', 'ram', 'mercedes', 'ferrari', 'lamborghini', 'bmw', 'porsche', 'audi'].map(x => 'brands/' + x);
+  assert.match(readFileSync('vercel.json', 'utf8'), /services\/maintenance-wash", "destination": "\/maintenance-plan/);
+  const S = ['interior-detail', 'exterior-detail', 'full-detail', 'ceramic-coating', 'bio-cleaning'].map(x => 'services/' + x), B = ['tesla', 'ram', 'mercedes', 'ferrari', 'lamborghini', 'bmw', 'porsche', 'audi'].map(x => 'brands/' + x);
   for (const p of ['services', 'add-ons', 'locations', 'about', 'contact', 'faq', 'pricing', 'quote', ...S, ...B]) for (const l of ['', 'es/']) assert.ok(existsSync(`dist/${l}${p}.html`), l + p);
 });
 test('titles and descriptions are unique', () => { const s = new Set(); for (const f of files) { const h = readFileSync('dist/' + f, 'utf8'), k = h.match(/<title>(.*?)<\/title>/)[1] + '|' + f.startsWith('es'); assert.ok(!s.has(k), k); s.add(k); assert.equal((h.match(/<h1/g) || []).length, 1, f); } });
@@ -33,6 +34,11 @@ test('packs, add-ons and schedule', () => {
   const b = p({ vehicle: 'minivan', addons: ['biohazard'], date: '2027-01-17', time: 'after', street: '1 Main St', state: 'TX', zip: '75024', promo: 'X', agree: 'yes' });
   assert.equal(b.address, '1 Main St, Plano, TX 75024'); assert.equal(b.preferred_date, '2027-01-17'); assert.match(b.message, /\$499 to \$599.*Arrival: After hours, By special request \| Promo code: X \| Agreed/);
   assert.equal(estimate('interior', 'sedan', []), 'from $199'); assert.equal(estimate('interior', 'sedan', ['pet-hair']), '$239 to $279'); assert.equal(estimate('ceramic', 'sedan', []), null); assert.deepEqual(extras('exterior', ['pet-hair']), []);
+});
+test('maintenance plan', () => {
+  const r = parse({ ...base, service: 'plan-3', street: '1 Main', zip: '75024', agree: 'yes' });
+  assert.equal(r.service, 'Maintenance Plan: Every 3 months'); assert.match(r.message, /^\$139 per visit, 4 visits, 1-year commitment \| Checked: understands/); assert.doesNotMatch(r.message, /Add-ons|Estimate/);
+  assert.equal(parse({ ...base, service: 'plan-1' }), null); assert.match(readFileSync('dist/maintenance-plan.html', 'utf8'), /\$1,668.*\$834.*\$556/s);
 });
 test('no broken values, and the old packages are gone', () => {
   for (const f of [...files, 'llms.txt', 'llms-full.txt']) assert.doesNotMatch(readFileSync('dist/' + f, 'utf8'), /undefined|\[object|NaN|Gold Premium|Masterpiece|Mold Reset|Deep Shampoo|Full Maintenance|10H|Year Shield/, f);

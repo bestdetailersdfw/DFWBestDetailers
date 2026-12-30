@@ -1,5 +1,5 @@
 // Every price on the site, on the booking page and in lead emails comes from this file.
-export const PRICE = { full: 249, interior: 199, exterior: 125, ceramic: 599, maintenance: null, bio: 150 };
+export const PRICE = { full: 249, interior: 199, exterior: 125, ceramic: 599, maintenance: 139, bio: 150 };
 
 // The two packs you can book, by vehicle size: [normal condition, heavy condition].
 export const SIZES = [
@@ -8,6 +8,12 @@ export const SIZES = [
   { key: 'large-suv', name: ['Large SUV / Pickup', 'SUV grande / Pickup'], interior: [249, 300], full: [299, 350] },
   { key: 'minivan', name: ['Minivan', 'Minivan'], interior: [299, 350], full: [349, 400] },
 ];
+// Maintenance plan: same price per visit, 1-year commitment.
+export const PLAN = { price: 139, options: [
+  { key: 'plan-1', every: 1, visits: 12, name: ['Every month', 'Cada mes'] },
+  { key: 'plan-2', every: 2, visits: 6, name: ['Every 2 months', 'Cada 2 meses'] },
+  { key: 'plan-3', every: 3, visits: 4, name: ['Every 3 months', 'Cada 3 meses'] },
+] };
 // Add-ons: key, name, low, high, true to mark it "Suggested". "for" lists the services each group fits.
 export const ADDONS = [
   { name: ['Interior', 'Interior'], for: ['interior', 'full'], items: [

@@ -28,8 +28,8 @@ const EXTERIOR = [
   ['Tires dressed', 'Llantas con brillo'],
 ];
 
-import { SIZES, ADDONS, PRICE, TIMES, DAYS_OFF } from './prices.mjs';
-export { SIZES, ADDONS, TIMES, DAYS_OFF };
+import { SIZES, ADDONS, PRICE, PLAN, TIMES, DAYS_OFF } from './prices.mjs';
+export { SIZES, ADDONS, PLAN, TIMES, DAYS_OFF };
 
 // The two packs shown on the homepage, the pricing page and the booking page.
 const un = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1000&h=480&q=70`;
@@ -120,20 +120,10 @@ export const SERVICES = [
     ],
   },
   {
-    slug: 'maintenance-wash', key: 'maintenance', price: PRICE.maintenance,
-    name: ['Maintenance Wash', 'Lavado de mantenimiento'],
-    short: ['Regular upkeep between full details.', 'Mantenimiento regular entre detallados completos.'],
-    title: ['Mobile Maintenance Car Wash in Dallas-Fort Worth', 'Lavado de mantenimiento a domicilio en Dallas-Fort Worth'],
-    lead: ['Keep a freshly detailed car looking that way, without driving anywhere.', 'Mantén tu auto como recién detallado, sin manejar a ningún lado.'],
-    groups: [[['Why people book it', 'Por qué lo eligen'], [
-      ['Stops dust and road film from building up', 'Evita que se acumulen polvo y suciedad del camino'],
-      ['Makes the next full detail easier', 'Facilita el siguiente detallado completo'],
-      ['We bring everything we need to you', 'Llevamos todo lo necesario hasta ti'],
-    ]]],
-    faqs: [
-      [['How much is it?', '¿Cuánto cuesta?'], ['It depends on your vehicle and how often you want us to come. Tell us both and we will quote it.', 'Depende de tu vehículo y de la frecuencia. Dinos ambos y te damos una cotización.']],
-      [['How long does it take?', '¿Cuánto tarda?'], ['Plan on up to 2 hours.', 'Calcula hasta 2 horas.']],
-    ],
+    path: '/maintenance-plan', key: 'maintenance', price: PRICE.maintenance, per: true,
+    name: ['Maintenance Plan', 'Plan de mantenimiento'],
+    short: ['We come back every 1, 2 or 3 months for $139 a visit.', 'Volvemos cada 1, 2 o 3 meses por $139 la visita.'],
+    lead: ['Every visit covers the inside and the outside. 1-year commitment, paid after each visit.', 'Cada visita cubre interior y exterior. Compromiso de 1 año, se paga después de cada visita.'], groups: [], faqs: [],
   },
   {
     slug: 'bio-cleaning', key: 'bio', price: PRICE.bio,
@@ -154,6 +144,20 @@ export const SERVICES = [
     ],
   },
 ];
+
+export const PLAN_TEXT = {
+  fit: { 'plan-1': ['For daily drivers, kids, pets and long commutes.', 'Para autos de diario, niños, mascotas y trayectos largos.'], 'plan-2': ['For most cars. Dirt never gets a real head start.', 'Para la mayoría. La suciedad no alcanza a acumularse.'], 'plan-3': ['For garage-kept cars and light use.', 'Para autos de cochera y poco uso.'] },
+  visit: [
+    [['Inside', 'Interior'], [['Seats, floors and trunk vacuumed', 'Aspirado de asientos, pisos y cajuela'], ['Dash, console and doors wiped down', 'Tablero, consola y puertas limpios'], ['Floor mats cleaned', 'Tapetes limpios'], ['Inside glass and mirrors', 'Vidrios y espejos interiores']]],
+    [['Outside', 'Exterior'], [['Hand wash', 'Lavado a mano'], ['Wheels and tires cleaned', 'Rines y llantas limpios'], ['Outside glass and mirrors', 'Vidrios y espejos exteriores'], ['Door jambs wiped', 'Marcos de puertas limpios'], ['Quick coat of wax', 'Capa rápida de cera']]],
+  ],
+  faqs: [
+    [['Is there a commitment?', '¿Hay compromiso?'], ['Yes, 1 year. That is what keeps the price at $139 a visit. We go over the terms with you before your first visit.', 'Sí, 1 año. Eso mantiene el precio en $139 la visita. Revisamos los términos contigo antes de tu primera visita.']],
+    [['When do I pay?', '¿Cuándo pago?'], ['After each visit, once you have looked over the car. There is no deposit.', 'Después de cada visita, cuando ya revisaste el auto. No hay depósito.']],
+    [['What if my car needs more than upkeep?', '¿Y si mi auto necesita más que mantenimiento?'], ['Stains, pet hair, shampoo and other add-ons have their own prices, and you approve them first. If the car has not been cleaned in a long time, we may suggest starting with a detail.', 'Manchas, pelo de mascota, champú y otros complementos tienen su propio precio y los apruebas antes. Si el auto lleva mucho sin limpiarse, quizá sugiramos empezar con un detallado.']],
+    [['Is this the same as a detail?', '¿Es lo mismo que un detallado?'], ['No. It keeps a clean car clean. The Interior Deep Detail goes further into the cabin, and the full detail adds a hand wax and more time outside.', 'No. Mantiene limpio un auto que ya está limpio. El detallado interior va más a fondo en la cabina, y el completo agrega cera a mano y más tiempo por fuera.']],
+  ],
+};
 
 export const GIFTS = [
   { key: 'gift-deep-interior', price: 199, name: ['Interior Deep Detail', 'Detallado interior profundo'],
@@ -178,7 +182,7 @@ export const CITIES = [
         ['Family SUV full of snacks, sports gear and school runs? Add seat or carpet shampoo to your detail for $50 each.', '¿SUV familiar llena de snacks, equipo deportivo y viajes a la escuela? Agrega champú de asientos o alfombras por $50 cada uno.']],
     q: [['Do I need to be there?', '¿Tengo que estar presente?'], ['We walk around the car with you before and after, so plan to meet us at the start and the finish.', 'Revisamos el auto contigo antes y después, así que planea recibirnos al inicio y al final.']] },
   { slug: 'frisco-tx', main: true, lat: 33.151, lng: -96.824, county: 'Collin and Denton counties', pick: 'ceramic', name: 'Frisco', areas: 'The Star, Frisco Square, Starwood, Phillips Creek Ranch, Newman Village, Richwoods, Stonebriar',
-    p: [['Frisco is still building, and construction dust finds its way onto every car nearby. A maintenance wash between full details keeps it from building up.', 'Frisco sigue creciendo, y el polvo de las obras llega a todos los autos. Un lavado de mantenimiento entre detallados evita que se acumule.'],
+    p: [['Frisco is still building, and construction dust finds its way onto every car nearby. A maintenance plan keeps it from building up between full details.', 'Frisco sigue creciendo, y el polvo de las obras llega a todos los autos. Un plan de mantenimiento evita que se acumule entre detallados.'],
         ['New car? Coating the paint early protects the finish while it is in its best shape. We look the car over and price it before we start.', '¿Auto nuevo? Proteger la pintura desde el principio cuida el acabado en su mejor momento. Revisamos el auto y damos el precio antes de empezar.']],
     q: [['Is ceramic coating worth it on a new car?', '¿Vale la pena el cerámico en un auto nuevo?'], ['It makes the most sense if you plan to keep the car and care about the finish. If you trade in often, a regular exterior detail with hand wax may be enough.', 'Tiene más sentido si piensas conservar el auto y te importa el acabado. Si lo cambias seguido, un detallado exterior con cera puede ser suficiente.']] },
   { slug: 'mckinney-tx', main: true, lat: 33.198, lng: -96.615, county: 'Collin County', pick: 'exterior', name: 'McKinney', areas: 'Historic Downtown, Stonebridge Ranch, Craig Ranch, Adriatica, Tucker Hill, Eldorado, Trinity Falls',
@@ -209,6 +213,7 @@ export const FAQS = [
   [['Do you serve my city?', '¿Atienden mi ciudad?'], ['We cover more than 80 cities across Dallas-Fort Worth. See the full list on our areas page. If yours is missing, ask and we will confirm.', 'Atendemos más de 80 ciudades en Dallas-Fort Worth. Mira la lista completa en la página de zonas. Si falta la tuya, pregunta y te confirmamos.']],
   [['When do I pay?', '¿Cuándo pago?'], ['After the service, once you have looked over the car with us. There is no deposit. Gift cards are paid when you order them.', 'Después del servicio, cuando ya revisaste el auto con nosotros. No hay depósito. Las tarjetas de regalo se pagan al pedirlas.']],
   [['Do you clean fleets and dealer lots?', '¿Limpian flotas y lotes de autos?'], ['Yes. We come to your location, once or on a schedule, and quote by the number and type of vehicles.', 'Sí. Vamos a tu ubicación, una vez o con regularidad, y cotizamos según la cantidad y el tipo de vehículos.']],
+  [['Do you have a maintenance plan?', '¿Tienen plan de mantenimiento?'], ['Yes. We come every month, every 2 months or every 3 months for $139 a visit, with a 1-year commitment.', 'Sí. Vamos cada mes, cada 2 meses o cada 3 meses por $139 la visita, con compromiso de 1 año.']],
   [['Can I give a detail as a gift?', '¿Puedo regalar un detallado?'], ['Yes. Gift cards start at $199 for an Interior Deep Detail, $250 for a Full Detail and $945 for a Ceramic Coating.', 'Sí. Las tarjetas de regalo empiezan en $199 el interior profundo, $250 el completo y $945 el recubrimiento cerámico.']],
 ];
 
