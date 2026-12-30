@@ -41,3 +41,9 @@ test('city pages are written separately, not copied', () => {
   assert.equal(new Set(CITIES.map(c => c.slug)).size, CITIES.length); assert.equal(new Set(CITIES.map(c => c.q[0][0])).size, CITIES.length);
   for (const c of CITIES) for (const x of [...c.p, ...c.q]) assert.ok(x[0] && x[1] && x[0] !== x[1], c.name);
 });
+test('full detail packages', () => {
+  const full = { ...base, vehicle: 'sedan', addons: [] };
+  const g = parse({ ...full, package: 'gold' }); assert.equal(g.service, 'Full Detail: Gold Premium'); assert.match(g.message, /\$249 to \$300/);
+  const m = parse({ ...full, package: 'masterpiece', addons: ['clay', 'pet-hair'] }); assert.equal(m.service, 'Full Detail: Masterpiece Detail'); assert.doesNotMatch(m.message, /Clay|Estimate/); assert.match(m.message, /Pet hair/);
+  assert.equal(parse({ ...full, package: 'nope' }).service, 'Full Detail'); assert.equal(parse({ ...full, service: 'interior', package: 'gold' }).service, 'Interior Deep Detail');
+});

@@ -25,20 +25,55 @@ const EXTERIOR = [
   ['Hand wax', 'Cera aplicada a mano'],
 ];
 
-import { SIZES, ADDONS, PRICE } from './prices.mjs';
-export { SIZES, ADDONS };
+import { SIZES, ADDONS, PRICE, PACKAGES } from './prices.mjs';
+export { SIZES, ADDONS, PACKAGES };
+
+export const PACK_TEXT = {
+  maintenance: { fit: ['For a car that is already in good shape.', 'Para un auto que ya está en buen estado.'], plus: null,
+    items: [['Vacuum, floor mats and trunk', 'Aspirado, tapetes y cajuela'], ['Surfaces, glass and door jambs', 'Superficies, vidrios y marcos de puertas'], ['Minor stains', 'Manchas menores'], ['Quick hand wash and wax', 'Lavado rápido a mano y cera'], ['Rims and tires cleaned', 'Rines y llantas limpios']] },
+  gold: { fit: ['The one we suggest for most cars.', 'El que sugerimos para la mayoría.'], plus: ['Everything in Full Maintenance, plus:', 'Todo lo del Mantenimiento completo, más:'],
+    items: [['A second vacuum pass', 'Segunda pasada de aspirado'], ['Stains spot-treated', 'Tratamiento de manchas'], ['Plastic protected, leather conditioned', 'Plástico protegido y cuero acondicionado'], ['Air vents blown out', 'Rejillas de aire sopladas'], ['Full hand wash and wheel wells', 'Lavado completo a mano y guardafangos'], ['Spot polish', 'Pulido por zonas']] },
+  masterpiece: { fit: ['For paint that has lost its shine.', 'Para pintura que perdió su brillo.'], plus: ['Everything in Gold Premium, plus:', 'Todo lo del Gold Premium, más:'],
+    items: [['Clay bar on the paint', 'Clay bar en la pintura'], ['Paint enhancement polish', 'Pulido para realzar la pintura'], ['Trim and tires dressed', 'Molduras y llantas acondicionadas']] },
+};
+// Comparison table: true = included, false = not included, text = how much.
+const twice = ['Twice', 'Doble'], mats = ['Cleaned and dressed', 'Limpios y con brillo'];
+export const PACK_TABLE = [
+  [['Inside', 'Interior'], [
+    [['Vacuum, with trunk', 'Aspirado, con cajuela'], ['Once', 'Sencillo'], twice, twice],
+    [['Surfaces wiped down', 'Superficies limpias'], true, true, true],
+    [['Glass and mirrors', 'Vidrios y espejos'], true, true, true],
+    [['Door jambs', 'Marcos de puertas'], true, true, true],
+    [['Floor mats', 'Tapetes'], ['Cleaned', 'Limpios'], mats, mats],
+    [['Stains', 'Manchas'], ['Minor', 'Menores'], ['Spot-treated', 'Tratadas'], ['Spot-treated', 'Tratadas']],
+    [['Plastic protected', 'Plástico protegido'], false, true, true],
+    [['Leather care', 'Cuidado del cuero'], false, true, true],
+    [['Air vents blown out', 'Rejillas sopladas'], false, true, true],
+  ]],
+  [['Outside', 'Exterior'], [
+    [['Hand wash', 'Lavado a mano'], ['Quick', 'Rápido'], ['Full', 'Completo'], ['Full', 'Completo']],
+    [['Rims and tires', 'Rines y llantas'], true, true, true],
+    [['Wax', 'Cera'], true, true, true],
+    [['Wheel wells', 'Guardafangos'], false, true, true],
+    [['Polish', 'Pulido'], false, ['Spots', 'Por zonas'], ['Paint enhancement', 'Realce de pintura']],
+    [['Clay bar', 'Clay bar'], false, false, true],
+    [['Trim, tires dressed', 'Brillo en llantas'], false, false, true],
+  ]],
+];
 
 export const SERVICES = [
   {
     slug: 'full-detail', key: 'full', price: PRICE.full,
     name: ['Full Detail', 'Detallado completo'],
-    short: ['Inside and out in one visit. The right choice if it has been a while.', 'Por dentro y por fuera en una sola visita. Ideal si ya pasó tiempo.'],
+    short: ['Inside and out in one visit. Three packages to choose from.', 'Por dentro y por fuera en una sola visita. Tres paquetes para elegir.'],
     title: ['Full Mobile Car Detail in Dallas-Fort Worth', 'Detallado completo a domicilio en Dallas-Fort Worth'],
     lead: ['The whole car, cabin and paint, reset in a single visit at your home or office.', 'Todo el auto, cabina y pintura, renovado en una sola visita en tu casa u oficina.'],
-    groups: [[['Inside', 'Interior'], INTERIOR], [['Outside', 'Exterior'], EXTERIOR]], deep: true,
+    groups: [], packs: true, deep: true,
     faqs: [
       [['Full Detail or Exterior Detail?', '¿Detallado completo o exterior?'], ['An Exterior Detail covers only the outside: hand wash, wheels, door jambs and hand wax. A Full Detail adds the complete interior clean. If the cabin needs work too, choose the Full Detail.', 'El detallado exterior cubre solo la parte de afuera: lavado a mano, rines, marcos de puertas y cera. El completo agrega toda la limpieza interior. Si la cabina también lo necesita, elige el completo.']],
-      [['How long does it take?', '¿Cuánto tarda?'], ['Plan on about 2.5 hours.', 'Calcula unas 2.5 horas.']],
+      [['Which package should I pick?', '¿Qué paquete elijo?'], ['Full Maintenance if the car is cleaned often. Gold Premium if it has been a while. Masterpiece if the paint feels rough or looks dull.', 'Mantenimiento completo si lo limpias seguido. Gold Premium si ya pasó tiempo. Masterpiece si la pintura se siente áspera u opaca.']],
+      [['Will the polish remove scratches?', '¿El pulido quita rayones?'], ['It can soften light marks and bring back gloss. Deep scratches stay, and we will show you which ones before we start.', 'Puede suavizar marcas leves y recuperar brillo. Los rayones profundos se quedan, y te mostramos cuáles antes de empezar.']],
+      [['How long does it take?', '¿Cuánto tarda?'], ['About 2.5 hours for Gold Premium. We tell you the time for the other two with your price.', 'Unas 2.5 horas el Gold Premium. Te decimos el tiempo de los otros dos junto con tu precio.']],
     ],
   },
   {
@@ -165,10 +200,11 @@ export const FAQS = [
   [['Where do you detail my car?', '¿Dónde detallan mi auto?'], ['At your home or office, anywhere in the Dallas-Fort Worth area. Our van arrives with everything we need.', 'En tu casa u oficina, en cualquier parte del área de Dallas-Fort Worth. Nuestra camioneta llega con todo lo necesario.']],
   [['How much does it cost?', '¿Cuánto cuesta?'], ['Exterior Detail from $125, Interior Deep Detail from $199, Full Detail from $249 and Ceramic Coating from $599. Price goes up with vehicle size and condition, and add-ons have their own prices. We confirm your exact price before work begins.', 'Detallado exterior desde $125, interior profundo desde $199, completo desde $249 y cerámico desde $599. El precio sube según el tamaño y la condición, y los complementos tienen su propio precio. Confirmamos el precio exacto antes de empezar.']],
   [['Which service should I choose?', '¿Qué servicio elijo?'], ['Interior Deep Detail for the cabin, Exterior Detail for the outside, and Full Detail for both. If you are not sure, pick “Not sure yet” on the quote form and describe the car.', 'Interior para la cabina, exterior para la parte de afuera y completo para ambos. Si no estás seguro, elige “Aún no sé” en el formulario y describe el auto.']],
-  [['How long does it take?', '¿Cuánto tarda?'], ['About 45 minutes for an Exterior Detail, 2 hours for an Interior Deep Detail, 2.5 hours for a Full Detail and 6 hours for a Ceramic Coating.', 'Unos 45 minutos el exterior, 2 horas el interior, 2.5 horas el completo y 6 horas el recubrimiento cerámico.']],
+  [['How long does it take?', '¿Cuánto tarda?'], ['About 45 minutes for an Exterior Detail, 2 hours for an Interior Deep Detail, 2.5 hours for a Gold Premium Full Detail and 6 hours for a Ceramic Coating.', 'Unos 45 minutos el exterior, 2 horas el interior, 2.5 horas el completo Gold Premium y 6 horas el recubrimiento cerámico.']],
   [['Why is there a price range?', '¿Por qué hay un rango de precio?'], ['The first number is for a car in normal condition. Heavier dirt takes more time and moves the price toward the second number. You approve the exact price before we start.', 'El primer número es para un auto en condición normal. Si está más sucio, toma más tiempo y el precio se acerca al segundo. Tú apruebas el precio exacto antes de empezar.']],
   [['What happens on the day?', '¿Qué pasa el día del servicio?'], ['We call or text about 30 minutes before we arrive, walk around the car with you, do the work, then inspect it with you before we leave.', 'Llamamos o escribimos unos 30 minutos antes de llegar, revisamos el auto contigo, hacemos el trabajo y lo inspeccionamos contigo antes de irnos.']],
   [['Do you serve my city?', '¿Atienden mi ciudad?'], ['We cover more than 80 cities across Dallas-Fort Worth. See the full list on our areas page. If yours is missing, ask and we will confirm.', 'Atendemos más de 80 ciudades en Dallas-Fort Worth. Mira la lista completa en la página de zonas. Si falta la tuya, pregunta y te confirmamos.']],
+  [['What full detail packages do you have?', '¿Qué paquetes completos tienen?'], ['Three: Full Maintenance, Gold Premium and Masterpiece Detail. Gold Premium starts at $249. We quote the other two for your car.', 'Tres: Mantenimiento completo, Gold Premium y Masterpiece. Gold Premium empieza en $249. Los otros dos se cotizan según tu auto.']],
   [['Can I give a detail as a gift?', '¿Puedo regalar un detallado?'], ['Yes. Gift cards start at $199 for an Interior Deep Detail, $250 for a Full Detail and $945 for a Ceramic Coating.', 'Sí. Las tarjetas de regalo empiezan en $199 el interior profundo, $250 el completo y $945 el recubrimiento cerámico.']],
 ];
 

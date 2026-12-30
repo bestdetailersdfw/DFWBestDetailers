@@ -2,7 +2,7 @@
 
 Static site plus one form endpoint, hosted on Vercel. No dependencies.
 
-- `data/prices.mjs`: every price
+- `data/prices.mjs`: every price, and the three Full Detail packages
 - `data/content.mjs`: services, main cities, gift cards and FAQs, in English and Spanish
 - `data/cities.txt`: one hand-written line per extra city
 - `build.mjs`: builds every page into `dist/` (`npm run build`)

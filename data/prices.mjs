@@ -34,3 +34,11 @@ export const ADDONS = [
   ] },
 ];
 
+
+// The three Full Detail packages. Gold uses the "full" prices by vehicle size above.
+// To price another one, give it sizes, for example: sizes: { sedan: [159, 199], ... }.
+export const PACKAGES = [
+  { key: 'maintenance', name: ['Full Maintenance', 'Mantenimiento completo'] },
+  { key: 'gold', name: ['Gold Premium', 'Gold Premium'], sizes: Object.fromEntries(SIZES.map(z => [z.key, z.full])) },
+  { key: 'masterpiece', name: ['Masterpiece Detail', 'Detallado Masterpiece'], includes: ['clay'] },
+];
