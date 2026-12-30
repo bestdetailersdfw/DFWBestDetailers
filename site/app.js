@@ -3,29 +3,20 @@ const burger = $('.burger'), menu = $('#menu');
 burger.addEventListener('click', () => burger.setAttribute('aria-expanded', menu.classList.toggle('open')));
 const es = document.documentElement.lang === 'es', q = new URLSearchParams(location.search);
 const TEL = '972-503-9812';
-const P = JSON.parse($('#prices').textContent);
-const money = (a, b) => (a === b ? '$' + a : `$${a}${es ? ' a ' : ' to '}$${b}`);
-const estimate = (service, size, extras = [], pack = 'gold') => {
-  if (service === 'full' && !P.packs[pack].sizes) return es ? 'Te cotizamos' : 'We will quote it';
-  const r = service === 'full' ? P.packs[pack].sizes[size] : P.sizes[size]?.[service], add = extras.reduce((t, x) => [t[0] + +x.dataset.lo, t[1] + +x.dataset.hi], [0, 0]);
-  if (r) return money(r[0] + add[0], r[1] + add[1]);
-  const f = P.from[service] ?? P.sizes.sedan[service]?.[0];
-  return f ? (es ? 'Desde $' : 'From $') + (f + add[0]) : es ? 'Te cotizamos' : 'We will quote it';
-};
-const st = $('.starter');
-if (st) { const show = () => { $('.est', st).textContent = estimate(st.service.value, st.vehicle.value); }; st.addEventListener('change', show); show(); }
+const tabs = $('.tabs');
+if (tabs) { const pick = b => { tabs.querySelectorAll('button').forEach(x => { x.setAttribute('aria-pressed', x === b); $('#' + x.dataset.tab).hidden = x !== b; }); }; tabs.hidden = false; tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b); }); pick($('button', tabs)); }
 for (const f of document.querySelectorAll('.card-form')) {
   for (const n of ['service', 'vehicle', 'package']) { const el = [...f.querySelectorAll(`[name=${n}]`)].find(x => x.value === q.get(n)); if (el) el.checked = true; }
   if (q.get('city') && f.city) f.city.value = q.get('city').slice(0, 60);
-  const bio = $('.bio', f), day = f.date, d = new Date();
+  const bio = $('.bio', f), fleet = $('.fleet', f), day = f.date, d = new Date();
   if (day) day.min = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const sync = () => {
-    if (bio) bio.hidden = f.service.value !== 'bio';
-    const box = $('.total', f);
-    if (box) {
-      const s = f.service.value, pack = f.package.value, has = s === 'full' ? P.packs[pack].includes : [];
+    if (bio) {
+      const s = f.service.value; bio.hidden = s !== 'bio'; fleet.hidden = s !== 'fleet';
+      const mine = [...f.querySelectorAll('.package label')].filter(x => !(x.hidden = x.dataset.svc !== s));
+      if (mine.length && !mine.some(x => x.firstChild.checked)) mine.find(x => x.dataset.top).firstChild.checked = true;
+      const has = (mine.find(x => x.firstChild.checked)?.dataset.has || '').split(' ');
       f.querySelectorAll('.picks label').forEach(x => { x.hidden = x.firstChild.disabled = !x.dataset.for.split(' ').includes(s) || has.includes(x.firstChild.value); });
-            $('.est', box).textContent = estimate(s, f.vehicle.value, [...f.querySelectorAll('[name=addons]:checked:enabled')], pack);
     }
     const g = $('#gift-preview'); if (!g || !f.recipient) return;
     $('.g-name', g).textContent = f.querySelector('[name=service]:checked').dataset.name;
@@ -35,13 +26,13 @@ for (const f of document.querySelectorAll('.card-form')) {
   const err = $('.err', f), btn = $('[type=submit]', f), label = btn.textContent;
   // Quote form: one short screen at a time.
   const steps = [...f.querySelectorAll('.step')], back = $('.back', f); let at = 0;
-  const path = () => steps.filter(x => x.classList.contains('package') ? f.service.value === 'full' : !x.classList.contains('extras') || ['interior', 'full', 'exterior'].includes(f.service.value));
+  const path = () => steps.filter(x => x.classList.contains('package') ? !!x.querySelector(`[data-svc="${f.service.value}"]`) : !x.classList.contains('extras') || ['interior', 'full', 'exterior'].includes(f.service.value));
   const show = (n, move = true) => {
     const p = path(); at = Math.max(0, Math.min(n, p.length - 1)); const last = at === p.length - 1;
     steps.forEach(x => { x.hidden = x !== p[at]; }); back.hidden = !at; $('.fine', f).hidden = !last; err.hidden = true;
     btn.textContent = last ? label : btn.dataset.next;
     $('.where').textContent = `${at + 1}/${p.length} ${p[at].dataset.name}`;
-    if (move) { scrollTo({ top: 0, behavior: 'instant' }); (last ? f.elements.name : (p[at].querySelector('input:checked:enabled') || p[at].querySelector('input:enabled'))).focus({ preventScroll: true }); }
+    if (move) { scrollTo({ top: 0, behavior: 'instant' }); (last ? f.elements.name : ([...p[at].querySelectorAll('input:checked:enabled')].find(x => x.offsetParent) || p[at].querySelector('input:enabled'))).focus({ preventScroll: true }); }
   };
   if (steps.length) {
     back.addEventListener('click', () => show(at - 1));

@@ -1,7 +1,7 @@
 import test from 'node:test'; import assert from 'node:assert';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import handler, { parse, estimate, NAMES } from '../api/quote.js';
+import handler, { parse, extras, NAMES } from '../api/quote.js';
 execFileSync('node', ['build.mjs']);
 const files = readdirSync('dist', { recursive: true }).filter(f => f.endsWith('.html'));
 test('every internal link and asset exists', () => {
@@ -26,11 +26,16 @@ test('still succeeds if only one route works, and says so in the email', async (
 test('tells the visitor when nothing worked', async () => { assert.equal((await run(base, () => false)).code, 502); });
 test('spam trap sends nothing', async () => { assert.equal((await run({ ...base, company: 'x' }, () => true)).calls.length, 0); });
 test('html in names is escaped', async () => { const r = await run({ ...base, name: '<img src=x>' }, () => true); assert.ok(!r.calls[1][1].html.includes('<img')); });
-test('price follows vehicle size and add-ons', () => {
-  assert.equal(estimate('interior', 'sedan', []).text, '$199 to $250'); assert.equal(estimate('full', 'minivan', []).text, '$349 to $400');
-  assert.equal(estimate('full', 'small-suv', ['pet-hair', 'clay']).text, '$369 to $460');
-  assert.deepEqual(estimate('interior', 'sedan', ['clay']).names, []); assert.equal(estimate('exterior', 'pickup', ['clay']).text, 'from $175'); assert.equal(estimate('unsure', 'sedan', []).text, null);
-  assert.match(parse(base).message, /\$369 to \$460.*Pet hair removal, Clay bar/); assert.equal(parse(base).vehicle, 'Small SUV');
+test('packages and add-ons', () => {
+  const p = x => parse({ ...base, ...x });
+  assert.equal(p({ package: 'gold' }).service, 'Full Detail: Gold Premium'); assert.equal(p({ package: 'nope' }).service, 'Full Detail');
+  assert.equal(p({ service: 'interior', package: 'gold' }).service, 'Interior Detail'); assert.equal(p({ service: 'interior', package: 'deep-shampoo' }).service, 'Interior Detail: Deep Shampoo');
+  assert.equal(p({ service: 'exterior', package: 'wax-buff', addons: ['clay', 'engine'] }).message, 'Add-ons: Engine bay cleaning ($50 to $100)');
+  assert.equal(p({ package: 'gold' }).message, 'Add-ons: Pet hair removal ($40 to $80), Clay bar treatment ($50)'); assert.equal(p({ service: 'ceramic', package: '10-year' }).service, 'Ceramic Coating: 10 Year Armor');
+  assert.equal(p({ service: 'fleet', fleet: '12 vans, monthly' }).message, 'Vehicles: 12 vans, monthly'); assert.deepEqual(extras('interior', ['clay']), []);
+});
+test('no package price is left on the site', () => {
+  for (const f of [...files, 'llms.txt', 'llms-full.txt']) { if (f.includes('gift-cards')) continue; const h = readFileSync('dist/' + f, 'utf8'); assert.doesNotMatch(h, /(from|starts at|desde) \$(125|224|249|299|349|599)\b(?! add)|\$(249|279|599)\b|undefined|\[object/, f); }
 });
 import { CITIES } from '../data/content.mjs';
 test('city pages are written separately, not copied', () => {
@@ -40,10 +45,4 @@ test('city pages are written separately, not copied', () => {
   console.log('most alike:', worst); assert.ok(worst[0] < 0.12);
   assert.equal(new Set(CITIES.map(c => c.slug)).size, CITIES.length); assert.equal(new Set(CITIES.map(c => c.q[0][0])).size, CITIES.length);
   for (const c of CITIES) for (const x of [...c.p, ...c.q]) assert.ok(x[0] && x[1] && x[0] !== x[1], c.name);
-});
-test('full detail packages', () => {
-  const full = { ...base, vehicle: 'sedan', addons: [] };
-  const g = parse({ ...full, package: 'gold' }); assert.equal(g.service, 'Full Detail: Gold Premium'); assert.match(g.message, /\$249 to \$300/);
-  const m = parse({ ...full, package: 'masterpiece', addons: ['clay', 'pet-hair'] }); assert.equal(m.service, 'Full Detail: Masterpiece Detail'); assert.doesNotMatch(m.message, /Clay|Estimate/); assert.match(m.message, /Pet hair/);
-  assert.equal(parse({ ...full, package: 'nope' }).service, 'Full Detail'); assert.equal(parse({ ...full, service: 'interior', package: 'gold' }).service, 'Interior Deep Detail');
 });

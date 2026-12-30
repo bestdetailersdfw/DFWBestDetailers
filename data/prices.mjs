@@ -1,13 +1,12 @@
-// Every price on the site and in lead emails comes from this file.
-export const PRICE = { full: 249, interior: 199, exterior: 125, ceramic: 599, maintenance: null, bio: 150 };
-
-// Price range by vehicle size: [normal condition, heavy condition].
+// Packages carry no prices: every one is quoted for the car. The only prices on the site are
+// the add-ons below, Bio Cleaning, and the gift cards in content.mjs.
+export const PRICE = { bio: 150 };
 export const SIZES = [
-  { key: 'sedan', name: ['Sedan', 'Sedán'], interior: [199, 250], full: [249, 300] },
-  { key: 'small-suv', name: ['Small SUV', 'SUV chica'], interior: [224, 275], full: [279, 330] },
-  { key: 'large-suv', name: ['Large SUV', 'SUV grande'], interior: [249, 300], full: [299, 350] },
-  { key: 'pickup', name: ['Pickup', 'Camioneta pickup'], interior: [249, 300], full: [299, 350] },
-  { key: 'minivan', name: ['Minivan', 'Minivan'], interior: [299, 350], full: [349, 400] },
+  { key: 'sedan', name: ['Sedan', 'Sedán'] },
+  { key: 'small-suv', name: ['Small SUV', 'SUV chica'] },
+  { key: 'large-suv', name: ['Large SUV', 'SUV grande'] },
+  { key: 'pickup', name: ['Pickup', 'Camioneta pickup'] },
+  { key: 'minivan', name: ['Minivan', 'Minivan'] },
 ];
 // Add-ons: key, name, low, high, short name for the form. "for" lists the services each group fits.
 export const ADDONS = [
@@ -34,11 +33,26 @@ export const ADDONS = [
   ] },
 ];
 
-
-// The three Full Detail packages. Gold uses the "full" prices by vehicle size above.
-// To price another one, give it sizes, for example: sizes: { sedan: [159, 199], ... }.
-export const PACKAGES = [
-  { key: 'maintenance', name: ['Full Maintenance', 'Mantenimiento completo'] },
-  { key: 'gold', name: ['Gold Premium', 'Gold Premium'], sizes: Object.fromEntries(SIZES.map(z => [z.key, z.full])) },
-  { key: 'masterpiece', name: ['Masterpiece Detail', 'Detallado Masterpiece'], includes: ['clay'] },
-];
+// Packages by service. "top" is the highlighted one. "includes" hides add-ons the package already covers.
+export const PACKS = {
+  full: [
+    { key: 'maintenance', name: ['Full Maintenance', 'Mantenimiento completo'] },
+    { key: 'gold', name: ['Gold Premium', 'Gold Premium'], top: true },
+    { key: 'masterpiece', name: ['Masterpiece Detail', 'Detallado Masterpiece'], includes: ['clay'] },
+  ],
+  interior: [
+    { key: 'interior-maintenance', name: ['Interior Maintenance', 'Mantenimiento interior'] },
+    { key: 'deep-shampoo', name: ['Deep Shampoo', 'Champú profundo'], top: true, includes: ['shampoo-seats', 'shampoo-carpets', 'heavy-stains'] },
+    { key: 'mold-reset', name: ['Mold Reset', 'Eliminación de moho'], includes: ['shampoo-seats', 'shampoo-carpets', 'ozone', 'mold'] },
+  ],
+  exterior: [
+    { key: 'exterior-maintenance', name: ['Exterior Maintenance', 'Mantenimiento exterior'] },
+    { key: 'wax-buff', name: ['Wax and Buff', 'Cera y pulido'], top: true, includes: ['clay'] },
+    { key: 'exterior-ceramic', name: ['Ceramic Coating', 'Recubrimiento cerámico'], includes: ['clay'] },
+  ],
+  ceramic: [
+    { key: '5-year', name: ['5 Year Shield', 'Escudo de 5 años'] },
+    { key: '10-year', name: ['10 Year Armor', 'Armadura de 10 años'], top: true },
+    { key: 'industrial', name: ['Industrial Coating', 'Recubrimiento industrial'] },
+  ],
+};
