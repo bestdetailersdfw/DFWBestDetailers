@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 // All business facts live here. Every text is [English, Spanish].
 export const BIZ = {
   name: 'DFW Best Details',
+  legal: 'DFW Best Details LLC',
   site: 'https://www.dfwbestdetails.com',
   phone: '972-503-9812',
   tel: '+19725039812',
@@ -213,10 +214,11 @@ export const FAQ_GROUPS = [
     [['Do you clean fleets and dealer lots?', '¿Limpian flotas y lotes de autos?'], ['Yes. We come to your location, once or on a schedule, and quote by the number and type of vehicles.', 'Sí. Vamos a tu ubicación, una vez o con regularidad, y cotizamos según la cantidad y el tipo de vehículos.']],
   ] },
   { name: ['Prices and payment', 'Precios y pago'], items: [
-    [['How much does it cost?', '¿Cuánto cuesta?'], ['Exterior Detail from $125, Interior Deep Detail from $199, Full Detail from $249 and Ceramic Coating from $599. Price goes up with vehicle size and condition, and add-ons have their own prices. We confirm your exact price before work begins.', 'Detallado exterior desde $125, interior profundo desde $199, completo desde $249 y cerámico desde $599. El precio sube según el tamaño y la condición, y los complementos tienen su propio precio. Confirmamos el precio exacto antes de empezar.']],
+    [['How much does it cost?', '¿Cuánto cuesta?'], ['Exterior Detail from $125, Interior Deep Detail from $199, Full Detail from $249 and Ceramic Coating from $945. Price goes up with vehicle size and condition, and add-ons have their own prices. We confirm your exact price before work begins.', 'Detallado exterior desde $125, interior profundo desde $199, completo desde $249 y cerámico desde $945. El precio sube según el tamaño y la condición, y los complementos tienen su propio precio. Confirmamos el precio exacto antes de empezar.']],
     [['Why is there a price range?', '¿Por qué hay un rango de precio?'], ['The first number is for a car in normal condition. Heavier dirt takes more time and moves the price toward the second number. You approve the exact price before we start.', 'El primer número es para un auto en condición normal. Si está más sucio, toma más tiempo y el precio se acerca al segundo. Tú apruebas el precio exacto antes de empezar.']],
     [['Can the price change once you arrive?', '¿Puede cambiar el precio cuando llegan?'], ['Only if the car needs something we did not know about, such as heavy pet hair or a stain. We show you, tell you the cost, and you decide. Nothing is added without your yes.', 'Solo si el auto necesita algo que no sabíamos, como mucho pelo de mascota o una mancha. Te lo mostramos, te decimos cuánto cuesta y tú decides. No agregamos nada sin tu aprobación.']],
     [['When do I pay?', '¿Cuándo pago?'], ['After the service, once you have looked over the car with us. There is no deposit. Gift cards are paid when you order them.', 'Después del servicio, cuando ya revisaste el auto con nosotros. No hay depósito. Las tarjetas de regalo se pagan al pedirlas.']],
+    [['Is sales tax included?', '¿El precio incluye impuestos?'], ['No. Texas sales tax is added to the prices on this site. We tell you the total before we start.', 'No. A los precios de este sitio se les suma el impuesto sobre ventas de Texas. Te decimos el total antes de empezar.']],
     [['How much are the add-ons?', '¿Cuánto cuestan los complementos?'], ['Many start at $50, including seat shampoo, carpet shampoo and ozone treatment. Pet hair removal is $40 to $80 and smoke odor treatment is $100 to $175. The add-ons page has the full list.', 'Muchos empiezan en $50, como el champú de asientos, el de alfombras y el ozono. Quitar pelo de mascota cuesta de $40 a $80 y el olor a humo de $100 a $175. La lista completa está en la página de complementos.']],
     [['Can I give a detail as a gift?', '¿Puedo regalar un detallado?'], ['Yes. Gift cards start at $199 for an Interior Deep Detail, $250 for a Full Detail and $945 for a Ceramic Coating.', 'Sí. Las tarjetas de regalo empiezan en $199 el interior profundo, $250 el completo y $945 el recubrimiento cerámico.']],
   ] },

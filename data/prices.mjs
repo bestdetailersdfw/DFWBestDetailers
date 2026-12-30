@@ -1,5 +1,5 @@
 // Every price on the site, on the booking page and in lead emails comes from this file.
-export const PRICE = { full: 249, interior: 199, exterior: 125, ceramic: 599, maintenance: 139, bio: 150 };
+export const PRICE = { full: 249, interior: 199, exterior: 125, ceramic: 945, maintenance: 139, bio: 150 };
 
 // The two packs you can book, by vehicle size: [normal condition, heavy condition].
 export const SIZES = [
