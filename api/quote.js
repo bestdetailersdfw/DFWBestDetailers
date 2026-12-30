@@ -1,7 +1,7 @@
 // Receives quote, gift card and contact requests. Saves to Supabase, then emails the owners.
 // Env (Vercel): SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, RESEND_API_KEY, LEAD_EMAILS, optional RESEND_FROM.
 import { SIZES, ADDONS, TIMES, PLAN } from '../data/prices.mjs';
-export const NAMES = { full: 'Interior + Exterior (Full Detail)', interior: 'Interior Deep Detail', exterior: 'Exterior Detail', ceramic: 'Ceramic Coating', fleet: 'Fleet and Dealership', ...Object.fromEntries(PLAN.options.map(x => [x.key, `Maintenance Plan: ${x.name[0]}`])), bio: 'Bio Cleaning', unsure: 'Not sure yet', 'gift-deep-interior': 'Gift card: Interior Deep Detail (from $199)', 'gift-full': 'Gift card: Full Detail (from $250)', 'gift-ceramic': 'Gift card: Ceramic Coating (from $945)' };
+export const NAMES = { full: 'Interior + Exterior (Full Detail)', interior: 'Interior Deep Detail', exterior: 'Exterior Detail', ceramic: 'Ceramic Coating', fleet: 'Fleet and Dealership', ...Object.fromEntries(PLAN.options.map(x => [x.key, `Maintenance Plan: ${x.name[0]}`])), bio: 'Bio Cleaning', odor: 'Car Odor Treatment (from $150)', mold: 'Mildew and Mold Cleanup (from $150)', unsure: 'Not sure yet', 'gift-deep-interior': 'Gift card: Interior Deep Detail (from $199)', 'gift-full': 'Gift card: Full Detail (from $250)', 'gift-ceramic': 'Gift card: Ceramic Coating (from $945)' };
 // Add-ons that fit the service. The price is worked out here: one sent by the browser is never trusted.
 const picked = (service, keys) => ADDONS.filter(g => g.for.includes(service)).flatMap(g => g.items).filter(([k]) => keys.includes(k));
 export const extras = (service, keys) => picked(service, keys).map(([, n, a, b]) => `${n[0]} ($${a}${b > a ? ` to $${b}` : ''})`);

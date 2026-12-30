@@ -46,11 +46,3 @@ for (const f of document.querySelectorAll('.card-form')) {
     btn.disabled = false; btn.textContent = label;
   });
 }
-
-// Confirmation pages: show what was asked for, and count it once even if the page is reloaded
-if (location.pathname.includes('/thank-you/')) {
-  let s; try { s = JSON.parse(sessionStorage.getItem('sent')); } catch { /* none */ }
-  const box = $('#asked');
-  if (s?.rows?.length && location.pathname.endsWith('/booking')) { box.replaceChildren(...s.rows.map(([k, v]) => { const d = document.createElement('div'), t = document.createElement('dt'), x = document.createElement('dd'); t.textContent = k; x.textContent = v; d.append(t, x); return d; })); box.hidden = false; }
-  if (s && !s.counted) { window.track?.('lead', { lead_type: s.kind, transaction_id: s.key, ...(s.value ? { value: s.value, currency: 'USD' } : {}) }); s.counted = true; try { sessionStorage.setItem('sent', JSON.stringify(s)); } catch { /* private mode */ } }
-}

@@ -21,17 +21,27 @@
   if (v.source === 'direct' && past && Date.now() - past.at < 7776e6) v = { ...v, source: past.source, medium: past.medium, campaign: past.campaign, click: past.click };
   else if (v.source !== 'direct') put(localStorage, 'dfw-from', { source: v.source, medium: v.medium, campaign: v.campaign, click: v.click, at: Date.now() });
   put(sessionStorage, 'visit', v);
-  // Google Ads: paste the conversion label from Google Ads (looks like 'AW-123456789/AbCdEfGh') to count bookings there directly.
-  const GA = 'G-18PSG735KT', ADS = '', names = { lead: 'generate_lead', call_click: 'call_click', book_start: 'begin_booking', book_schedule: 'booking_schedule', book_details: 'booking_details', plan_view: 'view_plan', gift_view: 'view_gift_cards' };
-  if (live) { window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments); }; gtag('js', new Date()); gtag('config', GA, { allow_google_signals: false }); if (ADS) gtag('config', ADS.split('/')[0]); const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA; document.head.append(s); }
+  // Google Ads: account tag and one label per action. Empty means that action is not sent to Google Ads.
+  const GA = 'G-18PSG735KT', AW = '', LABEL = { booking_completed: '', text_to_book_click: '', phone_call_click: '', quote_form_submit: '', booking_step_1_complete: '' };
+  const names = { lead: 'quote_form_submit', call_click: 'phone_call_click', text_click: 'text_to_book_click', step_1: 'booking_step_1_complete', book_start: 'begin_booking', book_schedule: 'booking_schedule', book_details: 'booking_details', plan_view: 'view_plan', gift_view: 'view_gift_cards' };
+  if (live) { window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments); }; gtag('js', new Date()); gtag('config', GA, { allow_google_signals: false }); if (AW) gtag('config', AW); const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA; document.head.append(s); }
   window.cameFrom = () => ({ source: v.source, medium: v.medium, campaign: v.campaign, click: v.click, landing: v.landing });
   window.track = (name, extra) => {
-    if (name !== 'call_click' && name !== 'lead') { if (v.done.includes(name)) return; v.done.push(name); put(sessionStorage, 'visit', v); }
-    if (names[name]) window.gtag?.('event', name === 'lead' && extra?.lead_type === 'booking' ? 'booking_request' : names[name], extra || {});
-    if (ADS && name === 'lead' && extra?.lead_type === 'booking') window.gtag?.('event', 'conversion', { send_to: ADS, value: extra.value, currency: 'USD', transaction_id: extra.transaction_id });
+    if (!/^(call_click|text_click|lead)$/.test(name)) { if (v.done.includes(name)) return; v.done.push(name); put(sessionStorage, 'visit', v); }
+    const event = name === 'lead' && extra?.lead_type === 'booking' ? 'booking_completed' : names[name];
+    if (event) window.gtag?.('event', event, extra || {});
+    if (AW && LABEL[event]) window.gtag?.('event', 'conversion', { send_to: `${AW}/${LABEL[event]}`, ...(extra?.value ? { value: extra.value, currency: 'USD' } : {}), ...(extra?.transaction_id ? { transaction_id: extra.transaction_id } : {}) });
     if (name !== 'lead') navigator.sendBeacon?.('/api/event', JSON.stringify({ name, visit: v.id, source: v.source, medium: v.medium, campaign: v.campaign, path: location.pathname, device: innerWidth < 760 ? 'phone' : 'computer', language: document.documentElement.lang }));
   };
   if (fresh) track('visit');
   const p = location.pathname.replace(/^\/es(?=\/|$)/, ''); if (p === '/maintenance-plan') track('plan_view'); if (p === '/gift-cards') track('gift_view');
-  document.addEventListener('click', e => { if (e.target.closest('a[href^="tel:"]')) track('call_click'); });
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="tel:"],a[href^="sms:"]'); if (a) track(a.protocol === 'sms:' ? 'text_click' : 'call_click', { value: 50, currency: 'USD', link_location: a.dataset.at || 'site' }); });
 })();
+
+// Confirmation pages: show what was asked for, and count it once even if the page is reloaded
+if (location.pathname.includes('/thank-you')) {
+  let s; try { s = JSON.parse(sessionStorage.getItem('sent')); } catch { /* none */ }
+  const box = document.querySelector('#asked');
+  if (s?.rows?.length && s.kind === 'booking') { box.replaceChildren(...s.rows.map(([k, v]) => { const d = document.createElement('div'), t = document.createElement('dt'), x = document.createElement('dd'); t.textContent = k; x.textContent = v; d.append(t, x); return d; })); box.hidden = false; }
+  if (s && !s.counted) { window.track?.('lead', { lead_type: s.kind, transaction_id: s.key, ...(s.name ? { package_name: s.name } : {}), ...(s.value ? { value: s.value, currency: 'USD' } : {}) }); s.counted = true; try { sessionStorage.setItem('sent', JSON.stringify(s)); } catch { /* private mode */ } }
+}

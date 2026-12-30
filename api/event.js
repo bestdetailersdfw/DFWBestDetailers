@@ -1,5 +1,5 @@
 // Counts visits, call taps and booking steps. Holds no names, phone numbers or IP addresses.
-export const EVENTS = ['visit', 'call_click', 'book_start', 'book_schedule', 'book_details', 'plan_view', 'gift_view'];
+export const EVENTS = ['visit', 'call_click', 'text_click', 'step_1', 'book_start', 'book_schedule', 'book_details', 'plan_view', 'gift_view'];
 const line = (v, n) => String(v ?? '').replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, n) || null;
 const hits = new Map();
 export default async function handler(req, res) {

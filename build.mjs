@@ -3,6 +3,7 @@ import { mkdirSync, writeFileSync, cpSync, rmSync, readFileSync } from 'node:fs'
 import { dirname } from 'node:path';
 import { PRICE } from './data/prices.mjs';
 import { BIZ, SIZES, ADDONS, PACKS, TIMES, DAYS_OFF, PLAN, PLAN_TEXT, SERVICES, GIFTS, CITIES, FAQS, FAQ_GROUPS, BRANDS, nearby } from './data/content.mjs';
+import { buildAds } from './ads.mjs';
 const BT = JSON.parse(readFileSync('data/brands.json', 'utf8'));
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 rmSync('dist', { recursive: true, force: true }); mkdirSync('dist');
@@ -238,6 +239,7 @@ writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nDisallow: /api/\nSite
 const money = (a, b) => (a === b ? `$${a}` : `$${a}-$${b}`), F = p => (p ? 'from $' + p : 'quoted for each vehicle');
 const about = `# ${BIZ.name}\n\n> Mobile car detailing in Dallas-Fort Worth, Texas. We work at the customer's home or office; there is no shop. English and Spanish. Phone ${BIZ.phone}. Open every day, 8 AM to 6 PM; after hours by special request.\n\nTwo packs are booked online, priced by vehicle size: Interior Deep Detail and Interior + Exterior (full detail). Other services are quoted. Customers pay after the service, with no deposit. Add-on, Bio Cleaning and gift card prices are starting prices or ranges. The exact price is confirmed with the customer before work begins.\n`;
 const packText = `## Packs and prices\n${PACKS.map(k => `- ${k.name[0]} (${SIZES.map(z => `${z.name[0]} ${money(...z[k.key])}`).join(', ')}): ${k.items.map(x => x[0]).join('; ')}.`).join('\n')}\n`;
+buildAds(V);
 // Private owner page, not linked or indexed
 writeFileSync('dist/owner.html', readFileSync('site/owner.html', 'utf8').replaceAll('{V}', V));
 writeFileSync('dist/llms.txt', `${about}\n## Services\n${SERVICES.map(x => `- [${x.name[0]}](${H}${x.path || '/services/' + x.slug}): ${x.per ? `$${x.price} a visit` : F(x.price)}. ${x.short[0]}`).join('\n')}\n\n${packText}\n## Key pages\n- [Pricing](${H}/pricing): prices by vehicle size and every add-on\n- [Book a detail](${H}/quote): choose vehicle, pack, add-ons and day\n- [Maintenance plan](${H}/maintenance-plan): every 1, 2 or 3 months, $${PLAN.price} a visit, 1-year commitment\n- [Gift cards](${H}/gift-cards): ${GIFTS.map(g => `${g.name[0]} from $${g.price}`).join(', ')}\n- [Areas](${H}/locations): all ${CITIES.length} cities\n- [Questions](${H}/faq)\n- [Contact](${H}/contact)\n- [Español](${H}/es): the full site in Spanish\n\n## Optional\n- [Full text](${H}/llms-full.txt): services, add-ons, questions and notes for every city\n`);

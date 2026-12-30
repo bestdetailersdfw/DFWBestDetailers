@@ -77,3 +77,12 @@ test('events and lead source', async () => {
   r = res(); await event({ method: 'POST', headers: {}, body: { name: 'other' } }, r); assert.equal(r.code, 400);
   const p = parse({ ...base, from: { source: 'google', medium: 'cpc', click: 'gclid:abc', landing: '/' } }); assert.equal(p.click_id, 'gclid:abc'); assert.equal(p.address_city, 'Plano'); assert.equal(parse({ ...base, from: { click: 'javascript:1' } }).click_id, null);
 });
+
+import { OFFERS, PAGES } from '../data/ads.mjs';
+test('ad pages: hidden from search, prices say From, no claims that are not true', () => {
+  const map = readFileSync('dist/sitemap.xml', 'utf8'); assert.ok(!map.includes('/ads/')); assert.ok(!readFileSync('dist/index.html', 'utf8').includes('/ads/'));
+  for (const p of [...PAGES.map(x => x.path), 'thank-you']) { const h = readFileSync(`dist/ads/${p}.html`, 'utf8'); assert.match(h, /noindex,nofollow/); assert.doesNotMatch(h, /background.check|unsplash|steam|extraction|\{[A-Z_]+\}/i, p);
+    const visible = h.replace(/data-p="[^"]*"/g, ''); for (const m of visible.matchAll(/(.{0,6})\$(\d+)/g)) if (m[2] !== '2') assert.match(m[1], /from $/i, p + ': ' + m[0]); }
+  for (const o of Object.values(OFFERS)) assert.ok(NAMES[o.service]);
+  assert.match(parse({ ...base, service: 'interior', vehicle: 'sedan', addons: OFFERS.deep.adds }).message, /from \$299/);
+});
