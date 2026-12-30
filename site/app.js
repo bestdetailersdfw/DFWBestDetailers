@@ -38,11 +38,19 @@ for (const f of document.querySelectorAll('.card-form')) {
     if (f.email && f.email.value && !f.email.checkValidity()) return fail(es ? 'Revisa el correo.' : 'Check the email address.', f.email);
     btn.disabled = true; btn.textContent = es ? 'Enviando' : 'Sending';
     try {
-      const r = await fetch('/api/quote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...Object.fromEntries(new FormData(f)), kind: f.dataset.kind, language: f.dataset.lang, key }) });
+      const r = await fetch('/api/quote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...Object.fromEntries(new FormData(f)), kind: f.dataset.kind, language: f.dataset.lang, key, from: window.cameFrom?.() }) });
       if (!r.ok) throw 0;
-      f.hidden = true; const done = f.nextElementSibling; done.hidden = false; done.focus(); done.scrollIntoView({ block: 'center' });
-      window.va?.('event', { name: 'lead', data: { kind: f.dataset.kind } });
+      const n = { kind: f.dataset.kind, key }; try { sessionStorage.setItem('sent', JSON.stringify(n)); } catch { /* private mode */ }
+      return location.assign((es ? '/es' : '') + '/thank-you/request');
     } catch { fail(es ? `No se envió. Tus datos siguen aquí: intenta de nuevo o llama al ${TEL}.` : `That did not send. Your details are still here: try again or call ${TEL}.`); }
     btn.disabled = false; btn.textContent = label;
   });
+}
+
+// Confirmation pages: show what was asked for, and count it once even if the page is reloaded
+if (location.pathname.includes('/thank-you/')) {
+  let s; try { s = JSON.parse(sessionStorage.getItem('sent')); } catch { /* none */ }
+  const box = $('#asked');
+  if (s?.rows?.length && location.pathname.endsWith('/booking')) { box.replaceChildren(...s.rows.map(([k, v]) => { const d = document.createElement('div'), t = document.createElement('dt'), x = document.createElement('dd'); t.textContent = k; x.textContent = v; d.append(t, x); return d; })); box.hidden = false; }
+  if (s && !s.counted) { window.track?.('lead', { lead_type: s.kind, transaction_id: s.key, ...(s.value ? { value: s.value, currency: 'USD' } : {}) }); s.counted = true; try { sessionStorage.setItem('sent', JSON.stringify(s)); } catch { /* private mode */ } }
 }

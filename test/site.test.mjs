@@ -53,3 +53,27 @@ test('city pages are written separately, not copied', () => {
   assert.equal(new Set(CITIES.map(c => c.slug)).size, CITIES.length); assert.equal(new Set(CITIES.map(c => c.q[0][0])).size, CITIES.length);
   for (const c of CITIES) for (const x of [...c.p, ...c.q]) assert.ok(x[0] && x[1] && x[0] !== x[1], c.name);
 });
+import owner, { sign, good, reportJob } from '../api/owner.js'; import event from '../api/event.js';
+const res = () => ({ h: {}, setHeader(k, v) { this.h[k] = v; }, status(c) { this.code = c; return this; }, json(b) { this.body = b; return this; }, end() { return this; } });
+const own = async (o, reply = () => []) => { const calls = []; globalThis.fetch = async (u, q) => { calls.push([u, q]); return { ok: true, status: 200, json: async () => reply(u) }; }; const r = res(); await owner({ headers: { 'content-type': 'application/json' }, ...o }, r); return { r, calls }; };
+test('owner page is closed without a valid sign-in', async () => {
+  process.env.SUPABASE_SERVICE_ROLE_KEY = 'x';
+  for (const cookie of ['', 'owner=1.2', 'owner=' + sign('link', 9e5), 'owner=' + sign('session', -1)]) for (const o of [{ method: 'GET' }, { method: 'POST', body: { action: 'update', id: 'a', status: 'done' } }, { method: 'POST', body: { action: 'add', name: 'a' } }]) { const { r, calls } = await own({ ...o, headers: { cookie, 'content-type': 'application/json' } }); assert.equal(r.code, 401); assert.equal(calls.length, 0); }
+  assert.ok(good('session', sign('session', 1000))); assert.equal((await own({ method: 'POST', body: { action: 'login', token: sign('session', 1000) } })).r.code, 401);
+  const { r } = await own({ method: 'POST', body: { action: 'login', token: sign('link', 1000) } }); assert.match(r.h['Set-Cookie'], /HttpOnly; Secure; SameSite=Strict/);
+});
+test('sign-in link goes only to the owners, and not twice in a row', async () => {
+  let x = await own({ method: 'POST', body: { action: 'link', to: 'evil@x.com' } }); const m = JSON.parse(x.calls.at(-1)[1].body); assert.deepEqual(m.to, ['a@x.com', 'b@x.com']); assert.match(m.html, /https:\/\/www\.dfwbestdetails\.com\/owner#\d/);
+  x = await own({ method: 'POST', body: { action: 'link' } }, () => [{ id: 1 }]); assert.equal(x.calls.length, 1);
+});
+test('a finished job is reported only when it came from an ad, without contact details', async () => {
+  process.env.ZERNIO_API_KEY = 'replace-me'; assert.equal(await reportJob({ id: '1', amount: 249, click_id: 'gclid:abc' }), 'skipped');
+  process.env.ZERNIO_API_KEY = 'k'.repeat(30); assert.equal(await reportJob({ id: '1', amount: 249, click_id: null }), 'skipped');
+  let sent; globalThis.fetch = async (u, o) => { sent = o.body; return { ok: true }; }; assert.equal(await reportJob({ id: '1', amount: 249, click_id: 'gclid:a:b', name: 'Ana', phone: '972' }), 'sent'); assert.match(sent, /"gclid":"a:b"/); assert.doesNotMatch(sent, /Ana|972/);
+});
+test('events and lead source', async () => {
+  let saved; globalThis.fetch = async (u, o) => { saved = JSON.parse(o.body); return { ok: true }; };
+  let r = res(); await event({ method: 'POST', headers: {}, body: JSON.stringify({ name: 'visit', source: 'google', phone: '1' }) }, r); assert.equal(r.code, 204); assert.equal(saved.source, 'google'); assert.ok(!('phone' in saved));
+  r = res(); await event({ method: 'POST', headers: {}, body: { name: 'other' } }, r); assert.equal(r.code, 400);
+  const p = parse({ ...base, from: { source: 'google', medium: 'cpc', click: 'gclid:abc', landing: '/' } }); assert.equal(p.click_id, 'gclid:abc'); assert.equal(p.address_city, 'Plano'); assert.equal(parse({ ...base, from: { click: 'javascript:1' } }).click_id, null);
+});

@@ -83,7 +83,7 @@ fieldset{border:0;padding:0;margin:0}legend{font:700 1.15rem var(--h);color:var(
 .hp{position:absolute;left:-9999px}.fine{font-size:.9rem;margin:0}.err{background:#FDECEC;color:#8A1C1C;border-radius:8px;padding:.85rem 1rem;margin:0;font-weight:700}[hidden]{display:none!important}
 [aria-invalid=true]{border-color:#B3261E}
 .aside{background:var(--navy);color:#DCE8F1;border-radius:14px;padding:1.75rem;position:sticky;top:100px}.aside h2,.aside h3{color:#fff}.aside h2{font-size:1.5rem}.aside .steps{grid-template-columns:1fr;margin-bottom:1.75rem}.aside p{margin-bottom:.6rem}
-.done{background:var(--ice);border-radius:14px;padding:2rem}.done .star{width:2.500rem;height:2.500rem;margin-bottom:1rem}.phone-xl{font:800 clamp(2rem,5vw,3rem) var(--h);text-decoration:none}
+.phone-xl{font:800 clamp(2rem,5vw,3rem) var(--h);text-decoration:none}
 /* footer */
 footer{background:#081226;color:#C3D2DF;padding:3.500rem 0 2rem}footer .wrap{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:2rem}footer h2{color:#fff;font-size:1.05rem;letter-spacing:0}footer a{display:block;color:#C3D2DF;text-decoration:none;padding:.3rem 0}footer a:hover{color:#fff;text-decoration:underline}footer .big{font:800 1.4rem var(--h);color:#fff}footer img{margin-bottom:1rem}.legal{grid-column:1/-1;border-top:1px solid #24354F;padding-top:1.25rem;margin:0;max-width:none;font-size:.95rem}
 .bar{display:none}
@@ -154,7 +154,7 @@ main>.booking{background:#F5F8FB;padding:1.6rem 0 3rem}.bintro h1{font-size:clam
 .bbar{display:flex;justify-content:flex-end;gap:.7rem;margin-top:1rem}.bbar .next{min-width:180px}.barprice{display:none}
 .sum{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.4rem;position:sticky;top:96px}.sum h2{font-size:1.3rem;margin-bottom:.5rem}.sum dl{margin:0 0 1rem}.sum dl div{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px solid var(--line);font-size:.95rem;line-height:1.3}.sum dd span{display:inline-block;border:1px solid var(--line);border-radius:7px;padding:.15rem .5rem;margin:0 0 .25rem .25rem;font-size:.86rem;font-weight:600}.final{margin:1rem 0 0;background:#EEF3F7;border-radius:9px;padding:.6rem .8rem;font-size:.88rem}.sum .tip{color:var(--navy);font-weight:600}.sum dd{margin:0;font-weight:700;color:var(--navy);text-align:right}
 .sum .est{background:var(--ice);border-radius:12px;padding:1rem;color:var(--ink);font-size:.95rem}.sum .est>span{display:block;font-weight:700;color:var(--navy)}.sum .est strong{display:block;font:800 1.7rem/1.25 var(--h);color:var(--navy)}.sum .est p{margin:.4rem 0 0;font-size:.9rem;line-height:1.4}.sum .plus:empty{display:none}
-.promo{margin-top:1rem}.promo>div{display:flex;gap:.5rem;align-items:end}.promo .btn{min-height:46px;padding:.4rem 1rem}.promo p{margin:.4rem 0 0;font-size:.9rem}.booking .done{background:#fff;border-radius:18px}
+.promo{margin-top:1rem}.promo>div{display:flex;gap:.5rem;align-items:end}.promo .btn{min-height:46px;padding:.4rem 1rem}.promo p{margin:.4rem 0 0;font-size:.9rem}
 @media(min-width:861px){.booking .packlist .tx{min-height:2.6em}}
 @media(max-width:1060px){.bookgrid{grid-template-columns:1fr 290px;gap:1.1rem}.packlist{gap:.5rem}.pk{padding:.8rem}}
 @media(max-width:860px){main>.booking{padding:.9rem 0 6rem}.bintro{margin-bottom:.6rem}.bintro>div,.bintro p{display:none}.bookgrid{grid-template-columns:minmax(0,1fr)}.sum{position:static;order:2}.sum dl,.sum .est,.sum h2{display:none}.sum{padding:0;border:0;background:none;display:none}.bookgrid:has(.bstep:last-of-type:not([hidden])) .sum{display:block}.promo{margin:0}
@@ -224,3 +224,5 @@ main>.chead{background:var(--navy);color:#D3E0EB;padding:1.75rem 0 3rem}.chead :
 
 .svcgrid b,.ptiles b{flex:none}a[href^="tel:"]{white-space:nowrap}.chead .also{margin:0 0 1.1rem}p.mid{margin-inline:auto}.topics .tabs{background:none;padding:0}.cgrid>*,.svcgrid span{overflow-wrap:anywhere}
 .legalese h2{font-size:1.35rem;margin-top:2rem}.legalese li{margin-bottom:.35rem}
+
+.thanks .narrow>.star{width:2.75rem;height:2.75rem;margin-bottom:1rem}.thanks h1{font-size:clamp(2rem,4.5vw,3rem)}.thanks h2{margin-top:2.25rem}.thanks .steps{margin-bottom:2rem}.thanks dl{background:var(--ice);border-radius:12px;padding:.6rem 1.25rem;margin:1.5rem 0}.thanks dl div{display:flex;justify-content:space-between;gap:1.5rem;padding:.55rem 0}.thanks dl div+div{border-top:1px solid var(--line)}.thanks dd{margin:0;text-align:right;font-weight:700;color:var(--navy)}

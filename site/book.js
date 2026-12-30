@@ -33,6 +33,7 @@
     const p = path(); at = Math.max(0, Math.min(n, p.length - 1)); const last = at === p.length - 1;
     steps.forEach(s => { s.hidden = s !== p[at]; }); $('.bintro').classList.toggle('small', at > 0); back.hidden = !at; err.hidden = true;
     next.textContent = last ? next.dataset.send : next.dataset.next; sync();
+    if (move) window.track?.(last ? 'book_details' : p[at].classList.contains('when') ? 'book_schedule' : 'book_start');
     if (move) { scrollTo({ top: 0, behavior: 'instant' }); p[at].focus({ preventScroll: true }); }
   };
 
@@ -61,7 +62,7 @@
   if (q.get('city')) f.city.value = q.get('city').slice(0, 60);
   const key = crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random();
   function fail(m, el) { err.textContent = m; err.hidden = false; if (el) { el.setAttribute('aria-invalid', 'true'); el.focus(); } }
-  cal(); show(0, false);
+  cal(); show(0, false); window.track?.('book_start');
 
   f.addEventListener('submit', async e => {
     e.preventDefault(); const p = path(); err.hidden = true; $$('[aria-invalid]', f).forEach(x => x.removeAttribute('aria-invalid'));
@@ -74,10 +75,11 @@
     next.disabled = true; next.textContent = L('Sending', 'Enviando');
     try {
       const d = Object.fromEntries(new FormData(f)); delete d.pick; delete d.later;
-      const r = await fetch('/api/quote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...d, service: svc(), addons: adds().map(x => x.value), date, promo: $('.promo input').value, kind: 'quote', language: es ? 'es' : 'en', key }) });
+      const r = await fetch('/api/quote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...d, service: svc(), addons: adds().map(x => x.value), date, promo: $('.promo input').value, kind: 'quote', language: es ? 'es' : 'en', key, from: window.cameFrom?.() }) });
       if (!r.ok) throw 0;
-      const done = $('.done'); $('.bookgrid').hidden = $('.track').hidden = $('.bintro').hidden = true; done.hidden = false; done.focus(); scrollTo({ top: 0, behavior: 'instant' });
-      window.va?.('event', { name: 'lead', data: { kind: 'quote' } });
+      const rows = $$('.sum dl > div').map(x => [x.firstChild.textContent, [...x.lastChild.childNodes].map(y => y.textContent).join(', ')]).concat([[L('Estimate', 'Estimado'), $('.sum .now').textContent]]);
+      try { sessionStorage.setItem('sent', JSON.stringify({ kind: 'booking', key, rows, value: range(svc())[0] + adds().reduce((t, x) => t + +x.dataset.lo, 0) })); } catch { /* private mode */ }
+      return location.assign((es ? '/es' : '') + '/thank-you/booking');
     } catch { fail(L(`That did not send. Your details are still here: try again or call ${TEL}.`, `No se envió. Tus datos siguen aquí: intenta de nuevo o llama al ${TEL}.`)); }
     next.disabled = false; next.textContent = next.dataset.send;
   });

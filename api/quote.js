@@ -25,7 +25,9 @@ export function parse(b) {
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return null;
   const size = SIZES.find(z => z.key === b.vehicle), keys = kind === 'quote' && Array.isArray(b.addons) ? b.addons.slice(0, 20) : [], adds = extras(b.service, keys), est = kind === 'quote' && size ? estimate(b.service, size.key, keys) : null, time = kind === 'quote' ? TIMES.find(x => x.key === b.time) : null, street = line(b.street, 120), zip = [line(b.state, 20), line(b.zip, 10)].filter(Boolean).join(' '), promo = kind === 'quote' ? line(b.promo, 30) : '';
   const plan = kind === 'quote' && PLAN.options.find(x => x.key === b.service); if (plan && !b.agree) return null;
+  const f = kind && b.from && typeof b.from === 'object' ? b.from : {};
   return {
+    source: line(f.source, 80) || null, medium: line(f.medium, 80) || null, campaign: line(f.campaign, 80) || null, click_id: /^(gclid|gbraid|wbraid|fbclid|msclkid):/.test(f.click) ? line(f.click, 320) : null, landing: line(f.landing, 120) || null, address_city: city || null, address_zip: line(b.zip, 10) || null,
     name, phone, email: email || null, service, request_type: kind,
     vehicle: kind === 'quote' ? [size?.name[0], line(b.model, 80)].filter(Boolean).join(', ') || null : null,
     address: [street, city, zip].filter(Boolean).join(', ') || null, preferred_date: /^\d{4}-\d{2}-\d{2}$/.test(b.date) ? b.date : null,
@@ -50,7 +52,7 @@ export default async function handler(req, res) {
     saved = r.ok; if (!r.ok) console.error('LEAD_SAVE_FAILED', r.status);
   } catch (e) { console.error('LEAD_SAVE_FAILED', e.name); }
   try {
-    const rows = [['Type', rec.request_type.replace('_', ' ')], ['Service', rec.service], ['Name', rec.name], ['Phone', rec.phone], ['Email', rec.email], ['Vehicle', rec.vehicle], ['Address', rec.address], ['Date', rec.preferred_date], ['Notes', rec.message], ['Language', rec.language === 'es' ? 'Spanish' : 'English'], ['Saved to database', saved ? 'Yes' : 'NO, keep this email']].filter(r => r[1]);
+    const rows = [['Type', rec.request_type.replace('_', ' ')], ['Service', rec.service], ['Name', rec.name], ['Phone', rec.phone], ['Email', rec.email], ['Vehicle', rec.vehicle], ['Address', rec.address], ['Date', rec.preferred_date], ['Notes', rec.message], ['Came from', [rec.source, rec.medium, rec.campaign].filter(Boolean).join(' / ')], ['Language', rec.language === 'es' ? 'Spanish' : 'English'], ['Saved to database', saved ? 'Yes' : 'NO, keep this email']].filter(r => r[1]);
     const r = await fetch('https://api.resend.com/emails', { method: 'POST', signal: AbortSignal.timeout(8000), headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${rk}` }, body: JSON.stringify({ from: RESEND_FROM || 'DFW Best Details <quotes@dfwbestdetails.com>', to: String(LEAD_EMAILS || '').split(',').map(s => s.trim()).filter(Boolean), subject: `New lead: ${rec.service}, ${rec.name}`, html: `<h2>New website lead</h2><table cellpadding="6">${rows.map(([a, v]) => `<tr><td><b>${esc(a)}</b></td><td>${esc(v)}</td></tr>`).join('')}</table>` }) });
     sent = r.ok; if (!r.ok) console.error('LEAD_EMAIL_FAILED', r.status);
   } catch (e) { console.error('LEAD_EMAIL_FAILED', e.name); }

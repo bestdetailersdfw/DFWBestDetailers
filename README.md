@@ -16,3 +16,10 @@ Static site plus one form endpoint, hosted on Vercel. No dependencies.
 `RESEND_FROM`: optional sender, must be on a domain verified in Resend
 
 - `site/book.js`: the booking page at /quote (also /booking). Working days and arrival windows are at the end of `data/prices.mjs`
+
+## Business numbers
+- `/owner`: private page with leads, jobs, revenue and ad cost by source. Sign-in is a link emailed to `LEAD_EMAILS`.
+- `site/track.js`: where a visitor came from, call taps, booking steps and Google Analytics. A Google Ads conversion label goes in `ADS`.
+- `api/event.js`, `api/owner.js`: tables `site_events`, `ad_spend` and extra columns on `booking_requests` in Supabase.
+- `/thank-you/booking` opens only after a booking is sent. It sends `booking_request` to Google Analytics once.
+- `ZERNIO_API_KEY` (optional): reports finished jobs that began with an ad click.
