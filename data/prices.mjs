@@ -63,5 +63,6 @@ export const PACKS = {
 export const TIMES = [
   { key: 'morning', name: ['Morning', 'Mañana'], hours: '9:00 AM – 11:00 AM' }, { key: 'midday', name: ['Midday', 'Mediodía'], hours: '11:30 AM – 1:30 PM' },
   { key: 'afternoon', name: ['Afternoon', 'Tarde'], hours: '2:00 PM – 4:00 PM' }, { key: 'late', name: ['Late afternoon', 'Tarde-noche'], hours: '4:30 PM – 6:00 PM' },
+  { key: 'after', name: ['After hours', 'Fuera de horario'], hours: 'By special request', hoursEs: 'Con solicitud especial' },
 ];
-export const DAYS_OFF = [0];
+export const DAYS_OFF = []; // open every day

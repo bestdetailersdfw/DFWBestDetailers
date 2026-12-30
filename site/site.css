@@ -176,3 +176,6 @@ main>.booking{background:#F5F8FB;padding:1.6rem 0 3rem}.bintro h1{font-size:clam
 @media(max-height:760px) and (max-width:560px){.incl{display:none}.bintro h1{font-size:1.15rem}.fields textarea{height:42px}.track li{font-size:.7rem}.pk{padding:.4rem .7rem}.seg b{min-height:36px}.days button,.times span{min-height:39px}.bstep.when h3{margin-top:.3rem}.bstep:last-of-type h2+p{display:none}.bintro{display:none}}
 .noadd{flex:none}.bstep>.incl{margin:.8rem 0 0}.sum dt{white-space:nowrap}.barprice strong{white-space:nowrap}
 @media(max-width:560px){.barprice strong{font-size:1rem}.bstep>.incl{margin-top:.5rem}.bbar{padding-inline:.9rem;gap:.45rem}}
+.times label:last-child{grid-column:1/-1}.times label:last-child span{display:flex;justify-content:center;align-items:center;gap:.6rem;min-height:46px}
+@media(max-width:560px){.times label:last-child span{min-height:36px}}
+@media(max-height:760px) and (max-width:560px){.bstep.when>p{display:none}.times label:last-child span{min-height:32px}}
