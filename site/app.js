@@ -5,6 +5,7 @@ const es = document.documentElement.lang === 'es', q = new URLSearchParams(locat
 const TEL = '972-503-9812';
 const tabs = $('.tabs');
 if (tabs) { const pick = b => { tabs.querySelectorAll('button').forEach(x => { x.setAttribute('aria-pressed', x === b); $('#' + x.dataset.tab).hidden = x !== b; }); }; tabs.hidden = false; tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b); }); pick($('button', tabs)); }
+for (const d of document.querySelectorAll('.deck')) { const c = $('.cards', d); d.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) c.scrollBy({ left: b.dataset.go * (c.firstElementChild.offsetWidth + 14), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }); }
 for (const f of document.querySelectorAll('.card-form')) {
   for (const n of ['service', 'vehicle', 'package']) { const el = [...f.querySelectorAll(`[name=${n}]`)].find(x => x.value === q.get(n)); if (el) el.checked = true; }
   if (q.get('city') && f.city) f.city.value = q.get('city').slice(0, 60);
